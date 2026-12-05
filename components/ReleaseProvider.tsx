@@ -38,47 +38,32 @@ export function ReleaseProvider({ children }: { children: React.ReactNode }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
-    let cancelled = false;
+    const controller = new AbortController();
 
     async function loadLatestRelease() {
       try {
-        const res = await fetch("/api/latest-release", {
-          cache: "no-store",
-        });
-        if (res.ok) {
-          const data = (await res.json()) as ReleaseInfo;
-          if (!cancelled && data?.version) {
-            setRelease(data);
-            return;
-          }
-        }
-      } catch {
-        // Ignore API route fetch error and attempt direct public GitHub fallback
-      }
-
-      try {
-        const ghRes = await fetch(GITHUB_LATEST_API_URL, {
+        const res = await fetch(GITHUB_LATEST_API_URL, {
           headers: { Accept: "application/vnd.github+json" },
+          signal: controller.signal,
         });
-        if (ghRes.ok) {
-          const payload = (await ghRes.json()) as GitHubReleasePayload;
-          if (!cancelled) {
-            setRelease(normalizeGitHubRelease(payload));
-          }
+        if (!res.ok) return;
+        const payload = (await res.json()) as GitHubReleasePayload;
+        if (!controller.signal.aborted && payload?.tag_name) {
+          setRelease(normalizeGitHubRelease(payload));
         }
       } catch {
-        // Keep FALLBACK_RELEASE on rate limit or offline state
+        // Keep FALLBACK_RELEASE on rate limit, offline state, or abort
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
       }
     }
 
-    loadLatestRelease().finally(() => {
-      if (!cancelled) {
-        setIsLoading(false);
-      }
-    });
+    loadLatestRelease();
 
     return () => {
-      cancelled = true;
+      controller.abort();
     };
   }, []);
 

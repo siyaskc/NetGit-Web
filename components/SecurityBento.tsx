@@ -43,7 +43,7 @@ export function SecurityBento() {
   return (
     <section
       id="security"
-      className="relative scroll-mt-24 bg-[#F8FAFC] px-4 py-20 sm:px-6 sm:py-28"
+      className="relative scroll-mt-24 bg-[#F8FAFC]/65 px-4 py-20 backdrop-blur-[2px] sm:px-6 sm:py-28"
     >
       <div className="mx-auto max-w-6xl">
         <motion.div

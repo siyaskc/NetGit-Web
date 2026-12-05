@@ -10,7 +10,7 @@ export function LaunchBanner() {
   const { release, triggerDownload } = useLatestRelease();
 
   return (
-    <section className="relative bg-[#F8FAFC] px-4 pb-20 sm:px-6 sm:pb-24">
+    <section className="relative bg-transparent px-4 pb-20 sm:px-6 sm:pb-24">
       <div className="mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 24 }}

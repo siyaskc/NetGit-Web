@@ -8,7 +8,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative scroll-mt-24 bg-[#F8FAFC] px-4 py-20 sm:px-6 sm:py-24"
+      className="relative scroll-mt-24 bg-[#F8FAFC]/65 px-4 py-20 sm:px-6 sm:py-24"
     >
       <div className="mx-auto max-w-xl">
         <motion.div

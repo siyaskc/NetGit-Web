@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/Navbar";
+import { GeminiAtmosphere } from "@/components/GeminiAtmosphere";
 import { HeroSection } from "@/components/HeroSection";
 import { EnginePillars } from "@/components/EnginePillars";
 import { SplitShowcases } from "@/components/SplitShowcases";
@@ -13,17 +14,20 @@ import { ContactModal } from "@/components/ContactModal";
 export default function Home() {
   return (
     <div className="relative flex min-h-screen flex-col bg-[#F8FAFC] text-[#0B1120]">
-      <Navbar />
-      <main className="flex-1">
-        <HeroSection />
-        <EnginePillars />
-        <SplitShowcases />
-        <SecurityBento />
-        <InstallAndMetrics />
-        <ContactSection />
-        <LaunchBanner />
-      </main>
-      <Footer />
+      <GeminiAtmosphere />
+      <div className="relative z-10 flex min-h-screen flex-col">
+        <Navbar />
+        <main className="flex-1">
+          <HeroSection />
+          <EnginePillars />
+          <SplitShowcases />
+          <SecurityBento />
+          <InstallAndMetrics />
+          <ContactSection />
+          <LaunchBanner />
+        </main>
+        <Footer />
+      </div>
       <DownloadModal />
       <ContactModal />
     </div>

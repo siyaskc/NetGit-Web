@@ -1,77 +1,48 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
 
 export function GeminiAtmosphere() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#F8FAFC]"
     >
-      {/* Top-center serene bluish-indigo Gemini radial aura (feathered gradient, zero heavy CSS blur filter) */}
-      <motion.div
-        animate={
-          prefersReducedMotion
-            ? undefined
-            : { opacity: [0.78, 1, 0.78] }
-        }
-        transition={{
-          duration: 8,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="absolute -top-44 left-1/2 h-[660px] w-[1040px] -translate-x-1/2"
+      {/* Top-center primary Royal Blue (#3B82F6 at 22%) aura wave */}
+      <div
+        className="gemini-orb-1 absolute -top-44 left-1/2 h-[640px] w-[860px] -translate-x-1/2 rounded-full blur-[110px]"
         style={{
           background:
-            "radial-gradient(ellipse 65% 60% at 50% 42%, rgba(219, 234, 254, 0.95) 0%, rgba(224, 231, 255, 0.65) 38%, rgba(239, 246, 255, 0.35) 64%, transparent 78%)",
+            "radial-gradient(circle at 50% 45%, rgba(59, 130, 246, 0.22) 0%, rgba(59, 130, 246, 0.08) 52%, transparent 78%)",
         }}
       />
 
-      {/* Left calm indigo-sky radial drift */}
-      <motion.div
-        animate={
-          prefersReducedMotion
-            ? undefined
-            : { opacity: [0.55, 0.85, 0.55] }
-        }
-        transition={{
-          duration: 10,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: 1.5,
-        }}
-        className="absolute top-[10%] -left-40 h-[560px] w-[720px]"
+      {/* Right-center Sky Cyan (#38BDF8 at 20%) drifting luminous wave */}
+      <div
+        className="gemini-orb-2 absolute top-[14%] -right-40 h-[580px] w-[720px] rounded-full blur-[110px]"
         style={{
           background:
-            "radial-gradient(circle at 45% 50%, rgba(224, 231, 255, 0.8) 0%, rgba(239, 246, 255, 0.4) 45%, transparent 72%)",
+            "radial-gradient(circle at 48% 50%, rgba(56, 189, 248, 0.20) 0%, rgba(56, 189, 248, 0.07) 55%, transparent 78%)",
         }}
       />
 
-      {/* Right soft blue horizon radial aura */}
-      <motion.div
-        animate={
-          prefersReducedMotion
-            ? undefined
-            : { opacity: [0.6, 0.9, 0.6] }
-        }
-        transition={{
-          duration: 11,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: 3,
-        }}
-        className="absolute top-[8%] -right-40 h-[580px] w-[740px]"
+      {/* Left-lower Soft Indigo (#6366F1 at 16%) soothing underglow */}
+      <div
+        className="gemini-orb-3 absolute top-[26%] -left-40 h-[620px] w-[740px] rounded-full blur-[110px]"
         style={{
           background:
-            "radial-gradient(circle at 55% 50%, rgba(219, 234, 254, 0.85) 0%, rgba(239, 246, 255, 0.4) 48%, transparent 74%)",
+            "radial-gradient(circle at 52% 48%, rgba(99, 102, 241, 0.16) 0%, rgba(59, 130, 246, 0.06) 54%, transparent 78%)",
         }}
       />
 
-      {/* Seamless light fade into page background */}
-      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#F8FAFC] to-transparent" />
+      {/* Secondary bottom-center flowing Royal Blue + Cyan ribbon for lower sections */}
+      <div
+        className="gemini-orb-1 absolute -bottom-48 left-[30%] h-[540px] w-[780px] rounded-full blur-[110px]"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.16) 0%, rgba(59, 130, 246, 0.12) 45%, transparent 76%)",
+        }}
+      />
     </div>
   );
 }

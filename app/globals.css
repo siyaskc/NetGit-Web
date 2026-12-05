@@ -38,3 +38,56 @@ h4 {
   background: rgba(37, 99, 235, 0.14);
   color: #1d4ed8;
 }
+
+@keyframes geminiDriftOne {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(60px, 34px, 0) scale(1.08);
+  }
+}
+
+@keyframes geminiDriftTwo {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-55px, 42px, 0) scale(1.1);
+  }
+}
+
+@keyframes geminiDriftThree {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(42px, -46px, 0) scale(1.06);
+  }
+}
+
+.gemini-orb-1 {
+  animation: geminiDriftOne 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.gemini-orb-2 {
+  animation: geminiDriftTwo 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.gemini-orb-3 {
+  animation: geminiDriftThree 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gemini-orb-1,
+  .gemini-orb-2,
+  .gemini-orb-3 {
+    animation: none;
+  }
+}

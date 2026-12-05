@@ -23,39 +23,69 @@ export function SupportForm({ onSuccess }: SupportFormProps) {
     e.preventDefault();
     if (status === "submitting") return;
 
+    // Silent honeypot check
+    if (botcheck.trim().length > 0) {
+      setStatus("success");
+      setFeedback("Message sent! Thanks for reaching out—we'll reply soon.");
+      return;
+    }
+
+    const cleanName = name.trim();
+    const cleanEmail = email.trim();
+    const cleanMessage = message.trim();
+
+    if (!cleanName || !cleanEmail || cleanMessage.length < 3) {
+      setStatus("error");
+      setFeedback("Please fill out your name, valid email, and message.");
+      return;
+    }
+
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+    if (!accessKey) {
+      setStatus("error");
+      setFeedback(
+        "Support form is not configured yet (NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY is unset). Please configure it in your environment variables or open a GitHub issue on siyaskc/NetGit."
+      );
+      return;
+    }
+
     setStatus("submitting");
     setFeedback("");
 
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify({
-          name,
-          email,
-          message,
-          botcheck,
+          access_key: accessKey,
+          subject: `NetGit Support & Feedback — ${cleanName}`,
+          from_name: "NetGit Support Form",
+          name: cleanName,
+          email: cleanEmail,
+          replyto: cleanEmail,
+          message: cleanMessage,
         }),
       });
 
       const data = (await response.json().catch(() => null)) as {
-        ok?: boolean;
+        success?: boolean;
         message?: string;
-        error?: string;
       } | null;
 
-      if (!response.ok || !data?.ok) {
+      if (!response.ok || !data?.success) {
         setStatus("error");
         setFeedback(
-          data?.error || "Unable to send your message. Please try again."
+          data?.message ||
+            "Could not deliver your message right now. Please try again."
         );
         return;
       }
 
       setStatus("success");
-      setFeedback(
-        data.message || "Message sent! Thanks for reaching out—we'll reply soon."
-      );
+      setFeedback("Message sent! Thanks for reaching out—we'll reply soon.");
       setName("");
       setEmail("");
       setMessage("");
@@ -64,7 +94,7 @@ export function SupportForm({ onSuccess }: SupportFormProps) {
       }
     } catch {
       setStatus("error");
-      setFeedback("Network error while sending message. Please retry.");
+      setFeedback("Network error while sending message. Please try again.");
     }
   };
 
@@ -142,7 +172,7 @@ export function SupportForm({ onSuccess }: SupportFormProps) {
       {status === "error" && (
         <div
           role="alert"
-          className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-medium text-rose-800"
+          className="rounded-2xl border border-amber-200 bg-amber-50/90 px-4 py-2.5 text-xs font-medium text-amber-900"
         >
           {feedback}
         </div>

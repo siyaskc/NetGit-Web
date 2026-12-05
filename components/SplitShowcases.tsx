@@ -65,7 +65,7 @@ export function SplitShowcases() {
   return (
     <section
       id="features"
-      className="relative scroll-mt-24 bg-white px-4 py-20 sm:px-6 sm:py-28"
+      className="relative scroll-mt-24 bg-white/75 px-4 py-20 backdrop-blur-[2px] sm:px-6 sm:py-28"
     >
       <div className="mx-auto max-w-6xl space-y-24 sm:space-y-32">
         {/* ROW 1: Text Left, Interactive Coded AI Root-Cause UI Right */}

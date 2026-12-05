@@ -3,7 +3,6 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2, FileCode2, ShieldCheck, Sparkles } from "lucide-react";
-import { GeminiAtmosphere } from "@/components/GeminiAtmosphere";
 import { useLatestRelease } from "@/components/ReleaseProvider";
 import { PeachPillButton } from "@/components/ui/PeachPillButton";
 
@@ -13,10 +12,8 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[88vh] items-center justify-center overflow-hidden bg-gradient-to-b from-white via-[#F8FAFC] to-[#F8FAFC] px-4 pt-32 pb-20 sm:px-6 sm:pt-36 sm:pb-24"
+      className="relative flex min-h-[88vh] items-center justify-center overflow-hidden px-4 pt-32 pb-20 sm:px-6 sm:pt-36 sm:pb-24"
     >
-      {/* Gemini-inspired serene bluish-indigo atmospheric glow */}
-      <GeminiAtmosphere />
 
       <div className="relative z-10 mx-auto max-w-4xl text-center">
         <motion.div
