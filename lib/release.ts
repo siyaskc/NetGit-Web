@@ -20,24 +20,25 @@ export const GITHUB_REPO_URL = "https://github.com/siyaskc/NetGit";
 export const GITHUB_LATEST_API_URL =
   "https://api.github.com/repos/siyaskc/NetGit/releases/latest";
 export const DEVELOPER_PORTFOLIO_URL = "https://siyas.vercel.app/";
+export const PRODUCTION_SITE_URL = "https://net-git.pages.dev";
 
 export const FALLBACK_RELEASE: ReleaseInfo = {
-  version: "v2.0.0",
-  releaseName: "NetGit 2.0.0",
-  installerName: "NetGit-Setup-v2.0.exe",
+  version: "v3.0.0",
+  releaseName: "NetGit 3.0.0",
+  installerName: "NetGit-Setup-v3.0.exe",
   installerUrl:
-    "https://github.com/siyaskc/NetGit/releases/latest/download/NetGit-Setup-v2.0.exe",
-  installerSize: "21.5 MB",
-  installerBytes: 22492669,
+    "https://github.com/siyaskc/NetGit/releases/latest/download/NetGit-Setup-v3.0.exe",
+  installerSize: "23.8 MB",
+  installerBytes: 24905826,
   portableName: "netgit.exe",
   portableUrl:
     "https://github.com/siyaskc/NetGit/releases/latest/download/netgit.exe",
-  portableSize: "19.7 MB",
-  portableBytes: 20677647,
+  portableSize: "22.0 MB",
+  portableBytes: 23110865,
   checksumUrl:
     "https://github.com/siyaskc/NetGit/releases/latest/download/SHA256SUMS.txt",
-  publishedAt: "2026-12-05T05:56:21Z",
-  formattedDate: "Dec 5, 2026",
+  publishedAt: "2026-12-06T08:16:25Z",
+  formattedDate: "Dec 6, 2026",
   releaseNotesUrl: "https://github.com/siyaskc/NetGit/releases/latest",
   source: "fallback",
 };
@@ -56,9 +57,55 @@ export interface GitHubReleasePayload {
   assets?: GitHubAsset[];
 }
 
+/**
+ * Strictly validates that URLs fetched from GitHub Releases API belong
+ * to the official https://github.com/siyaskc/NetGit/ repository path.
+ */
+export function sanitizeNetGitUrl(rawUrl: unknown, fallbackUrl: string): string {
+  if (typeof rawUrl !== "string") {
+    return fallbackUrl;
+  }
+  const trimmed = rawUrl.trim();
+  try {
+    const parsed = new URL(trimmed);
+    if (
+      parsed.protocol === "https:" &&
+      parsed.hostname === "github.com" &&
+      parsed.pathname.startsWith("/siyaskc/NetGit/")
+    ) {
+      return parsed.toString();
+    }
+  } catch {
+    return fallbackUrl;
+  }
+  return fallbackUrl;
+}
+
+export function sanitizeVersionTag(rawTag: unknown): string {
+  if (typeof rawTag !== "string") {
+    return FALLBACK_RELEASE.version;
+  }
+  const trimmed = rawTag.trim();
+  if (/^v?[0-9]+\.[0-9]+(\.[0-9]+)?(-[a-zA-Z0-9.-]+)?$/.test(trimmed)) {
+    return trimmed;
+  }
+  return FALLBACK_RELEASE.version;
+}
+
+export function sanitizeAssetName(rawName: unknown, fallbackName: string): string {
+  if (typeof rawName !== "string") {
+    return fallbackName;
+  }
+  const trimmed = rawName.trim();
+  if (/^[a-zA-Z0-9._-]+$/.test(trimmed) && trimmed.length <= 80) {
+    return trimmed;
+  }
+  return fallbackName;
+}
+
 export function formatBytesToMB(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) {
-    return "21.0 MB";
+    return FALLBACK_RELEASE.installerSize;
   }
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
@@ -92,38 +139,65 @@ export function normalizeGitHubRelease(
     assets.find((asset) => /^netgit\.exe$/i.test(asset.name)) ??
     assets.find(
       (asset) =>
-        /\.exe$/i.test(asset.name) &&
-        asset.name !== installerAsset?.name
+        /\.exe$/i.test(asset.name) && asset.name !== installerAsset?.name
     );
 
   const checksumAsset = assets.find((asset) =>
     /sha256|checksum/i.test(asset.name)
   );
 
-  const version = payload.tag_name?.trim() || FALLBACK_RELEASE.version;
+  const version = sanitizeVersionTag(payload.tag_name);
+  const safeReleaseName =
+    typeof payload.name === "string" && payload.name.trim().length > 0
+      ? payload.name.trim().slice(0, 80)
+      : `NetGit ${version}`;
 
   return {
     version,
-    releaseName: payload.name?.trim() || `NetGit ${version}`,
-    installerName: installerAsset?.name || FALLBACK_RELEASE.installerName,
-    installerUrl:
-      installerAsset?.browser_download_url || FALLBACK_RELEASE.installerUrl,
+    releaseName: safeReleaseName,
+    installerName: sanitizeAssetName(
+      installerAsset?.name,
+      FALLBACK_RELEASE.installerName
+    ),
+    installerUrl: sanitizeNetGitUrl(
+      installerAsset?.browser_download_url,
+      FALLBACK_RELEASE.installerUrl
+    ),
     installerSize: installerAsset
       ? formatBytesToMB(installerAsset.size)
       : FALLBACK_RELEASE.installerSize,
-    installerBytes: installerAsset?.size ?? FALLBACK_RELEASE.installerBytes,
-    portableName: portableAsset?.name || FALLBACK_RELEASE.portableName,
-    portableUrl:
-      portableAsset?.browser_download_url || FALLBACK_RELEASE.portableUrl,
+    installerBytes:
+      typeof installerAsset?.size === "number" && installerAsset.size > 0
+        ? installerAsset.size
+        : FALLBACK_RELEASE.installerBytes,
+    portableName: sanitizeAssetName(
+      portableAsset?.name,
+      FALLBACK_RELEASE.portableName
+    ),
+    portableUrl: sanitizeNetGitUrl(
+      portableAsset?.browser_download_url,
+      FALLBACK_RELEASE.portableUrl
+    ),
     portableSize: portableAsset
       ? formatBytesToMB(portableAsset.size)
       : FALLBACK_RELEASE.portableSize,
-    portableBytes: portableAsset?.size ?? FALLBACK_RELEASE.portableBytes,
-    checksumUrl:
-      checksumAsset?.browser_download_url || FALLBACK_RELEASE.checksumUrl,
-    publishedAt: payload.published_at || FALLBACK_RELEASE.publishedAt,
+    portableBytes:
+      typeof portableAsset?.size === "number" && portableAsset.size > 0
+        ? portableAsset.size
+        : FALLBACK_RELEASE.portableBytes,
+    checksumUrl: sanitizeNetGitUrl(
+      checksumAsset?.browser_download_url,
+      FALLBACK_RELEASE.checksumUrl
+    ),
+    publishedAt:
+      typeof payload.published_at === "string"
+        ? payload.published_at
+        : FALLBACK_RELEASE.publishedAt,
     formattedDate: formatReleaseDate(payload.published_at),
-    releaseNotesUrl: payload.html_url || FALLBACK_RELEASE.releaseNotesUrl,
+    releaseNotesUrl: sanitizeNetGitUrl(
+      payload.html_url,
+      FALLBACK_RELEASE.releaseNotesUrl
+    ),
     source: "github",
   };
 }

@@ -6,7 +6,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 interface PeachPillButtonProps {
   children: React.ReactNode;
-  variant?: "primary" | "glass" | "white";
+  variant?: "primary" | "glass" | "white" | "banner-glass";
   icon?: "arrow-up-right" | "download";
   onClick?: () => void;
   href?: string;
@@ -43,17 +43,21 @@ export function PeachPillButton({
 
   const variantStyles =
     variant === "primary"
-      ? "bg-[#2563EB] text-white shadow-[0_12px_30px_rgba(37,99,235,0.28)] hover:bg-[#1D4ED8] hover:shadow-[0_16px_36px_rgba(37,99,235,0.38)]"
+      ? "bg-[#2563EB] text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.28),0_12px_30px_rgba(37,99,235,0.3)] hover:bg-[#1D4ED8] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.36),0_16px_36px_rgba(37,99,235,0.4)]"
       : variant === "white"
-      ? "bg-white text-[#0B1120] shadow-[0_12px_30px_rgba(11,17,32,0.16)] hover:bg-sky-50"
-      : "border border-slate-200/90 bg-white/80 text-[#0B1120] backdrop-blur-xl shadow-[0_10px_28px_rgba(37,99,235,0.08)] hover:border-blue-300 hover:bg-white";
+      ? "bg-white text-[#0B1120] shadow-[0_12px_30px_rgba(11,17,32,0.18)] hover:bg-sky-50"
+      : variant === "banner-glass"
+      ? "border border-white/30 bg-white/15 text-white backdrop-blur-xl shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25),0_12px_30px_rgba(11,17,32,0.22)] hover:border-white/50 hover:bg-white/25"
+      : "liquid-glass liquid-glass-hover text-[#0B1120] dark:text-white";
 
   const circleStyles =
     variant === "primary"
       ? "bg-white text-[#2563EB]"
       : variant === "white"
       ? "bg-[#2563EB] text-white"
-      : "bg-[#0B1120] text-white group-hover:bg-[#2563EB]";
+      : variant === "banner-glass"
+      ? "bg-white text-[#0B1120]"
+      : "bg-[#0B1120] text-white group-hover:bg-[#2563EB] dark:bg-white dark:text-[#0B1120] dark:group-hover:bg-[#38BDF8]";
 
   const ArrowIcon = icon === "download" ? ArrowDown : ArrowUpRight;
 

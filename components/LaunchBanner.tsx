@@ -10,18 +10,18 @@ export function LaunchBanner() {
   const { release, triggerDownload } = useLatestRelease();
 
   return (
-    <section className="relative bg-transparent px-4 pb-20 sm:px-6 sm:pb-24">
+    <section className="relative px-4 pb-20 sm:px-6 sm:pb-24">
       <div className="mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="relative overflow-hidden rounded-[2.25rem] bg-gradient-to-br from-[#0B1120] via-[#172E6E] to-[#2563EB] px-6 py-14 text-center text-white shadow-[0_28px_72px_rgba(37,99,235,0.2)] sm:px-12 sm:py-20"
+          className="relative overflow-hidden rounded-[2.25rem] border border-white/25 bg-gradient-to-br from-[#0B1120] via-[#172E6E] to-[#2563EB] px-6 py-14 text-center text-white shadow-[0_28px_72px_rgba(37,99,235,0.24)] backdrop-blur-2xl sm:px-12 sm:py-20"
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-radial from-sky-400/30 via-blue-400/10 to-transparent blur-3xl"
+            className="pointer-events-none absolute -top-24 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-radial from-sky-400/35 via-blue-400/15 to-transparent blur-3xl"
           />
 
           <div className="relative z-10 mx-auto max-w-2xl">
@@ -50,7 +50,7 @@ export function LaunchBanner() {
 
               <PeachPillButton
                 size="lg"
-                variant="glass"
+                variant="banner-glass"
                 icon="arrow-up-right"
                 href={GITHUB_REPO_URL}
                 target="_blank"

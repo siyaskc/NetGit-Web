@@ -23,12 +23,12 @@ const ROLE_CHECKBOXES: Record<MiniRole, string[]> = {
 function ReadOnlyShieldGlyph() {
   return (
     <svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true">
-      <rect width="42" height="42" rx="12" fill="#EFF6FF" />
+      <rect width="42" height="42" rx="12" fill="rgba(37, 99, 235, 0.12)" />
       <path
         d="M21 9L30 13V20.5C30 26.2 26.1 31.1 21 33C15.9 31.1 12 26.2 12 20.5V13L21 9Z"
         stroke="#2563EB"
         strokeWidth="2"
-        fill="#FFFFFF"
+        fill="rgba(255, 255, 255, 0.85)"
       />
       <path
         d="M17.5 21L20 23.5L25 18"
@@ -44,8 +44,8 @@ function ReadOnlyShieldGlyph() {
 function AuditRadarGlyph() {
   return (
     <svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true">
-      <rect width="42" height="42" rx="12" fill="#EFF6FF" />
-      <circle cx="21" cy="21" r="10" stroke="#93C5FD" strokeWidth="1.6" />
+      <rect width="42" height="42" rx="12" fill="rgba(37, 99, 235, 0.12)" />
+      <circle cx="21" cy="21" r="10" stroke="#60A5FA" strokeWidth="1.6" />
       <circle cx="21" cy="21" r="5.5" stroke="#2563EB" strokeWidth="1.8" />
       <line
         x1="21"
@@ -65,7 +65,7 @@ function AuditRadarGlyph() {
 function RoleMatrixGlyph() {
   return (
     <svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true">
-      <rect width="42" height="42" rx="12" fill="#EFF6FF" />
+      <rect width="42" height="42" rx="12" fill="rgba(37, 99, 235, 0.12)" />
       <rect x="11" y="12" width="8" height="8" rx="2.5" fill="#2563EB" />
       <rect
         x="23"
@@ -75,7 +75,7 @@ function RoleMatrixGlyph() {
         rx="2.5"
         stroke="#2563EB"
         strokeWidth="1.8"
-        fill="#FFFFFF"
+        fill="rgba(255, 255, 255, 0.85)"
       />
       <rect
         x="11"
@@ -85,7 +85,7 @@ function RoleMatrixGlyph() {
         rx="2.5"
         stroke="#38BDF8"
         strokeWidth="1.8"
-        fill="#FFFFFF"
+        fill="rgba(255, 255, 255, 0.85)"
       />
       <rect x="23" y="23" width="8" height="8" rx="2.5" fill="#38BDF8" />
     </svg>
@@ -113,7 +113,7 @@ export function EnginePillars() {
   return (
     <section
       id="engine"
-      className="relative scroll-mt-24 bg-[#F8FAFC]/65 px-4 py-20 backdrop-blur-[2px] sm:px-6 sm:py-28"
+      className="relative scroll-mt-24 px-4 py-20 sm:px-6 sm:py-28"
     >
       <div className="mx-auto max-w-6xl">
         <motion.div
@@ -123,16 +123,16 @@ export function EnginePillars() {
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="mx-auto max-w-3xl text-center"
         >
-          <span className="inline-flex items-center rounded-full border border-blue-200/70 bg-blue-50/90 px-3 py-1 text-xs font-medium tracking-wide text-blue-600 shadow-xs">
+          <span className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1 text-xs font-medium tracking-wide text-blue-600 dark:text-sky-300">
             360° Core Architecture
           </span>
-          <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-[#0B1120] sm:text-5xl">
+          <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-[#0B1120] dark:text-white sm:text-5xl">
             Your all-in-one diagnostic engine.
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#475569] sm:text-lg">
+          <p className="mt-4 text-base leading-relaxed text-[#475569] dark:text-slate-300 sm:text-lg">
             25+ automated checks, security audits, and live monitoring —
             everything IT Support and Network Engineers need in one{" "}
-            <code className="rounded bg-blue-50 px-1.5 py-0.5 font-mono text-sm font-medium text-blue-600">
+            <code className="rounded bg-blue-500/10 px-1.5 py-0.5 font-mono text-sm font-medium text-blue-600 dark:text-sky-300">
               .exe
             </code>
             , zero hassle.
@@ -147,20 +147,20 @@ export function EnginePillars() {
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
             whileHover={{ y: -6, transition: { duration: 0.2 } }}
-            className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white/90 p-7 shadow-sm transition-shadow duration-200 hover:shadow-[0_16px_36px_-8px_rgba(37,99,235,0.12)]"
+            className="liquid-glass liquid-glass-hover flex flex-col justify-between rounded-3xl p-7"
           >
             <div>
               <ReadOnlyShieldGlyph />
-              <h3 className="mt-6 text-xl font-bold tracking-tight text-[#0B1120]">
+              <h3 className="mt-6 text-xl font-bold tracking-tight text-[#0B1120] dark:text-white">
                 Ironclad Read-Only Safety
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+              <p className="mt-3 text-sm leading-relaxed text-[#475569] dark:text-slate-300">
                 Inspects adapters, DNS, firewall, and registry without ever
                 altering system settings automatically. Safe for locked-down
                 enterprise endpoints and strict change-control policies.
               </p>
             </div>
-            <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 text-xs font-medium text-blue-600">
+            <div className="mt-6 flex items-center justify-between border-t border-slate-200/60 pt-4 text-xs font-medium text-blue-600 dark:border-white/10 dark:text-sky-300">
               <span>Zero Registry Mutations</span>
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
             </div>
@@ -173,20 +173,20 @@ export function EnginePillars() {
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
             whileHover={{ y: -6, transition: { duration: 0.2 } }}
-            className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white/90 p-7 shadow-sm transition-shadow duration-200 hover:shadow-[0_16px_36px_-8px_rgba(37,99,235,0.12)]"
+            className="liquid-glass liquid-glass-hover flex flex-col justify-between rounded-3xl p-7"
           >
             <div>
               <AuditRadarGlyph />
-              <h3 className="mt-6 text-xl font-bold tracking-tight text-[#0B1120]">
+              <h3 className="mt-6 text-xl font-bold tracking-tight text-[#0B1120] dark:text-white">
                 Zero-Dependency Built-In Audits
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+              <p className="mt-3 text-sm leading-relaxed text-[#475569] dark:text-slate-300">
                 Built-in multi-threaded port scanner, LAN sweep, and SSL/TLS
                 certificate inspector—no Nmap, Npcap drivers, or external agent
                 packages required.
               </p>
             </div>
-            <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 text-xs font-medium text-blue-600">
+            <div className="mt-6 flex items-center justify-between border-t border-slate-200/60 pt-4 text-xs font-medium text-blue-600 dark:border-white/10 dark:text-sky-300">
               <span>Pure-Python LAN + TLS Engine</span>
               <span className="h-2 w-2 rounded-full bg-sky-400" />
             </div>
@@ -199,22 +199,24 @@ export function EnginePillars() {
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.5, delay: 0.16, ease: "easeOut" }}
             whileHover={{ y: -6, transition: { duration: 0.2 } }}
-            className="flex flex-col justify-between rounded-3xl border border-blue-200/75 bg-white/90 p-7 shadow-sm transition-shadow duration-200 hover:shadow-[0_16px_36px_-8px_rgba(37,99,235,0.12)]"
+            className="liquid-glass liquid-glass-hover flex flex-col justify-between rounded-3xl p-7"
           >
             <div>
               <RoleMatrixGlyph />
-              <h3 className="mt-6 text-xl font-bold tracking-tight text-[#0B1120]">
+              <h3 className="mt-6 text-xl font-bold tracking-tight text-[#0B1120] dark:text-white">
                 Role-Based Precision
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+              <p className="mt-3 text-sm leading-relaxed text-[#475569] dark:text-slate-300">
                 Switch between{" "}
-                <span className="font-semibold text-[#0B1120]">IT Support</span>
+                <span className="font-semibold text-[#0B1120] dark:text-white">
+                  IT Support
+                </span>
                 ,{" "}
-                <span className="font-semibold text-[#0B1120]">
+                <span className="font-semibold text-[#0B1120] dark:text-white">
                   Network Engineer
                 </span>
                 , and{" "}
-                <span className="font-semibold text-[#0B1120]">
+                <span className="font-semibold text-[#0B1120] dark:text-white">
                   Security Analyst
                 </span>{" "}
                 profiles with customizable scan checkboxes.
@@ -229,8 +231,8 @@ export function EnginePillars() {
                       onClick={() => setActiveRole(role)}
                       className={`cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                         activeRole === role
-                          ? "bg-blue-600 text-white"
-                          : "bg-slate-100 text-[#475569] hover:text-[#0B1120]"
+                          ? "bg-blue-600 text-white shadow-sm"
+                          : "border border-white/80 bg-white/70 text-[#475569] hover:text-[#0B1120] dark:border-white/15 dark:bg-white/10 dark:text-slate-300 dark:hover:text-white"
                       }`}
                     >
                       {role}
@@ -247,10 +249,10 @@ export function EnginePillars() {
                       key={label}
                       type="button"
                       onClick={() => toggleItem(label)}
-                      className="flex w-full cursor-pointer items-center gap-2 rounded-xl bg-[#F8FAFC] px-3 py-1.5 text-left text-xs font-medium text-[#0B1120] transition-colors hover:bg-blue-50/70"
+                      className="flex w-full cursor-pointer items-center gap-2 rounded-xl border border-white/70 bg-white/60 px-3 py-1.5 text-left text-xs font-medium text-[#0B1120] transition-colors hover:bg-blue-50/70 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10"
                     >
                       {checked ? (
-                        <CheckSquare className="h-4 w-4 shrink-0 text-blue-600" />
+                        <CheckSquare className="h-4 w-4 shrink-0 text-blue-600 dark:text-sky-400" />
                       ) : (
                         <Square className="h-4 w-4 shrink-0 text-slate-400" />
                       )}

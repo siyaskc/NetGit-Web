@@ -1,14 +1,17 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  Check,
   CheckCircle2,
+  Copy,
   Download,
   ExternalLink,
   MousePointerClick,
   ShieldAlert,
   ShieldCheck,
+  Terminal,
   X,
 } from "lucide-react";
 import { useLatestRelease } from "@/components/ReleaseProvider";
@@ -16,6 +19,7 @@ import { useLatestRelease } from "@/components/ReleaseProvider";
 export function DownloadModal() {
   const { release, activeDownload, isModalOpen, closeModal } =
     useLatestRelease();
+  const [copiedHashCmd, setCopiedHashCmd] = useState(false);
 
   useEffect(() => {
     if (!isModalOpen) return;
@@ -40,6 +44,18 @@ export function DownloadModal() {
   const fileName = isPortable ? release.portableName : release.installerName;
   const fileSize = isPortable ? release.portableSize : release.installerSize;
   const fileUrl = isPortable ? release.portableUrl : release.installerUrl;
+  const certutilCmd = `certutil -hashfile ${fileName} SHA256`;
+  const linuxCmd = `sha256sum ${fileName}`;
+
+  const handleCopyCommand = async () => {
+    try {
+      await navigator.clipboard.writeText(certutilCmd);
+    } catch {
+      // Visual confirmation fallback
+    }
+    setCopiedHashCmd(true);
+    window.setTimeout(() => setCopiedHashCmd(false), 1800);
+  };
 
   return (
     <AnimatePresence>
@@ -55,7 +71,7 @@ export function DownloadModal() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeModal}
-            className="fixed inset-0 bg-[#0B1120]/45 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#050814]/55 backdrop-blur-sm"
           />
 
           <motion.div
@@ -63,9 +79,9 @@ export function DownloadModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 10 }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
-            className="relative z-10 w-full max-w-xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_32px_90px_rgba(11,17,32,0.28)]"
+            className="liquid-glass relative z-10 max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-slate-100 bg-gradient-to-r from-blue-50/80 via-white to-sky-50/70 px-6 py-5">
+            <div className="flex items-start justify-between gap-4 border-b border-slate-200/60 px-6 py-5 dark:border-white/10">
               <div className="flex items-center gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#2563EB] text-white shadow-md shadow-blue-600/25">
                   <Download className="h-5 w-5 text-sky-100" />
@@ -73,11 +89,11 @@ export function DownloadModal() {
                 <div>
                   <h2
                     id="download-modal-title"
-                    className="text-base font-bold text-[#0B1120] sm:text-lg"
+                    className="text-base font-bold text-[#0B1120] dark:text-white sm:text-lg"
                   >
-                    Download Started — 3-Step SmartScreen Install Guide
+                    Download Started — Quick Install &amp; Integrity Guide
                   </h2>
-                  <p className="font-mono text-xs text-[#475569]">
+                  <p className="font-mono text-xs text-[#475569] dark:text-slate-300">
                     {fileName} · {release.version} ({fileSize})
                   </p>
                 </div>
@@ -87,19 +103,19 @@ export function DownloadModal() {
                 type="button"
                 onClick={closeModal}
                 aria-label="Close install guide"
-                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-[#475569] transition-colors hover:bg-slate-100 hover:text-[#0B1120]"
+                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/80 bg-white/80 text-[#475569] transition-colors hover:bg-white hover:text-[#0B1120] dark:border-white/15 dark:bg-white/10 dark:text-slate-300 dark:hover:bg-white/20 dark:hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <div className="space-y-4 px-6 py-5">
-              <div className="rounded-2xl border border-amber-200/80 bg-amber-50/70 p-3.5 text-xs leading-relaxed text-amber-950">
+              <div className="rounded-2xl border border-amber-300/70 bg-amber-50/85 p-3.5 text-xs leading-relaxed text-amber-950 dark:border-amber-400/25 dark:bg-amber-500/15 dark:text-amber-100">
                 <span className="inline-flex items-center gap-1.5 font-bold">
-                  <ShieldAlert className="h-4 w-4 text-amber-600" />
+                  <ShieldAlert className="h-4 w-4 text-amber-600 dark:text-amber-300" />
                   Why does Windows SmartScreen appear?
                 </span>
-                <p className="mt-1 text-amber-900">
+                <p className="mt-1 text-amber-900 dark:text-amber-200/90">
                   Independent unsigned Windows utilities trigger Microsoft
                   Defender SmartScreen on first run. Follow these 3 quick
                   steps:
@@ -107,26 +123,26 @@ export function DownloadModal() {
               </div>
 
               <div className="space-y-2.5">
-                <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5">
+                <div className="flex items-start gap-3 rounded-2xl border border-white/80 bg-white/65 p-3.5 ring-1 ring-slate-200/50 dark:border-white/10 dark:bg-white/5 dark:ring-white/5">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2563EB] font-mono text-xs font-bold text-white">
                     1
                   </span>
-                  <p className="text-sm text-[#475569]">
+                  <p className="text-sm text-[#475569] dark:text-slate-300">
                     Open{" "}
-                    <code className="rounded bg-white px-1.5 py-0.5 font-mono text-xs font-semibold text-[#0B1120] ring-1 ring-slate-200">
+                    <code className="rounded bg-white px-1.5 py-0.5 font-mono text-xs font-semibold text-[#0B1120] ring-1 ring-slate-200 dark:bg-white/10 dark:text-white dark:ring-white/15">
                       {fileName}
                     </code>{" "}
                     from your browser downloads.
                   </p>
                 </div>
 
-                <div className="flex items-start gap-3 rounded-2xl border border-blue-200 bg-blue-50/60 p-3.5">
+                <div className="flex items-start gap-3 rounded-2xl border border-blue-200/80 bg-blue-50/75 p-3.5 dark:border-blue-400/25 dark:bg-blue-500/15">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2563EB] font-mono text-xs font-bold text-white">
                     2
                   </span>
-                  <p className="text-sm text-[#0B1120]">
+                  <p className="text-sm text-[#0B1120] dark:text-white">
                     Click{" "}
-                    <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 font-semibold text-[#2563EB] ring-1 ring-blue-200">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 font-semibold text-[#2563EB] ring-1 ring-blue-200 dark:bg-slate-900 dark:text-sky-300 dark:ring-blue-400/30">
                       <MousePointerClick className="h-3.5 w-3.5" />
                       More info
                     </span>{" "}
@@ -138,28 +154,61 @@ export function DownloadModal() {
                   </p>
                 </div>
 
-                <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5">
+                <div className="flex items-start gap-3 rounded-2xl border border-white/80 bg-white/65 p-3.5 ring-1 ring-slate-200/50 dark:border-white/10 dark:bg-white/5 dark:ring-white/5">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2563EB] font-mono text-xs font-bold text-white">
                     3
                   </span>
-                  <div className="flex items-center gap-2 text-sm text-[#475569]">
+                  <div className="flex items-center gap-2 text-sm text-[#475569] dark:text-slate-300">
                     <span>
                       Accept license, grant UAC PowerShell access, and click{" "}
-                      <strong className="text-[#0B1120]">Run 360° Scan</strong>.
+                      <strong className="text-[#0B1120] dark:text-white">
+                        Run 360° Scan
+                      </strong>
+                      .
                     </span>
-                    <CheckCircle2 className="hidden h-4 w-4 shrink-0 text-emerald-600 sm:block" />
+                    <CheckCircle2 className="hidden h-4 w-4 shrink-0 text-emerald-500 sm:block" />
                   </div>
                 </div>
               </div>
+
+              {/* SHA-256 Verification Commands */}
+              <div className="rounded-2xl bg-[#0B1120] p-4 text-white ring-1 ring-white/10">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                  <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-sky-200">
+                    <Terminal className="h-3.5 w-3.5 text-sky-400" />
+                    SHA-256 Verification (Optional Integrity Check)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleCopyCommand}
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 font-medium text-sky-200 hover:bg-white/20"
+                  >
+                    {copiedHashCmd ? (
+                      <>
+                        <Check className="h-3 w-3 text-emerald-300" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3 w-3" />
+                        <span>Copy Windows CMD</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+                <pre className="mt-2 overflow-x-auto font-mono text-xs text-sky-300">
+                  {`Windows: ${certutilCmd}\nLinux:   ${linuxCmd}`}
+                </pre>
+              </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-[#F8FAFC] px-6 py-4 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/60 px-6 py-4 text-xs dark:border-white/10">
               <div className="flex flex-wrap items-center gap-4">
                 <a
                   href={fileUrl}
                   download={fileName}
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-[#2563EB] hover:underline"
+                  className="inline-flex items-center gap-1 font-semibold text-[#2563EB] hover:underline dark:text-sky-300"
                 >
                   <span>Didn&apos;t start? Retry download</span>
                   <ExternalLink className="h-3.5 w-3.5" />
@@ -168,9 +217,9 @@ export function DownloadModal() {
                   href={release.checksumUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-[#475569] hover:text-[#2563EB]"
+                  className="inline-flex items-center gap-1 font-medium text-[#475569] hover:text-[#2563EB] dark:text-slate-300 dark:hover:text-sky-300"
                 >
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#2563EB]" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#2563EB] dark:text-sky-400" />
                   <span>SHA256SUMS.txt</span>
                 </a>
               </div>
@@ -178,7 +227,7 @@ export function DownloadModal() {
               <button
                 type="button"
                 onClick={closeModal}
-                className="cursor-pointer rounded-full bg-[#0B1120] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2563EB]"
+                className="cursor-pointer rounded-full bg-[#0B1120] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2563EB] dark:bg-white dark:text-[#0B1120] dark:hover:bg-sky-100"
               >
                 Got it
               </button>

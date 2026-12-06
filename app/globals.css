@@ -1,8 +1,17 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #f8fafc;
   --foreground: #0b1120;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #050814;
+  --foreground: #f8fafc;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -24,6 +33,7 @@ body {
     sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 h1,
@@ -35,17 +45,96 @@ h4 {
 }
 
 ::selection {
-  background: rgba(37, 99, 235, 0.14);
-  color: #1d4ed8;
+  background: rgba(37, 99, 235, 0.22);
+  color: #2563eb;
 }
 
+.dark ::selection {
+  background: rgba(56, 189, 248, 0.28);
+  color: #e0f2fe;
+}
+
+/* Liquid Glass surface helper for refined frosted translucency + specular edge */
+.liquid-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.56) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0 0 rgba(37, 99, 235, 0.06),
+    0 20px 50px -14px rgba(37, 99, 235, 0.1);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+
+.dark .liquid-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(15, 23, 42, 0.72) 0%,
+    rgba(9, 14, 30, 0.58) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 0 rgba(56, 189, 248, 0.08),
+    0 24px 56px -14px rgba(2, 6, 23, 0.75);
+}
+
+.liquid-glass-hover {
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.liquid-glass-hover:hover {
+  border-color: rgba(59, 130, 246, 0.45);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
+    0 24px 54px -10px rgba(37, 99, 235, 0.16);
+}
+
+.dark .liquid-glass-hover:hover {
+  border-color: rgba(56, 189, 248, 0.38);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+    0 24px 60px -10px rgba(37, 99, 235, 0.28);
+}
+
+.liquid-glass-strong {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(248, 250, 252, 0.96) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 1),
+    0 20px 50px -10px rgba(37, 99, 235, 0.16);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+}
+
+.dark .liquid-glass-strong {
+  background: linear-gradient(
+    145deg,
+    rgba(11, 17, 32, 0.97) 0%,
+    rgba(8, 13, 30, 0.95) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    0 22px 54px -12px rgba(2, 6, 23, 0.9);
+}
+
+/* Gemini-style ambient blue light flow */
 @keyframes geminiDriftOne {
   0%,
   100% {
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(60px, 34px, 0) scale(1.08);
+    transform: translate3d(70px, 36px, 0) scale(1.09);
   }
 }
 
@@ -55,7 +144,7 @@ h4 {
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(-55px, 42px, 0) scale(1.1);
+    transform: translate3d(-64px, 44px, 0) scale(1.1);
   }
 }
 
@@ -65,29 +154,45 @@ h4 {
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(42px, -46px, 0) scale(1.06);
+    transform: translate3d(48px, -48px, 0) scale(1.07);
+  }
+}
+
+@keyframes geminiRibbonWave {
+  0%,
+  100% {
+    transform: translate3d(-4%, 0, 0) rotate(-6deg) scaleX(1);
+  }
+  50% {
+    transform: translate3d(4%, 24px, 0) rotate(-3deg) scaleX(1.06);
   }
 }
 
 .gemini-orb-1 {
-  animation: geminiDriftOne 18s ease-in-out infinite;
+  animation: geminiDriftOne 17s ease-in-out infinite;
   will-change: transform;
 }
 
 .gemini-orb-2 {
-  animation: geminiDriftTwo 22s ease-in-out infinite;
+  animation: geminiDriftTwo 21s ease-in-out infinite;
   will-change: transform;
 }
 
 .gemini-orb-3 {
-  animation: geminiDriftThree 20s ease-in-out infinite;
+  animation: geminiDriftThree 19s ease-in-out infinite;
+  will-change: transform;
+}
+
+.gemini-wave {
+  animation: geminiRibbonWave 24s ease-in-out infinite;
   will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .gemini-orb-1,
   .gemini-orb-2,
-  .gemini-orb-3 {
+  .gemini-orb-3,
+  .gemini-wave {
     animation: none;
   }
 }
