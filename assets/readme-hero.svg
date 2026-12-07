@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420" role="img" aria-label="Cyan and charcoal NetGit diagnostic window with a scan radar, passing checks and a zero-bytes-leave-your-PC badge">
+  <title>NetGit diagnostic window</title>
+  <style>
+    .sweep { transform-origin: 200px 190px; animation: sweep 4s linear infinite; }
+    @keyframes sweep { to { transform: rotate(360deg); } }
+    .ping { animation: ping 2.4s ease-out infinite; transform-origin: center; }
+    @keyframes ping { 0% { opacity: .9; } 100% { opacity: 0; } }
+    .blink { animation: blink 1.4s steps(2,start) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .bob { animation: bob 3.6s ease-in-out infinite; }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    text { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f14"/>
+      <stop offset="1" stop-color="#1b212b"/>
+    </linearGradient>
+    <radialGradient id="radar" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#00e5ff" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#00e5ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00e5ff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#00e5ff" stop-opacity=".8"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="frame"><rect width="400" height="420" rx="22"/></clipPath>
+    <clipPath id="disc"><circle cx="200" cy="190" r="104"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="400" height="420" fill="url(#bg)"/>
+
+    <!-- faint grid -->
+    <g stroke="#00e5ff" stroke-opacity=".07">
+      <path d="M0 60H400M0 120H400M0 180H400M0 240H400M0 300H400M0 360H400"/>
+      <path d="M50 0V420M100 0V420M150 0V420M200 0V420M250 0V420M300 0V420M350 0V420"/>
+    </g>
+
+    <!-- window chrome -->
+    <rect x="24" y="24" width="352" height="372" rx="14" fill="#10151c" stroke="#00e5ff" stroke-width="2.5" filter="url(#glow)"/>
+    <path d="M24 38 a14 14 0 0 1 14 -14 H362 a14 14 0 0 1 14 14 V58 H24 Z" fill="#1c2430"/>
+    <circle cx="44" cy="41" r="5" fill="#ff5f56"/>
+    <circle cx="62" cy="41" r="5" fill="#ffbd2e"/>
+    <circle cx="80" cy="41" r="5" fill="#27c93f"/>
+    <text x="200" y="45" font-size="11" fill="#7fe9ff" text-anchor="middle">NetGit · Full 360° Scan</text>
+
+    <!-- radar -->
+    <circle cx="200" cy="190" r="104" fill="url(#radar)"/>
+    <g fill="none" stroke="#00e5ff" stroke-opacity=".55">
+      <circle cx="200" cy="190" r="104"/>
+      <circle cx="200" cy="190" r="70"/>
+      <circle cx="200" cy="190" r="36"/>
+      <path d="M96 190H304M200 86V294"/>
+    </g>
+    <g clip-path="url(#disc)">
+      <g class="sweep">
+        <path d="M200 190 L304 190 A104 104 0 0 0 286 130 Z" fill="url(#beam)"/>
+        <line x1="200" y1="190" x2="304" y2="190" stroke="#00e5ff" stroke-width="2"/>
+      </g>
+    </g>
+    <!-- detected hosts -->
+    <g>
+      <circle cx="252" cy="148" r="5" fill="#39ff14" filter="url(#glow)"/>
+      <circle cx="252" cy="148" r="5" fill="none" stroke="#39ff14" class="ping"/>
+      <circle cx="150" cy="226" r="5" fill="#00e5ff" filter="url(#glow)"/>
+      <circle cx="226" cy="238" r="5" fill="#39ff14" filter="url(#glow)"/>
+      <circle cx="170" cy="140" r="5" fill="#ffbd2e" filter="url(#glow)"/>
+      <circle cx="200" cy="190" r="6" fill="#ffffff"/>
+    </g>
+
+    <!-- result rows -->
+    <g font-size="11">
+      <rect x="44" y="312" width="312" height="22" rx="6" fill="#16202b"/>
+      <text x="56" y="327" fill="#39ff14">✔ Gateway + ARP resolution</text>
+      <text x="344" y="327" fill="#39ff14" text-anchor="end">OK</text>
+      <rect x="44" y="338" width="312" height="22" rx="6" fill="#16202b"/>
+      <text x="56" y="353" fill="#39ff14">✔ TLS audit · DNS vs raw IP</text>
+      <text x="344" y="353" fill="#39ff14" text-anchor="end">OK</text>
+      <rect x="44" y="364" width="312" height="22" rx="6" fill="#16202b"/>
+      <text x="56" y="379" fill="#ffd166">▲ Path-MTU check</text>
+      <text x="344" y="379" fill="#ffd166" text-anchor="end">COPY FIX</text>
+    </g>
+
+    <!-- live tag -->
+    <g transform="translate(40,74)">
+      <rect width="86" height="22" rx="11" fill="#0b0f14" stroke="#39ff14" stroke-width="1.5"/>
+      <circle cx="14" cy="11" r="4" fill="#39ff14" class="blink"/>
+      <text x="24" y="15" font-size="10.5" fill="#39ff14">WATCH LIVE</text>
+    </g>
+
+    <!-- floating privacy badge -->
+    <g transform="translate(228,70)"><g class="bob">
+      <rect width="140" height="30" rx="15" fill="#0b0f14" stroke="#00e5ff" stroke-width="2" filter="url(#glow)"/>
+      <text x="70" y="19.5" font-size="11" font-weight="700" fill="#00e5ff" text-anchor="middle">0 bytes leave your PC</text>
+    </g></g>
+  </g>
+  <rect x="1.5" y="1.5" width="397" height="417" rx="21" fill="none" stroke="#00e5ff" stroke-width="3" opacity=".85"/>
+</svg>
