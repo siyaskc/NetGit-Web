@@ -9,48 +9,40 @@ import React, {
   useSyncExternalStore,
 } from "react";
 
-export type ThemeMode = "system" | "light" | "dark";
+export type ThemeMode = "light" | "dark";
 export type ResolvedTheme = "light" | "dark";
 
 const STORAGE_KEY = "netgit-theme";
 const THEME_EVENT = "netgit-theme-change";
 
+/**
+ * Strictly defaults to Light Mode on initial load.
+ * System dark-mode preferences are ignored unless the user explicitly toggles Dark Mode.
+ */
 function parseThemeMode(raw: string | null): ThemeMode {
-  if (raw === "light" || raw === "dark" || raw === "system") {
-    return raw;
-  }
-  return "system";
+  return raw === "dark" ? "dark" : "light";
 }
 
 function getStoredModeSnapshot(): ThemeMode {
-  if (typeof window === "undefined") return "system";
+  if (typeof window === "undefined") return "light";
   try {
     return parseThemeMode(window.localStorage.getItem(STORAGE_KEY));
   } catch {
-    return "system";
+    return "light";
   }
-}
-
-function getSystemDarkSnapshot(): boolean {
-  if (typeof window === "undefined") return false;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches;
 }
 
 function subscribeThemeStore(callback: () => void) {
   if (typeof window === "undefined") return () => {};
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
-  const onMediaChange = () => callback();
   const onStorage = (e: StorageEvent) => {
     if (e.key === null || e.key === STORAGE_KEY) callback();
   };
   const onCustom = () => callback();
 
-  media.addEventListener("change", onMediaChange);
   window.addEventListener("storage", onStorage);
   window.addEventListener(THEME_EVENT, onCustom);
 
   return () => {
-    media.removeEventListener("change", onMediaChange);
     window.removeEventListener("storage", onStorage);
     window.removeEventListener(THEME_EVENT, onCustom);
   };
@@ -60,6 +52,7 @@ interface ThemeContextValue {
   mode: ThemeMode;
   resolvedTheme: ResolvedTheme;
   setMode: (nextMode: ThemeMode) => void;
+  toggleMode: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
@@ -68,19 +61,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const mode = useSyncExternalStore(
     subscribeThemeStore,
     getStoredModeSnapshot,
-    () => "system" as ThemeMode
+    () => "light" as ThemeMode
   );
 
-  const systemPrefersDark = useSyncExternalStore(
-    subscribeThemeStore,
-    getSystemDarkSnapshot,
-    () => false
-  );
-
-  const resolvedTheme: ResolvedTheme =
-    mode === "dark" || (mode === "system" && systemPrefersDark)
-      ? "dark"
-      : "light";
+  const resolvedTheme: ResolvedTheme = mode === "dark" ? "dark" : "light";
 
   useEffect(() => {
     const root = document.documentElement;
@@ -97,9 +81,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     window.dispatchEvent(new Event(THEME_EVENT));
   }, []);
 
+  const toggleMode = useCallback(() => {
+    const current = getStoredModeSnapshot();
+    setMode(current === "dark" ? "light" : "dark");
+  }, [setMode]);
+
   const value = useMemo(
-    () => ({ mode, resolvedTheme, setMode }),
-    [mode, resolvedTheme, setMode]
+    () => ({ mode, resolvedTheme, setMode, toggleMode }),
+    [mode, resolvedTheme, setMode, toggleMode]
   );
 
   return (

@@ -2,40 +2,40 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { EyeOff, KeyRound, RefreshCw, ShieldCheck } from "lucide-react";
+import { EyeOff, KeyRound, ShieldCheck, CheckCheck } from "lucide-react";
 
 const SECURITY_CARDS = [
   {
     icon: ShieldCheck,
     badge: "Zero Cloud",
-    title: "100% Offline Execution",
+    title: "100% Offline & Read-Only",
     description:
-      "Zero telemetry—your IPs, hostnames, and configs never leave your Windows PC. Every Layer 1–7 check, socket sweep, and AI correlation runs strictly in local memory.",
-    meta: "0 bytes transmitted externally",
+      "Every Layer 1–7 probe, AI root-cause rule, and socket scan runs locally across Windows & Linux. Optional BYOK cloud AI never fires unless explicitly enabled.",
+    meta: "0 bytes leave your machine by default",
   },
   {
     icon: KeyRound,
-    badge: "Windows DPAPI",
-    title: "Encrypted API Connectors",
+    badge: "DPAPI & 0600 · Masked AI",
+    title: "Encrypted Keys & Masked BYOK Prompts",
     description:
-      "Optional Windows DPAPI-encrypted local storage for VirusTotal, AbuseIPDB, Slack/Teams webhooks, and Supabase. Credentials remain locked to your Windows user profile.",
-    meta: "OS-level hardware-backed vault",
+      "Stores BYOK LLM, VirusTotal, AbuseIPDB, and webhook keys in Windows DPAPI or Linux ~/.config/NetGit (0700/0600). Prompts are scrubbed with a live Preview before leaving the PC.",
+    meta: "Hardware/OS-backed credential storage",
   },
   {
     icon: EyeOff,
-    badge: "Share-Safe",
-    title: "Automatic Report Anonymization",
+    badge: "Default ON",
+    title: "Automatic Export Anonymization",
     description:
-      "Strips sensitive hostnames, usernames, and internal IP ranges before sharing PDF, HTML, or TXT diagnostic reports externally with vendors or ticketing desks.",
-    meta: "10.20.4.18 → 10.x.x.18",
+      "Every HTML, PDF, TXT, and JSON export masks internal IPs, hostnames, emails, tokens, webhooks, and path usernames automatically (use --no-anonymize only to opt out).",
+    meta: "Opt-out flag: --no-anonymize",
   },
   {
-    icon: RefreshCw,
-    badge: "GitHub Releases",
-    title: "In-App Update Notifier",
+    icon: CheckCheck,
+    badge: "SHA256SUMS.txt",
+    title: "Verify Download & Safe Upgrades",
     description:
-      "Silently checks GitHub Releases so your workstation always stays on the latest diagnostic rules and TLS audit checks—without forced background installers.",
-    meta: "Verify anytime via SHA256SUMS.txt",
+      "Built-in Verify a download… (GUI sidebar & python cli.py verify) validates installers and netgit-linux-x86_64 digests, while AppMutex + CloseApplications=yes upgrade Windows installs cleanly.",
+    meta: "Verified against SHA256SUMS.txt",
   },
 ];
 
@@ -57,11 +57,12 @@ export function SecurityBento() {
             Security &amp; Trust Architecture
           </span>
           <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-[#0B1120] dark:text-white sm:text-5xl">
-            Rock-solid security, everywhere.
+            Hardened by default, everywhere.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#475569] dark:text-slate-300 sm:text-lg">
-            Engineered from the ground up for enterprise change-control desks,
-            air-gapped offices, and privacy-first IT operations.
+            Built with stricter scanner target validation, bounded concurrency,
+            safe redirect handling, private capture folders, and default export
+            anonymization.
           </p>
         </motion.div>
 

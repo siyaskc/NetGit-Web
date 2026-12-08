@@ -12,10 +12,14 @@ const ROLE_CHECKBOXES: Record<MiniRole, string[]> = {
     "DNS vs Raw IP Split",
     "Proxy & Hosts Audit",
   ],
-  Network: ["Path-MTU (1472B)", "5-Hop Tracert", "VLAN & MAC Random"],
+  Network: [
+    "Path-MTU (1472B)",
+    "Linux ip / systemctl Check",
+    "VLAN & MAC Random",
+  ],
   Security: [
     "Multi-Thread Port Scan",
-    "TLS & DPI Check",
+    "TLS & Redirect Audit",
     "VirusTotal / AbuseIPDB",
   ],
 };
@@ -99,10 +103,10 @@ export function EnginePillars() {
     "DNS vs Raw IP Split": true,
     "Proxy & Hosts Audit": true,
     "Path-MTU (1472B)": true,
-    "5-Hop Tracert": true,
+    "Linux ip / systemctl Check": true,
     "VLAN & MAC Random": true,
     "Multi-Thread Port Scan": true,
-    "TLS & DPI Check": true,
+    "TLS & Redirect Audit": true,
     "VirusTotal / AbuseIPDB": true,
   });
 
@@ -124,18 +128,22 @@ export function EnginePillars() {
           className="mx-auto max-w-3xl text-center"
         >
           <span className="liquid-glass inline-flex items-center rounded-full px-3.5 py-1 text-xs font-medium tracking-wide text-blue-600 dark:text-sky-300">
-            360° Core Architecture
+            v4.1.0 Desktop &amp; Engine Architecture
           </span>
           <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-[#0B1120] dark:text-white sm:text-5xl">
-            Your all-in-one diagnostic engine.
+            Sub-second start. Frosted glass control.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#475569] dark:text-slate-300 sm:text-lg">
-            25+ automated checks, security audits, and live monitoring —
-            everything IT Support and Network Engineers need in one{" "}
+            25+ automated Layer 1–7 checks, AI root-cause troubleshooting, and
+            built-in security audits — engineered for Windows (
             <code className="rounded bg-blue-500/10 px-1.5 py-0.5 font-mono text-sm font-medium text-blue-600 dark:text-sky-300">
               .exe
             </code>
-            , zero hassle.
+            ) and Kali / Ubuntu (
+            <code className="rounded bg-blue-500/10 px-1.5 py-0.5 font-mono text-sm font-medium text-blue-600 dark:text-sky-300">
+              x86_64
+            </code>
+            ).
           </p>
         </motion.div>
 
@@ -152,16 +160,24 @@ export function EnginePillars() {
             <div>
               <ReadOnlyShieldGlyph />
               <h3 className="mt-6 text-xl font-bold tracking-tight text-[#0B1120] dark:text-white">
-                Ironclad Read-Only Safety
+                0.4s–0.8s Cold Start &amp; Smooth Repaints
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-[#475569] dark:text-slate-300">
-                Inspects adapters, DNS, firewall, and registry without ever
-                altering system settings automatically. Safe for locked-down
-                enterprise endpoints and strict change-control policies.
+                Lazy page loading and cached frosted glass textures cut startup
+                down to ~0.4s–0.8s. A debounced restore pass eliminates Windows
+                minimize/restore black-box artifacts, while{" "}
+                <code className="rounded bg-blue-500/10 px-1 py-0.5 font-mono text-xs text-blue-600 dark:text-sky-300">
+                  AppMutex
+                </code>{" "}
+                +{" "}
+                <code className="rounded bg-blue-500/10 px-1 py-0.5 font-mono text-xs text-blue-600 dark:text-sky-300">
+                  CloseApplications=yes
+                </code>{" "}
+                upgrade active installs cleanly with zero registry mutations.
               </p>
             </div>
             <div className="mt-6 flex items-center justify-between border-t border-slate-200/60 pt-4 text-xs font-medium text-blue-600 dark:border-white/10 dark:text-sky-300">
-              <span>Zero Registry Mutations</span>
+              <span>Zero Registry Mutations · Clean Upgrades</span>
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
             </div>
           </motion.div>
@@ -178,16 +194,20 @@ export function EnginePillars() {
             <div>
               <AuditRadarGlyph />
               <h3 className="mt-6 text-xl font-bold tracking-tight text-[#0B1120] dark:text-white">
-                Zero-Dependency Built-In Audits
+                Frosted Workstation &amp; Linux Engine
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-[#475569] dark:text-slate-300">
-                Built-in multi-threaded port scanner, LAN sweep, and SSL/TLS
-                certificate inspector—no Nmap, Npcap drivers, or external agent
-                packages required.
+                Ships native Windows and Linux{" "}
+                <code className="rounded bg-blue-500/10 px-1 py-0.5 font-mono text-xs text-blue-600 dark:text-sky-300">
+                  ip / /sys / /proc / systemctl
+                </code>{" "}
+                diagnostics with a responsive frosted glass navigation rail,
+                live environment header, and collapsible dashboard summary rail
+                (latency, DNS, open ports, TLS, Ask AI Assistant, Export).
               </p>
             </div>
             <div className="mt-6 flex items-center justify-between border-t border-slate-200/60 pt-4 text-xs font-medium text-blue-600 dark:border-white/10 dark:text-sky-300">
-              <span>Pure-Python LAN + TLS Engine</span>
+              <span>Zero-Dependency Windows &amp; Linux</span>
               <span className="h-2 w-2 rounded-full bg-sky-400" />
             </div>
           </motion.div>
@@ -219,7 +239,7 @@ export function EnginePillars() {
                 <span className="font-semibold text-[#0B1120] dark:text-white">
                   Security Analyst
                 </span>{" "}
-                profiles with customizable scan checkboxes.
+                profiles with bounded, platform-aware scan checkboxes.
               </p>
 
               <div className="mt-4 flex flex-wrap gap-1.5">

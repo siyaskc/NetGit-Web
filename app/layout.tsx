@@ -23,29 +23,33 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://net-git.pages.dev"),
-  title: "NetGit — 360° Windows Network Diagnostic & Security Workstation",
+  title:
+    "NetGit v4.1.0 — 360° Windows & Linux Network Diagnostic Workstation",
   description:
-    "Turn Network Chaos Into Instant Clarity. Diagnose Layer 1–7 failures, port blocks, and TLS anomalies in one click — powered by 100% offline, read-only diagnostics.",
+    "Turn Network Chaos Into Instant Clarity. Diagnose Layer 1–7 failures, port blocks, and TLS anomalies in one click with NetGit's offline AI Network Troubleshooting Assistant, frosted glass UI, and SHA-256 verified Windows & Linux builds.",
   authors: [{ name: "Siyas (siyaskc)", url: "https://siyas.vercel.app/" }],
   creator: "Siyas (siyaskc)",
   keywords: [
     "NetGit",
+    "NetGit v4.1.0",
     "Windows Network Diagnostics",
-    "Offline AI Root Cause",
+    "Linux Network Diagnostics",
+    "AI Network Troubleshooting Assistant",
     "Port Scanner",
     "TLS Security Audit",
-    "IT Support Workstation",
+    "SHA-256 Verified Diagnostics",
   ],
   openGraph: {
-    title: "NetGit — Turn Network Chaos Into Instant Clarity",
+    title: "NetGit v4.1.0 — Turn Network Chaos Into Instant Clarity",
     description:
-      "Now with Offline AI Root-Cause Engine · Windows 10 & 11. 25+ Layer 1–7 checks, built-in port & TLS audits, and live watch mode.",
+      "Windows 10/11 & Linux x86_64. Built-in AI Network Troubleshooting Assistant (offline + redacted BYOK), sub-second startup, Full 360° Scan ring, and 100% read-only diagnostics.",
     url: "https://net-git.pages.dev",
     type: "website",
   },
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('netgit-theme');var m=(t==='light'||t==='dark'||t==='system')?t:'system';var d=m==='dark'||(m==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
+// Default strictly to Light Mode on initial load; only enable Dark Mode when explicitly stored by user toggle.
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('netgit-theme');var d=(t==='dark');document.documentElement.classList.toggle('dark',d);document.documentElement.dataset.themeMode=d?'dark':'light';}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
