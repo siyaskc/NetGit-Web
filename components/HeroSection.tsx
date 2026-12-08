@@ -5,11 +5,11 @@ import { motion } from "framer-motion";
 import {
   CheckCircle2,
   FileCode2,
-  Layers,
-  Lock,
+  Gauge,
   Radar,
   ShieldCheck,
   Sparkles,
+  TerminalSquare,
 } from "lucide-react";
 import { useLatestRelease } from "@/components/ReleaseProvider";
 import { PeachPillButton } from "@/components/ui/PeachPillButton";
@@ -17,24 +17,24 @@ import { DEVELOPER_PORTFOLIO_URL } from "@/lib/release";
 
 const HERO_DIAGNOSTIC_HIGHLIGHTS = [
   {
-    icon: Layers,
-    label: "Layer 1–7 Triage",
-    detail: "25+ checks in < 5s",
+    icon: Sparkles,
+    label: "AI Troubleshooting Assistant",
+    detail: "Offline tab + masked BYOK cloud",
   },
   {
     icon: Radar,
-    label: "Built-in LAN & TLS",
-    detail: "Zero Nmap required",
+    label: "Full 360° Progress Ring",
+    detail: "Live layer, timer & PASS/WARN/FAIL",
   },
   {
-    icon: Sparkles,
-    label: "Offline AI Engine",
-    detail: "Exact CLI remediation",
+    icon: Gauge,
+    label: "Sub-Second Launch (~0.5s)",
+    detail: "Repaint fix & AppMutex upgrades",
   },
   {
-    icon: Lock,
-    label: "100% Read-Only",
-    detail: "0 bytes leave your PC",
+    icon: TerminalSquare,
+    label: "Windows & Kali/Linux",
+    detail: "100% read-only · SHA-256 verified",
   },
 ];
 
@@ -56,7 +56,8 @@ export function HeroSection() {
         >
           <Sparkles className="h-3.5 w-3.5 shrink-0 text-blue-500 dark:text-sky-400" />
           <span>
-            Now with Offline AI Root-Cause Engine · Windows 10 &amp; 11
+            NetGit {release.version} · Built-In AI Troubleshooting Assistant ·
+            Windows &amp; Linux
           </span>
         </motion.div>
 
@@ -81,7 +82,8 @@ export function HeroSection() {
           className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#475569] dark:text-slate-300 sm:text-xl sm:leading-relaxed"
         >
           Diagnose Layer 1–7 failures, port blocks, and TLS anomalies in one
-          click — powered by 100% offline, read-only diagnostics.
+          click — featuring automated AI root-cause guidance, a frosted glass
+          workstation UI, and 100% read-only diagnostics.
         </motion.p>
 
         {/* Dual Pill CTAs */}
@@ -107,7 +109,7 @@ export function HeroSection() {
             icon="arrow-up-right"
             href="#features"
           >
-            See It in Action
+            See AI Assistant in Action
           </PeachPillButton>
         </motion.div>
 
@@ -116,7 +118,7 @@ export function HeroSection() {
           initial={{ opacity: 0.9, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.2, ease: "easeOut" }}
-          className="liquid-glass mx-auto mt-8 inline-flex max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-full px-5 py-2.5 text-xs text-[#475569] dark:text-slate-300"
+          className="liquid-glass mx-auto mt-8 inline-flex max-w-full flex-wrap items-center justify-center gap-x-3.5 gap-y-2 rounded-3xl px-5 py-2.5 text-xs text-[#475569] dark:text-slate-300 sm:rounded-full"
         >
           <span className="inline-flex items-center gap-1.5 font-semibold text-[#0B1120] dark:text-white">
             <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
@@ -130,6 +132,15 @@ export function HeroSection() {
           >
             <FileCode2 className="h-3.5 w-3.5" />
             <span>Portable ({release.portableSize})</span>
+          </button>
+          <span className="text-slate-300 dark:text-slate-600">·</span>
+          <button
+            type="button"
+            onClick={() => triggerDownload("linux")}
+            className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-blue-600 hover:underline dark:text-sky-300"
+          >
+            <TerminalSquare className="h-3.5 w-3.5" />
+            <span>Linux x86_64 ({release.linuxSize})</span>
           </button>
           <span className="text-slate-300 dark:text-slate-600">·</span>
           <a
@@ -146,11 +157,11 @@ export function HeroSection() {
             href="#install"
             className="font-medium text-[#475569] hover:text-blue-600 dark:text-slate-300 dark:hover:text-sky-300"
           >
-            SmartScreen Guide
+            SmartScreen &amp; Kali Guide
           </a>
         </motion.div>
 
-        {/* Clean Frosted Diagnostic Capability Strip (Zero Spinning 3D Clutter) */}
+        {/* Clean Frosted Diagnostic Capability Strip */}
         <motion.div
           initial={{ opacity: 0.9, y: 12 }}
           animate={{ opacity: 1, y: 0 }}

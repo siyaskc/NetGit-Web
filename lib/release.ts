@@ -9,6 +9,10 @@ export interface ReleaseInfo {
   portableUrl: string;
   portableSize: string;
   portableBytes: number;
+  linuxName: string;
+  linuxUrl: string;
+  linuxSize: string;
+  linuxBytes: number;
   checksumUrl: string;
   publishedAt: string;
   formattedDate: string;
@@ -22,24 +26,48 @@ export const GITHUB_LATEST_API_URL =
 export const DEVELOPER_PORTFOLIO_URL = "https://siyas.vercel.app/";
 export const PRODUCTION_SITE_URL = "https://net-git.pages.dev";
 
+export const V410_COMMIT_SHORT = "a301283";
+export const V410_SHA256_SUMS = [
+  {
+    file: "NetGit-Setup-v4.1.0.exe",
+    sha256:
+      "5be991ffdec68a9a730a7a9f9452b825a94706693156a39b712f73df678e25f5",
+  },
+  {
+    file: "netgit.exe",
+    sha256:
+      "3d62765272474dfffe6cb198afe4a134c830a8bf66bbd3afd4dbfea4e223b04f",
+  },
+  {
+    file: "netgit-linux-x86_64",
+    sha256:
+      "ecc1f7dd285029bc5fa1286a162c81f5c65d64685616a8c8e430210734bfef2f",
+  },
+] as const;
+
 export const FALLBACK_RELEASE: ReleaseInfo = {
-  version: "v3.0.0",
-  releaseName: "NetGit 3.0.0",
-  installerName: "NetGit-Setup-v3.0.exe",
+  version: "v4.1.0",
+  releaseName: "NetGit 4.1.0",
+  installerName: "NetGit-Setup-v4.1.0.exe",
   installerUrl:
-    "https://github.com/siyaskc/NetGit/releases/latest/download/NetGit-Setup-v3.0.exe",
-  installerSize: "23.8 MB",
-  installerBytes: 24905826,
+    "https://github.com/siyaskc/NetGit/releases/download/v4.1.0/NetGit-Setup-v4.1.0.exe",
+  installerSize: "23.7 MB",
+  installerBytes: 24875656,
   portableName: "netgit.exe",
   portableUrl:
-    "https://github.com/siyaskc/NetGit/releases/latest/download/netgit.exe",
+    "https://github.com/siyaskc/NetGit/releases/download/v4.1.0/netgit.exe",
   portableSize: "22.0 MB",
-  portableBytes: 23110865,
+  portableBytes: 23078358,
+  linuxName: "netgit-linux-x86_64",
+  linuxUrl:
+    "https://github.com/siyaskc/NetGit/releases/download/v4.1.0/netgit-linux-x86_64",
+  linuxSize: "33.5 MB",
+  linuxBytes: 35173544,
   checksumUrl:
-    "https://github.com/siyaskc/NetGit/releases/latest/download/SHA256SUMS.txt",
-  publishedAt: "2026-12-06T08:16:25Z",
-  formattedDate: "Dec 6, 2026",
-  releaseNotesUrl: "https://github.com/siyaskc/NetGit/releases/latest",
+    "https://github.com/siyaskc/NetGit/releases/download/v4.1.0/SHA256SUMS.txt",
+  publishedAt: "2026-12-08T15:40:50Z",
+  formattedDate: "Dec 8, 2026",
+  releaseNotesUrl: "https://github.com/siyaskc/NetGit/releases/tag/v4.1.0",
   source: "fallback",
 };
 
@@ -142,6 +170,10 @@ export function normalizeGitHubRelease(
         /\.exe$/i.test(asset.name) && asset.name !== installerAsset?.name
     );
 
+  const linuxAsset =
+    assets.find((asset) => /^netgit-linux-x86_64$/i.test(asset.name)) ??
+    assets.find((asset) => /linux/i.test(asset.name));
+
   const checksumAsset = assets.find((asset) =>
     /sha256|checksum/i.test(asset.name)
   );
@@ -185,6 +217,21 @@ export function normalizeGitHubRelease(
       typeof portableAsset?.size === "number" && portableAsset.size > 0
         ? portableAsset.size
         : FALLBACK_RELEASE.portableBytes,
+    linuxName: sanitizeAssetName(
+      linuxAsset?.name,
+      FALLBACK_RELEASE.linuxName
+    ),
+    linuxUrl: sanitizeNetGitUrl(
+      linuxAsset?.browser_download_url,
+      FALLBACK_RELEASE.linuxUrl
+    ),
+    linuxSize: linuxAsset
+      ? formatBytesToMB(linuxAsset.size)
+      : FALLBACK_RELEASE.linuxSize,
+    linuxBytes:
+      typeof linuxAsset?.size === "number" && linuxAsset.size > 0
+        ? linuxAsset.size
+        : FALLBACK_RELEASE.linuxBytes,
     checksumUrl: sanitizeNetGitUrl(
       checksumAsset?.browser_download_url,
       FALLBACK_RELEASE.checksumUrl

@@ -26,15 +26,16 @@ export function LaunchBanner() {
 
           <div className="relative z-10 mx-auto max-w-2xl">
             <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-medium tracking-wide text-sky-200 backdrop-blur-md">
-              {release.version} · Windows 10 &amp; 11 (x64) · 100% Read-Only
+              {release.version} · Windows 10/11 &amp; Linux (x86_64) · 100%
+              Read-Only
             </span>
 
             <h2 className="mt-5 text-3xl font-bold tracking-[-0.025em] text-white sm:text-5xl">
               Diagnose faster with NetGit.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-sky-100/90 sm:text-lg">
-              Download the standalone installer and eliminate network guesswork
-              across your entire IT desk today.
+              Launch in under a second with built-in AI root-cause analysis and
+              SHA-256 verified Windows &amp; Linux builds.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">

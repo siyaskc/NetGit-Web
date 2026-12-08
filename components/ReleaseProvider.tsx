@@ -16,7 +16,7 @@ import {
   type ReleaseInfo,
 } from "@/lib/release";
 
-export type DownloadVariant = "installer" | "portable";
+export type DownloadVariant = "installer" | "portable" | "linux";
 
 interface ReleaseContextValue {
   release: ReleaseInfo;
@@ -70,9 +70,17 @@ export function ReleaseProvider({ children }: { children: React.ReactNode }) {
   const triggerDownload = useCallback(
     (variant: DownloadVariant = "installer") => {
       const targetUrl =
-        variant === "portable" ? release.portableUrl : release.installerUrl;
+        variant === "portable"
+          ? release.portableUrl
+          : variant === "linux"
+          ? release.linuxUrl
+          : release.installerUrl;
       const targetName =
-        variant === "portable" ? release.portableName : release.installerName;
+        variant === "portable"
+          ? release.portableName
+          : variant === "linux"
+          ? release.linuxName
+          : release.installerName;
 
       const link = document.createElement("a");
       link.href = targetUrl;

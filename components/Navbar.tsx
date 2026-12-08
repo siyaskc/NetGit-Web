@@ -63,9 +63,9 @@ export function Navbar() {
             ))}
           </div>
 
-          {/* Right: System/Light/Dark Theme Switcher + Pill CTA + Mobile Hamburger */}
+          {/* Right: Header Light/Dark Toggle + Pill CTA + Mobile Hamburger */}
           <div className="flex shrink-0 items-center gap-2">
-            <div className="hidden sm:block">
+            <div>
               <ThemeToggle />
             </div>
 
