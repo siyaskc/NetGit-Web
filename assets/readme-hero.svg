@@ -1,103 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420" role="img" aria-label="Cyan and charcoal NetGit diagnostic window with a scan radar, passing checks and a zero-bytes-leave-your-PC badge">
-  <title>NetGit diagnostic window</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 340" width="320" height="340" role="img" aria-label="Minimal browser window wireframe with a download button and a SHA-256 verified chip">
+  <title>Landing and download page</title>
   <style>
-    .sweep { transform-origin: 200px 190px; animation: sweep 4s linear infinite; }
-    @keyframes sweep { to { transform: rotate(360deg); } }
-    .ping { animation: ping 2.4s ease-out infinite; transform-origin: center; }
-    @keyframes ping { 0% { opacity: .9; } 100% { opacity: 0; } }
-    .blink { animation: blink 1.4s steps(2,start) infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
-    .bob { animation: bob 3.6s ease-in-out infinite; }
-    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .pulse { animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
+    .bar { transform-origin: 20px 0; animation: bar 4s ease-in-out infinite; }
+    @keyframes bar { 0%,100% { transform: scaleX(.92); } 50% { transform: scaleX(1); } }
     text { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
   </style>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0b0f14"/>
-      <stop offset="1" stop-color="#1b212b"/>
-    </linearGradient>
-    <radialGradient id="radar" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#00e5ff" stop-opacity=".25"/>
-      <stop offset="1" stop-color="#00e5ff" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#00e5ff" stop-opacity="0"/>
-      <stop offset="1" stop-color="#00e5ff" stop-opacity=".8"/>
-    </linearGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="3" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <clipPath id="frame"><rect width="400" height="420" rx="22"/></clipPath>
-    <clipPath id="disc"><circle cx="200" cy="190" r="104"/></clipPath>
-  </defs>
+  <rect x="1" y="1" width="318" height="338" rx="16" fill="#0b1220" stroke="#1f2937" stroke-width="2"/>
 
-  <g clip-path="url(#frame)">
-    <rect width="400" height="420" fill="url(#bg)"/>
+  <!-- browser chrome -->
+  <rect x="16" y="16" width="288" height="308" rx="10" fill="#0f172a" stroke="#1f2937" stroke-width="1.6"/>
+  <path d="M16 26 a10 10 0 0 1 10 -10 H294 a10 10 0 0 1 10 10 V44 H16 Z" fill="#111c2f"/>
+  <circle cx="32" cy="30" r="3.4" fill="#334155"/><circle cx="46" cy="30" r="3.4" fill="#334155"/><circle cx="60" cy="30" r="3.4" fill="#334155"/>
+  <rect x="86" y="23" width="170" height="14" rx="7" fill="#0b1220" stroke="#1f2937"/>
+  <text x="171" y="33.5" font-size="8.5" fill="#9ca3af" text-anchor="middle">net-git.pages.dev</text>
 
-    <!-- faint grid -->
-    <g stroke="#00e5ff" stroke-opacity=".07">
-      <path d="M0 60H400M0 120H400M0 180H400M0 240H400M0 300H400M0 360H400"/>
-      <path d="M50 0V420M100 0V420M150 0V420M200 0V420M250 0V420M300 0V420M350 0V420"/>
-    </g>
+  <!-- hero skeleton -->
+  <rect class="bar" x="36" y="68" width="190" height="10" rx="5" fill="#e5e7eb" opacity=".9"/>
+  <rect x="36" y="86" width="150" height="10" rx="5" fill="#e5e7eb" opacity=".9"/>
+  <rect x="36" y="108" width="210" height="5" rx="2.5" fill="#475569"/>
+  <rect x="36" y="119" width="170" height="5" rx="2.5" fill="#334155"/>
 
-    <!-- window chrome -->
-    <rect x="24" y="24" width="352" height="372" rx="14" fill="#10151c" stroke="#00e5ff" stroke-width="2.5" filter="url(#glow)"/>
-    <path d="M24 38 a14 14 0 0 1 14 -14 H362 a14 14 0 0 1 14 14 V58 H24 Z" fill="#1c2430"/>
-    <circle cx="44" cy="41" r="5" fill="#ff5f56"/>
-    <circle cx="62" cy="41" r="5" fill="#ffbd2e"/>
-    <circle cx="80" cy="41" r="5" fill="#27c93f"/>
-    <text x="200" y="45" font-size="11" fill="#7fe9ff" text-anchor="middle">NetGit · Full 360° Scan</text>
+  <rect x="36" y="140" width="104" height="30" rx="15" fill="#22d3ee"/>
+  <text x="88" y="159" font-size="10.5" font-weight="700" fill="#0b1220" text-anchor="middle">Download</text>
+  <rect x="150" y="140" width="84" height="30" rx="15" fill="none" stroke="#475569" stroke-width="1.4"/>
+  <text x="192" y="159" font-size="10" fill="#9ca3af" text-anchor="middle">Releases</text>
 
-    <!-- radar -->
-    <circle cx="200" cy="190" r="104" fill="url(#radar)"/>
-    <g fill="none" stroke="#00e5ff" stroke-opacity=".55">
-      <circle cx="200" cy="190" r="104"/>
-      <circle cx="200" cy="190" r="70"/>
-      <circle cx="200" cy="190" r="36"/>
-      <path d="M96 190H304M200 86V294"/>
-    </g>
-    <g clip-path="url(#disc)">
-      <g class="sweep">
-        <path d="M200 190 L304 190 A104 104 0 0 0 286 130 Z" fill="url(#beam)"/>
-        <line x1="200" y1="190" x2="304" y2="190" stroke="#00e5ff" stroke-width="2"/>
-      </g>
-    </g>
-    <!-- detected hosts -->
-    <g>
-      <circle cx="252" cy="148" r="5" fill="#39ff14" filter="url(#glow)"/>
-      <circle cx="252" cy="148" r="5" fill="none" stroke="#39ff14" class="ping"/>
-      <circle cx="150" cy="226" r="5" fill="#00e5ff" filter="url(#glow)"/>
-      <circle cx="226" cy="238" r="5" fill="#39ff14" filter="url(#glow)"/>
-      <circle cx="170" cy="140" r="5" fill="#ffbd2e" filter="url(#glow)"/>
-      <circle cx="200" cy="190" r="6" fill="#ffffff"/>
-    </g>
-
-    <!-- result rows -->
-    <g font-size="11">
-      <rect x="44" y="312" width="312" height="22" rx="6" fill="#16202b"/>
-      <text x="56" y="327" fill="#39ff14">✔ Gateway + ARP resolution</text>
-      <text x="344" y="327" fill="#39ff14" text-anchor="end">OK</text>
-      <rect x="44" y="338" width="312" height="22" rx="6" fill="#16202b"/>
-      <text x="56" y="353" fill="#39ff14">✔ TLS audit · DNS vs raw IP</text>
-      <text x="344" y="353" fill="#39ff14" text-anchor="end">OK</text>
-      <rect x="44" y="364" width="312" height="22" rx="6" fill="#16202b"/>
-      <text x="56" y="379" fill="#ffd166">▲ Path-MTU check</text>
-      <text x="344" y="379" fill="#ffd166" text-anchor="end">COPY FIX</text>
-    </g>
-
-    <!-- live tag -->
-    <g transform="translate(40,74)">
-      <rect width="86" height="22" rx="11" fill="#0b0f14" stroke="#39ff14" stroke-width="1.5"/>
-      <circle cx="14" cy="11" r="4" fill="#39ff14" class="blink"/>
-      <text x="24" y="15" font-size="10.5" fill="#39ff14">WATCH LIVE</text>
-    </g>
-
-    <!-- floating privacy badge -->
-    <g transform="translate(228,70)"><g class="bob">
-      <rect width="140" height="30" rx="15" fill="#0b0f14" stroke="#00e5ff" stroke-width="2" filter="url(#glow)"/>
-      <text x="70" y="19.5" font-size="11" font-weight="700" fill="#00e5ff" text-anchor="middle">0 bytes leave your PC</text>
-    </g></g>
+  <!-- feature tiles -->
+  <g fill="#0b1220" stroke="#1f2937" stroke-width="1.4">
+    <rect x="36" y="196" width="76" height="62" rx="8"/><rect x="122" y="196" width="76" height="62" rx="8"/><rect x="208" y="196" width="76" height="62" rx="8"/>
   </g>
-  <rect x="1.5" y="1.5" width="397" height="417" rx="21" fill="none" stroke="#00e5ff" stroke-width="3" opacity=".85"/>
+  <g fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round">
+    <circle cx="74" cy="216" r="5"/><path d="M160 211 v10 M155 216 h10"/><path d="M246 211 l5 5 l-5 5 l-5 -5 Z"/>
+  </g>
+  <g fill="#334155"><rect x="46" y="232" width="56" height="4" rx="2"/><rect x="46" y="241" width="38" height="4" rx="2"/>
+    <rect x="132" y="232" width="56" height="4" rx="2"/><rect x="132" y="241" width="38" height="4" rx="2"/>
+    <rect x="218" y="232" width="56" height="4" rx="2"/><rect x="218" y="241" width="38" height="4" rx="2"/></g>
+
+  <!-- verify chip -->
+  <g transform="translate(36,278)">
+    <rect width="140" height="26" rx="13" fill="#0b1220" stroke="#22d3ee" stroke-width="1.4" class="pulse"/>
+    <path d="M14 13 l4 4 l8 -9" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="34" y="17" font-size="10" fill="#e5e7eb">SHA-256 verified</text>
+  </g>
 </svg>
