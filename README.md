@@ -1,89 +1,65 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&height=200&color=0:0B0F14,45:0891B2,100:00E5FF&text=NetGit%20Web&fontColor=ffffff&fontSize=62&fontAlignY=38&animation=fadeIn&desc=Turn%20network%20chaos%20into%20instant%20clarity&descColor=E0FBFF&descSize=20&descAlignY=60" width="100%" alt="Charcoal to cyan gradient wave header reading NetGit Web"/>
+<div align="center">
+  <img src="./assets/banner.svg" width="100%" alt="NetGit Web banner"/>
+</div>
 
-<img align="right" src="./assets/readme-hero.svg" width="340" alt="Cyan and charcoal NetGit diagnostic window with a scanning radar and passing checks"/>
+<div align="center">
+  <a href="https://net-git.pages.dev"><img src="https://img.shields.io/badge/Live_Demo-net--git.pages.dev-0F172A?style=for-the-badge&labelColor=0F172A&logo=cloudflarepages&logoColor=22D3EE" alt="Live demo"/></a>
+  <img src="https://img.shields.io/badge/Stack-Next.js_16_·_TypeScript_·_Tailwind_4-0F172A?style=for-the-badge&labelColor=0F172A&logo=nextdotjs&logoColor=22D3EE" alt="Tech stack"/>
+  <a href="https://github.com/siyaskc/NetGit"><img src="https://img.shields.io/badge/App-siyaskc%2FNetGit-0F172A?style=for-the-badge&labelColor=0F172A&logo=github&logoColor=22D3EE" alt="Desktop app"/></a>
+</div>
 
-# 🛰️ NetGit Web
-
-### The landing site for NetGit, the 360° Windows network diagnostic workstation.
+<img align="right" src="./assets/readme-hero.svg" width="300" alt="Minimal browser window wireframe with a download button and a SHA-256 verified chip"/>
 
 This is the marketing and download site for **[NetGit](https://github.com/siyaskc/NetGit)**: an offline, read-only network diagnostic and security tool that finds the root cause, then hands you the exact fix command.
 
-- ⚡ **Live release data:** pulls the latest version, file sizes and checksum link straight from GitHub Releases
-- 🔐 **Integrity first:** the download modal shows copy-ready SHA-256 verification commands
-- 🌗 **Light, dark or system theme:** remembered between visits
-- 📬 **Support form:** posts to Web3Forms with a honeypot field against bots
-- 🧊 **Fully static:** exported with `next build`, so it deploys anywhere
-
-<p>
-  <a href="https://net-git.pages.dev"><img src="https://img.shields.io/badge/LIVE_SITE-net--git.pages.dev-00E5FF?style=for-the-badge&logo=cloudflarepages&logoColor=0B0F14" alt="Live site"/></a>
-  <a href="https://github.com/siyaskc/NetGit"><img src="https://img.shields.io/badge/DESKTOP_APP-siyaskc%2FNetGit-0B0F14?style=for-the-badge&logo=github&logoColor=00E5FF" alt="NetGit desktop app repository"/></a>
-</p>
-
 <br clear="all"/>
 
-<div align="center">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&duration=3000&pause=900&color=00E5FF&background=0B0F14&center=true&vCenter=true&width=760&height=56&lines=Diagnose+Layer+1-7+failures+in+one+click;100%25+offline.+Read-only.+Zero+telemetry;Verify+every+download+with+SHA-256" alt="Animated typing text about one-click Layer 1 to 7 diagnostics"/>
-</div>
-
 ---
 
-## 🧭 How It Works
+<h2 align="center">Features</h2>
 
-A static site exported at build time, with two small runtime calls from the browser: one to GitHub for release info, one to Web3Forms for support messages.
+- **Live release data:** pulls the latest version, file sizes and checksum link straight from GitHub Releases
+- **Integrity first:** the download modal shows copy-ready SHA-256 verification commands
+- **Light, dark or system theme:** remembered between visits
+- **Support form:** posts to Web3Forms with a honeypot field against bots
+- **Fully static:** exported with `next build`, so it deploys anywhere
+
+<h2 align="center">Architecture</h2>
+
+The page is a static Next.js export. In the browser it asks the GitHub Releases API for the latest build and falls back to a built-in release if that fails.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#10151c','primaryTextColor':'#E0FBFF','primaryBorderColor':'#00E5FF','lineColor':'#00E5FF','tertiaryColor':'#0B0F14','fontFamily':'monospace'}}}%%
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0f172a','primaryTextColor':'#e5e7eb','primaryBorderColor':'#22d3ee','secondaryColor':'#0f172a','tertiaryColor':'#0b1220','lineColor':'#64748b','edgeLabelBackground':'#0b1220','clusterBkg':'#0b1220','clusterBorder':'#1f2937','fontFamily':'monospace'}}}%%
 flowchart TB
-    subgraph BUILD["🏗️ Build and deploy"]
-        direction LR
-        SRC["📝 Next.js 16 + React 19<br/>TypeScript + Tailwind 4"] -->|"next build<br/>output: export"| OUT["📦 Static files"]
-        OUT -->|"push"| HOST["☁️ net-git.pages.dev<br/>_headers: CSP, X-Frame, COOP"]
-    end
-
-    subgraph RUN["🌐 In the visitor's browser"]
-        direction TB
-        USER(["👤 Visitor"]) --> PAGE["🖥️ Landing page<br/>Hero, Engine, Showcases,<br/>Security, Install, Contact"]
-        PAGE --> REL["🔄 ReleaseProvider"]
-        REL -->|"GET releases/latest"| GH[("🐙 GitHub Releases API<br/>siyaskc/NetGit")]
-        GH -->|"tag, assets, sizes"| SAN{"🧼 URL and version<br/>sanitizers"}
-        GH -. "rate limit or offline" .-> FB["🛟 Built-in fallback release"]
-        SAN --> DL["⬇️ Download modal"]
-        FB --> DL
-        DL --> VER["🔐 SHA-256 commands<br/>plus SHA256SUMS.txt"]
-        PAGE --> FORM["✉️ Support form<br/>honeypot field"]
-        FORM -->|"POST"| W3F[("📨 Web3Forms")]
-    end
-
-    HOST --> PAGE
-
-    classDef cyan fill:#00E5FF,stroke:#0B0F14,color:#0B0F14,stroke-width:2px;
-    classDef dark fill:#10151c,stroke:#00E5FF,color:#E0FBFF,stroke-width:2px;
-    classDef green fill:#39FF14,stroke:#0B0F14,color:#0B0F14,stroke-width:2px;
-    classDef amber fill:#FFD166,stroke:#0B0F14,color:#0B0F14,stroke-width:2px;
-    class USER,HOST,GH,W3F cyan;
-    class SRC,OUT,PAGE,REL,FORM dark;
-    class SAN,DL,VER green;
-    class FB amber;
+    N["Next.js app<br/>static export"] --> G["GitHub Releases API<br/>latest version, sizes, checksums"]
+    N --> FB["Fallback release<br/>lib/release.ts"]
+    G --> V["SHA-256 verification<br/>copy-ready commands"]
+    FB --> V
+    V --> CF["Cloudflare Pages<br/>public/_headers"]
+    classDef core fill:#0f172a,stroke:#22d3ee,stroke-width:2px,color:#e5e7eb;
+    classDef edge fill:#0b1220,stroke:#334155,stroke-width:1.5px,color:#cbd5e1;
+    class V core;
+    class N,G,FB,CF edge;
 ```
 
-**Why the sanitizers matter:** `lib/release.ts` only accepts download URLs on `https://github.com/siyaskc/NetGit/`, only accepts version tags that look like `v1.2.3`, and only accepts plain asset file names. Anything else falls back to the built-in release, so a bad API response can't point the download button somewhere else.
+---
+
+<br/>
+
+<h2 align="center">Features</h2>
+
+## Page Sections
+
+| **Hero** | One-click full root-cause scan, exact CLI remediation, offline and read-only, SHA-256 verified |
+| **Engine pillars** | Multi-thread port scan, proxy and hosts audit, DNS vs raw IP split, VirusTotal / AbuseIPDB lookups, a pure-Python LAN and TLS engine |
+| **Showcases** | Offline AI root-cause reasoning, Copy Fix Command, live watch mode with latency spike alerts, report anonymization |
+| **Security bento** | Zero telemetry, DPAPI-encrypted API connectors, automatic report anonymization, in-app update notifier |
+| **Install and metrics** | Install steps, including what to do about the *"Windows protected your PC"* prompt |
+| **Contact** | A support form and a launch banner |
 
 ---
 
-## ✨ Page Sections
-
-| Section | What visitors see |
-|---|---|
-| 🏠 **Hero** | One-click full root-cause scan, exact CLI remediation, offline and read-only, SHA-256 verified |
-| ⚙️ **Engine pillars** | Multi-thread port scan, proxy and hosts audit, DNS vs raw IP split, VirusTotal / AbuseIPDB lookups, a pure-Python LAN and TLS engine |
-| 🪟 **Showcases** | Offline AI root-cause reasoning, Copy Fix Command, live watch mode with latency spike alerts, report anonymization |
-| 🛡️ **Security bento** | Zero telemetry, DPAPI-encrypted API connectors, automatic report anonymization, in-app update notifier |
-| 📥 **Install and metrics** | Install steps, including what to do about the *"Windows protected your PC"* prompt |
-| 📬 **Contact** | A support form and a launch banner |
-
----
-
-## 🧰 Tech Stack
+## Tech Stack
 
 ![Next.js](https://img.shields.io/badge/Next.js_16-0B0F14?style=for-the-badge&logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React_19-00E5FF?style=for-the-badge&logo=react&logoColor=0B0F14)
@@ -95,9 +71,11 @@ flowchart TB
 ![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-F38020?style=for-the-badge&logo=cloudflarepages&logoColor=white)
 ![GitHub Releases](https://img.shields.io/badge/GitHub_Releases_API-181717?style=for-the-badge&logo=github&logoColor=white)
 
----
+<br/>
 
-## 🚀 Getting Started
+<h2 align="center">Setup & Usage</h2>
+
+## Getting Started
 
 **Requirements:** Node.js and npm.
 
@@ -116,7 +94,7 @@ Open [http://localhost:3000](http://localhost:3000). Edit `app/page.tsx` or anyt
 | `npm run build` | Build the static export (output goes to `out/`) |
 | `npm run lint` | Run ESLint |
 
-### 🔑 Environment
+### Environment
 
 The support form needs a [Web3Forms](https://web3forms.com) public access key. Copy the example file and fill it in:
 
@@ -130,7 +108,7 @@ NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=your_public_key_here
 
 In the Web3Forms dashboard, lock the allowed domain to your production site and turn on bot protection. Without a key the form can't send, but the rest of the site works.
 
-### ☁️ Deploy
+### Deploy
 
 The build is static (`output: "export"`), so any static host works. The live site runs on Cloudflare Pages. The file `public/_headers` is copied into the build and sets these response headers:
 
@@ -141,9 +119,7 @@ The build is static (`output: "export"`), so any static host works. The live sit
 
 If you change which services the site calls, update the `connect-src` and `form-action` rules in that file too.
 
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```text
 NetGit-Web/
@@ -162,23 +138,6 @@ NetGit-Web/
 └── .env.example              # Web3Forms key placeholder
 ```
 
----
-
-## 📊 Repo Vibes
-
-<div align="center">
-
-<img src="https://github-readme-stats.vercel.app/api/pin/?username=siyaskc&repo=NetGit-Web&title_color=00E5FF&text_color=E0FBFF&icon_color=39FF14&bg_color=0B0F14&border_color=00E5FF" alt="Repository card for NetGit-Web"/>
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=siyaskc&layout=compact&langs_count=6&title_color=00E5FF&text_color=E0FBFF&bg_color=0B0F14&border_color=00E5FF" alt="Top languages card"/>
-
-![Last commit](https://img.shields.io/github/last-commit/siyaskc/NetGit-Web?style=for-the-badge&color=00E5FF&labelColor=0B0F14)
-![Repo size](https://img.shields.io/github/repo-size/siyaskc/NetGit-Web?style=for-the-badge&color=39FF14&labelColor=0B0F14)
-![Top language](https://img.shields.io/github/languages/top/siyaskc/NetGit-Web?style=for-the-badge&color=06B6D4&labelColor=0B0F14)
-
-</div>
-
-## 👋 Made By
+## Author
 
 Built by **Siyas ([@siyaskc](https://github.com/siyaskc))** · [Portfolio](https://siyas.vercel.app/) · [NetGit desktop app](https://github.com/siyaskc/NetGit)
-
-<img src="https://capsule-render.vercel.app/api?type=waving&section=footer&height=120&color=0:00E5FF,55:0891B2,100:0B0F14" width="100%" alt="Cyan to charcoal gradient wave footer"/>
