@@ -2,6 +2,7 @@ import { Navbar } from "@/components/Navbar";
 import { GeminiAtmosphere } from "@/components/GeminiAtmosphere";
 import { HeroSection } from "@/components/HeroSection";
 import { EnginePillars } from "@/components/EnginePillars";
+import { DemoEmbedSection } from "@/components/DemoEmbedSection";
 import { SplitShowcases } from "@/components/SplitShowcases";
 import { SecurityBento } from "@/components/SecurityBento";
 import { InstallAndMetrics } from "@/components/InstallAndMetrics";
@@ -20,6 +21,7 @@ export default function Home() {
         <main className="flex-1">
           <HeroSection />
           <EnginePillars />
+          <DemoEmbedSection />
           <SplitShowcases />
           <SecurityBento />
           <InstallAndMetrics />

@@ -10,6 +10,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 
 const NAV_LINKS = [
   { label: "Engine", href: "#engine" },
+  { label: "Demo", href: "#demo" },
   { label: "Features", href: "#features" },
   { label: "Security", href: "#security" },
   { label: "Support", href: "#contact" },
