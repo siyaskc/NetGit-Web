@@ -12,58 +12,60 @@ export function Footer() {
   const { openContact } = useContactModal();
 
   return (
-    <footer className="liquid-glass border-x-0 border-b-0 px-4 py-12 sm:px-6">
+    <footer className="skeuo-card rounded-none border-x-0 border-b-0 px-4 py-12 sm:px-6">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 md:flex-row md:items-center">
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2.5">
-            <NetGitLogoSvg size={30} animated={false} />
-            <span className="font-[family-name:var(--font-outfit)] text-lg font-bold tracking-tight text-[#0B1120] dark:text-white">
+            <span className="skeuo-well inline-flex h-8 w-8 items-center justify-center rounded-xl p-1">
+              <NetGitLogoSvg size={22} animated={false} />
+            </span>
+            <span className="font-[family-name:var(--font-outfit)] text-lg font-bold tracking-tight text-white">
               NetGit
             </span>
-            <span className="rounded-full border border-blue-200/60 bg-blue-50/90 px-2.5 py-0.5 text-xs font-medium tracking-wide text-blue-600 shadow-xs dark:border-blue-400/25 dark:bg-blue-500/15 dark:text-sky-300">
+            <span className="pill-violet rounded-full px-2.5 py-0.5 font-mono text-xs font-medium">
               {release.version}
             </span>
           </div>
-          <p className="text-sm font-medium text-[#0B1120] dark:text-slate-200">
+          <p className="text-sm font-medium text-[#F3F4F6]">
             Created by{" "}
             <a
               href={DEVELOPER_PORTFOLIO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-600 hover:underline dark:text-sky-300"
+              className="text-[#C084FC] hover:underline"
             >
               Siyas (siyaskc)
             </a>{" "}
             — Network Security Engineer &amp; SOC Analyst
           </p>
-          <p className="text-xs text-[#475569] dark:text-slate-400">
+          <p className="text-xs text-[#8E92A4]">
             &copy; 2026 NetGit by Siyas. All rights reserved.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-6 text-sm font-medium text-[#475569] dark:text-slate-300">
-          <a
-            href="#engine"
-            className="transition-colors hover:text-blue-600 dark:hover:text-sky-300"
-          >
+        <div className="flex flex-wrap items-center gap-6 text-sm font-medium text-[#8E92A4]">
+          <a href="#engine" className="transition-colors hover:text-[#C084FC]">
             Engine
+          </a>
+          <a href="#demo" className="transition-colors hover:text-[#C084FC]">
+            Demo
           </a>
           <a
             href="#features"
-            className="transition-colors hover:text-blue-600 dark:hover:text-sky-300"
+            className="transition-colors hover:text-[#C084FC]"
           >
             Features
           </a>
           <a
             href="#security"
-            className="transition-colors hover:text-blue-600 dark:hover:text-sky-300"
+            className="transition-colors hover:text-[#C084FC]"
           >
             Security
           </a>
           <button
             type="button"
             onClick={openContact}
-            className="cursor-pointer transition-colors hover:text-blue-600 dark:hover:text-sky-300"
+            className="cursor-pointer transition-colors hover:text-[#C084FC]"
           >
             Support
           </button>
@@ -71,7 +73,7 @@ export function Footer() {
             href={GITHUB_REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 transition-colors hover:text-blue-600 dark:hover:text-sky-300"
+            className="inline-flex items-center gap-1 transition-colors hover:text-[#C084FC]"
           >
             <span>Desktop Source</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -80,7 +82,7 @@ export function Footer() {
             href={DEVELOPER_PORTFOLIO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 transition-colors hover:text-blue-600 dark:hover:text-sky-300"
+            className="inline-flex items-center gap-1 transition-colors hover:text-[#C084FC]"
           >
             <span>Portfolio</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -89,7 +91,7 @@ export function Footer() {
             href={release.checksumUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-blue-600 hover:underline dark:text-sky-300"
+            className="inline-flex items-center gap-1 text-[#C084FC] hover:underline"
           >
             <ShieldCheck className="h-3.5 w-3.5" />
             <span>SHA-256</span>

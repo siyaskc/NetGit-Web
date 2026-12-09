@@ -15,8 +15,8 @@ export function NetGitLogoSvg({
 }: NetGitLogoSvgProps) {
   const uid = useId().replace(/:/g, "");
   const beamId = `ng-beam-${uid}`;
-  const blueNodeId = `ng-blue-${uid}`;
-  const whiteNodeId = `ng-white-${uid}`;
+  const violetNodeId = `ng-violet-${uid}`;
+  const softNodeId = `ng-soft-${uid}`;
 
   return (
     <svg
@@ -29,22 +29,29 @@ export function NetGitLogoSvg({
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id={beamId} x1="10" y1="33" x2="34" y2="11" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#1D4ED8" />
-          <stop offset="50%" stopColor="#2563EB" />
-          <stop offset="100%" stopColor="#38BDF8" />
+        <linearGradient
+          id={beamId}
+          x1="10"
+          y1="33"
+          x2="34"
+          y2="11"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#7C3AED" />
+          <stop offset="50%" stopColor="#9333EA" />
+          <stop offset="100%" stopColor="#C084FC" />
         </linearGradient>
 
-        <radialGradient id={blueNodeId} cx="35%" cy="30%" r="70%">
-          <stop offset="0%" stopColor="#93C5FD" />
-          <stop offset="50%" stopColor="#2563EB" />
-          <stop offset="100%" stopColor="#1E3A8A" />
+        <radialGradient id={violetNodeId} cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stopColor="#D8B4FE" />
+          <stop offset="50%" stopColor="#8B5CF6" />
+          <stop offset="100%" stopColor="#6D28D9" />
         </radialGradient>
 
-        <radialGradient id={whiteNodeId} cx="35%" cy="30%" r="70%">
+        <radialGradient id={softNodeId} cx="35%" cy="30%" r="70%">
           <stop offset="0%" stopColor="#FFFFFF" />
-          <stop offset="65%" stopColor="#E0F2FE" />
-          <stop offset="100%" stopColor="#38BDF8" />
+          <stop offset="65%" stopColor="#E9D5FF" />
+          <stop offset="100%" stopColor="#A855F7" />
         </radialGradient>
       </defs>
 
@@ -52,8 +59,8 @@ export function NetGitLogoSvg({
         cx="22"
         cy="22"
         r="19"
-        stroke="#2563EB"
-        strokeOpacity="0.16"
+        stroke="#A855F7"
+        strokeOpacity="0.24"
         strokeWidth="1"
         strokeDasharray="3 3"
       />
@@ -64,7 +71,7 @@ export function NetGitLogoSvg({
         x2="23"
         y2="10.5"
         stroke={`url(#${beamId})`}
-        strokeWidth="2.5"
+        strokeWidth="2.6"
         strokeLinecap="round"
       />
       <line
@@ -73,7 +80,7 @@ export function NetGitLogoSvg({
         x2="34"
         y2="28.5"
         stroke={`url(#${beamId})`}
-        strokeWidth="2.5"
+        strokeWidth="2.6"
         strokeLinecap="round"
       />
       <line
@@ -82,13 +89,13 @@ export function NetGitLogoSvg({
         x2="34"
         y2="28.5"
         stroke={`url(#${beamId})`}
-        strokeWidth="2.2"
+        strokeWidth="2.3"
         strokeLinecap="round"
-        strokeOpacity="0.85"
+        strokeOpacity="0.88"
       />
 
       {animated && (
-        <circle r="1.8" fill="#38BDF8">
+        <circle r="1.8" fill="#C084FC">
           <animateMotion
             dur="2.8s"
             repeatCount="indefinite"
@@ -97,14 +104,35 @@ export function NetGitLogoSvg({
         </circle>
       )}
 
-      <circle cx="23" cy="10.5" r="5.2" fill={`url(#${blueNodeId})`} stroke="#FFFFFF" strokeWidth="1.5" />
+      <circle
+        cx="23"
+        cy="10.5"
+        r="5.2"
+        fill={`url(#${violetNodeId})`}
+        stroke="#FFFFFF"
+        strokeWidth="1.5"
+      />
       <circle cx="23" cy="10.5" r="1.8" fill="#FFFFFF" />
 
-      <circle cx="11" cy="31" r="4.8" fill={`url(#${whiteNodeId})`} stroke="#2563EB" strokeWidth="1.5" />
-      <circle cx="11" cy="31" r="1.6" fill="#2563EB" />
+      <circle
+        cx="11"
+        cy="31"
+        r="4.8"
+        fill={`url(#${softNodeId})`}
+        stroke="#9333EA"
+        strokeWidth="1.5"
+      />
+      <circle cx="11" cy="31" r="1.6" fill="#7C3AED" />
 
-      <circle cx="34" cy="28.5" r="5" fill={`url(#${blueNodeId})`} stroke="#E0F2FE" strokeWidth="1.5" />
-      <circle cx="34" cy="28.5" r="1.7" fill="#38BDF8" />
+      <circle
+        cx="34"
+        cy="28.5"
+        r="5"
+        fill={`url(#${violetNodeId})`}
+        stroke="#E9D5FF"
+        strokeWidth="1.5"
+      />
+      <circle cx="34" cy="28.5" r="1.7" fill="#C084FC" />
     </svg>
   );
 }

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist_Mono, Inter, Outfit } from "next/font/google";
 import { ReleaseProvider } from "@/components/ReleaseProvider";
 import { ContactProvider } from "@/components/ContactProvider";
-import { ThemeProvider } from "@/components/ThemeProvider";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -24,9 +23,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://net-git.pages.dev"),
   title:
-    "NetGit v4.1.0 — 360° Windows & Linux Network Diagnostic Workstation",
+    "NetGit v5.2.1 — 360° Windows & Linux Network Diagnostic Workstation",
   description:
-    "Turn Network Chaos Into Instant Clarity. Diagnose Layer 1–7 failures, port blocks, and TLS anomalies in one click with NetGit's offline AI Network Troubleshooting Assistant, frosted glass UI, and SHA-256 verified Windows & Linux builds.",
+    "Turn Network Chaos Into Instant Clarity. Matte Charcoal & Electric Violet skeuomorphic pywebview workstation with Layer 1–7 diagnostics, interactive AI Assistant, zero external CDNs, and SHA-256 verified Windows & Linux builds.",
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -40,7 +39,7 @@ export const metadata: Metadata = {
   creator: "Siyas (siyaskc)",
   keywords: [
     "NetGit",
-    "NetGit v4.1.0",
+    "NetGit v5.2.1",
     "Windows Network Diagnostics",
     "Linux Network Diagnostics",
     "AI Network Troubleshooting Assistant",
@@ -49,33 +48,24 @@ export const metadata: Metadata = {
     "SHA-256 Verified Diagnostics",
   ],
   openGraph: {
-    title: "NetGit v4.1.0 — Turn Network Chaos Into Instant Clarity",
+    title: "NetGit v5.2.1 — Turn Network Chaos Into Instant Clarity",
     description:
-      "Windows 10/11 & Linux x86_64. Built-in AI Network Troubleshooting Assistant (offline + redacted BYOK), sub-second startup, Full 360° Scan ring, and 100% read-only diagnostics.",
+      "Windows 10/11 & Linux x86_64. Matte Charcoal & Electric Violet pywebview UI, AI Troubleshooting Assistant, Full 360° Scan ring, and 100% read-only diagnostics.",
     url: "https://net-git.pages.dev",
     type: "website",
   },
 };
 
-// Default strictly to Light Mode on initial load; only enable Dark Mode when explicitly stored by user toggle.
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('netgit-theme');var d=(t==='dark');document.documentElement.classList.toggle('dark',d);document.documentElement.dataset.themeMode=d?'dark':'light';}catch(e){}})();`;
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      suppressHydrationWarning
       className={`${outfit.variable} ${inter.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-      </head>
-      <body className="min-h-full flex flex-col bg-[#F8FAFC] text-[#0B1120] font-sans dark:bg-[#050814] dark:text-[#F8FAFC]">
-        <ThemeProvider>
-          <ReleaseProvider>
-            <ContactProvider>{children}</ContactProvider>
-          </ReleaseProvider>
-        </ThemeProvider>
+      <body className="min-h-full flex flex-col bg-[#141519] text-[#F3F4F6] font-sans">
+        <ReleaseProvider>
+          <ContactProvider>{children}</ContactProvider>
+        </ReleaseProvider>
       </body>
     </html>
   );

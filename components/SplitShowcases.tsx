@@ -29,10 +29,10 @@ const INITIAL_BARS = [
 const NEXT_BARS = [14, 17, 13, 21, 41, 15, 13, 12, 18, 30, 14, 13];
 
 const SCAN_LAYERS = [
-  { label: "Layer 1–2 · Adapter Link & ARP", checks: 7, pass: 7, warn: 0, fail: 0 },
-  { label: "Layer 3 · Gateway, Route & Path-MTU", checks: 14, pass: 13, warn: 1, fail: 0 },
-  { label: "Layer 4–7 · DNS Split, Ports & TLS 1.3", checks: 21, pass: 19, warn: 1, fail: 1 },
-  { label: "Full 360° Scan Complete", checks: 25, pass: 22, warn: 2, fail: 1 },
+  { label: "IT Support · Adapter Link & ARP", checks: 7, pass: 7, warn: 0, fail: 0 },
+  { label: "Networking · Gateway, Route & Path-MTU", checks: 14, pass: 13, warn: 1, fail: 0 },
+  { label: "Topology & Security · DNS, Ports & TLS 1.3", checks: 21, pass: 19, warn: 1, fail: 1 },
+  { label: "Full 360° Scan Complete", checks: 23, pass: 20, warn: 2, fail: 1 },
 ];
 
 export function SplitShowcases() {
@@ -99,7 +99,7 @@ export function SplitShowcases() {
   };
 
   const currentStage = SCAN_LAYERS[scanStageIdx];
-  const totalChecks = 25;
+  const totalChecks = 23;
   const progressPct = Math.round((currentStage.checks / totalChecks) * 100);
   const ringCircumference = 2 * Math.PI * 52;
   const ringOffset =
@@ -125,44 +125,41 @@ export function SplitShowcases() {
             transition={{ duration: 0.5, ease: "easeOut" }}
             className="min-w-0 lg:col-span-5"
           >
-            <span className="liquid-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium tracking-wide text-blue-600 dark:text-sky-300">
-              <Bot className="h-3.5 w-3.5" />
+            <span className="skeuo-well inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium tracking-wide text-[#C084FC]">
+              <Bot className="h-3.5 w-3.5 text-[#A855F7]" />
               AI Network Troubleshooting Assistant
             </span>
-            <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-[#0B1120] dark:text-white sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl">
               Your AI Troubleshooting Sidekick, Offline First
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#475569] dark:text-slate-300">
+            <p className="mt-4 text-base leading-relaxed text-[#8E92A4]">
               Jump from{" "}
-              <strong className="text-[#0B1120] dark:text-white">
-                Full 360° Scan
-              </strong>{" "}
-              results straight into automated root-cause analysis and guided
-              remediation inside the dedicated{" "}
-              <code className="rounded bg-blue-500/10 px-1.5 py-0.5 font-mono text-xs font-semibold text-blue-600 dark:text-sky-300">
+              <strong className="text-white">Full 360° Scan</strong> telemetry
+              straight into automated root-cause analysis and guided fixes inside{" "}
+              <code className="rounded bg-[#121318] px-1.5 py-0.5 font-mono text-xs font-semibold text-[#C084FC]">
                 AI Assistant
               </code>{" "}
-              workspace tab—or trigger{" "}
-              <strong className="text-[#0B1120] dark:text-white">
-                Ask AI Assistant
-              </strong>{" "}
-              directly from the dashboard summary rail.
+              alongside the cursor-tracking{" "}
+              <strong className="text-white">Violet Bot</strong>.
             </p>
-            <ul className="mt-6 space-y-2.5 text-sm font-medium text-[#0B1120] dark:text-slate-200">
+            <ul className="mt-6 space-y-2.5 text-sm font-medium text-[#F3F4F6]">
               <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-600 dark:text-sky-400" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A855F7]" />
                 <span>
                   Offline agent answers strictly from local telemetry (0 bytes sent)
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-600 dark:text-sky-400" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A855F7]" />
                 <span>
-                  Optional BYOK cloud AI connectors encrypted per-user
+                  Optional BYOK cloud AI with endpoint key guards &amp;{" "}
+                  <code className="font-mono text-xs text-[#C084FC]">
+                    restore_values
+                  </code>
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-600 dark:text-sky-400" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A855F7]" />
                 <span>
                   Mandatory PII, secret, email &amp; IP redaction + live Preview
                 </span>
@@ -175,24 +172,23 @@ export function SplitShowcases() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
-            whileHover={{ y: -6, transition: { duration: 0.2 } }}
+            whileHover={{ y: -4, transition: { duration: 0.18 } }}
             className="min-w-0 lg:col-span-7"
           >
-            <div className="liquid-glass liquid-glass-hover overflow-hidden rounded-3xl p-5 sm:p-6">
-              {/* Tab Bar inside Workstation Mockup */}
+            <div className="skeuo-card skeuo-interactive overflow-hidden rounded-[22px] p-5 sm:p-6">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <div className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#0B1120] dark:text-white">
-                  <Sparkles className="h-4 w-4 text-blue-600 dark:text-sky-400" />
+                <div className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-white">
+                  <Sparkles className="h-4 w-4 text-[#A855F7]" />
                   <span>TAB: AI ASSISTANT</span>
                 </div>
-                <div className="inline-flex rounded-full border border-white/80 bg-white/75 p-0.5 ring-1 ring-slate-200/60 dark:border-white/15 dark:bg-white/10 dark:ring-white/10">
+                <div className="skeuo-well inline-flex rounded-full p-0.5">
                   <button
                     type="button"
                     onClick={() => setAiMode("offline")}
                     className={`cursor-pointer rounded-full px-3 py-1 font-mono text-[11px] font-semibold transition-colors ${
                       aiMode === "offline"
-                        ? "bg-blue-600 text-white"
-                        : "text-[#475569] hover:text-[#0B1120] dark:text-slate-300 dark:hover:text-white"
+                        ? "btn-violet text-white"
+                        : "text-[#8E92A4] hover:text-white"
                     }`}
                   >
                     Offline Mode
@@ -202,8 +198,8 @@ export function SplitShowcases() {
                     onClick={() => setAiMode("byok")}
                     className={`cursor-pointer rounded-full px-3 py-1 font-mono text-[11px] font-semibold transition-colors ${
                       aiMode === "byok"
-                        ? "bg-blue-600 text-white"
-                        : "text-[#475569] hover:text-[#0B1120] dark:text-slate-300 dark:hover:text-white"
+                        ? "btn-violet text-white"
+                        : "text-[#8E92A4] hover:text-white"
                     }`}
                   >
                     BYOK Cloud Preview
@@ -211,15 +207,15 @@ export function SplitShowcases() {
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 p-4 text-white shadow-sm">
+              <div className="rounded-2xl border border-[#D8B4FE]/30 bg-gradient-to-r from-[#7C3AED] via-[#9333EA] to-[#6D28D9] p-4 text-white shadow-[0_8px_22px_rgba(147,51,234,0.36)]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-sky-100">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#F3E8FF]">
                     <Sparkles className="h-3.5 w-3.5" />
                     {aiMode === "offline"
                       ? "OFFLINE ROOT-CAUSE SUMMARY · 0 BYTES SENT"
                       : "BYOK REDACTION PREVIEW · VERIFIED BEFORE SEND"}
                   </span>
-                  <span className="rounded-full bg-white/15 px-2.5 py-0.5 font-mono text-[11px] font-medium">
+                  <span className="rounded-full bg-black/25 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#F3E8FF]">
                     3.8s Scan
                   </span>
                 </div>
@@ -254,34 +250,34 @@ export function SplitShowcases() {
                   ].map((row) => (
                     <div
                       key={row.layer}
-                      className="flex items-center justify-between gap-3 rounded-2xl border border-white/80 bg-white/70 px-4 py-3 ring-1 ring-slate-200/50 backdrop-blur-md dark:border-white/10 dark:bg-white/5 dark:ring-white/5"
+                      className="skeuo-well flex items-center justify-between gap-3 rounded-2xl px-4 py-3"
                     >
                       <div className="flex min-w-0 items-center gap-3">
-                        <span className="shrink-0 rounded-lg bg-slate-100/90 px-2 py-1 font-mono text-xs font-bold text-[#0B1120] dark:bg-white/10 dark:text-white">
+                        <span className="pill-violet shrink-0 rounded-lg px-2 py-1 font-mono text-xs font-bold">
                           {row.layer}
                         </span>
-                        <span className="truncate text-xs font-semibold text-[#0B1120] dark:text-slate-100 sm:text-sm">
+                        <span className="truncate text-xs font-semibold text-[#F3F4F6] sm:text-sm">
                           {row.title}
                         </span>
                       </div>
                       <div className="flex shrink-0 items-center gap-2.5">
-                        <span className="hidden font-mono text-xs tabular-nums text-[#475569] dark:text-slate-400 sm:inline">
+                        <span className="hidden font-mono text-xs tabular-nums text-[#8E92A4] sm:inline">
                           {row.ms}
                         </span>
                         {row.status === "PASS" && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-500/30 dark:text-emerald-300">
+                          <span className="pill-pass inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold">
                             <CheckCircle2 className="h-3 w-3" />
                             PASS
                           </span>
                         )}
                         {row.status === "WARN" && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-amber-700 ring-1 ring-amber-500/30 dark:text-amber-300">
+                          <span className="pill-warn inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold">
                             <AlertTriangle className="h-3 w-3" />
                             WARN
                           </span>
                         )}
                         {row.status === "FAIL" && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-rose-700 ring-1 ring-rose-500/30 dark:text-rose-300">
+                          <span className="pill-fail inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold">
                             <XCircle className="h-3 w-3" />
                             FAIL
                           </span>
@@ -291,32 +287,32 @@ export function SplitShowcases() {
                   ))}
                 </div>
               ) : (
-                <div className="mt-4 space-y-2.5 rounded-2xl border border-white/80 bg-white/75 p-4 ring-1 ring-slate-200/50 dark:border-white/10 dark:bg-white/5 dark:ring-white/5">
-                  <div className="flex items-center justify-between text-xs font-semibold text-[#0B1120] dark:text-white">
+                <div className="skeuo-well mt-4 space-y-2.5 rounded-2xl p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-white">
                     <span className="inline-flex items-center gap-1.5">
-                      <Eye className="h-3.5 w-3.5 text-blue-600 dark:text-sky-400" />
+                      <Eye className="h-3.5 w-3.5 text-[#A855F7]" />
                       Preview Outbound BYOK Prompt (Redacted Automatically)
                     </span>
-                    <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                    <span className="pill-pass rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold">
                       PII &amp; SECRETS SCRUBBED
                     </span>
                   </div>
-                  <div className="space-y-1.5 font-mono text-xs text-[#475569] dark:text-slate-300">
+                  <div className="space-y-1.5 font-mono text-xs text-[#8E92A4]">
                     <div>
                       Host &amp; Path:{" "}
-                      <span className="font-semibold text-[#0B1120] dark:text-white">
+                      <span className="font-semibold text-white">
                         [HOST-1] · C:\Users\[REDACTED_USER]\NetGit
                       </span>
                     </div>
                     <div>
                       Internal IP:{" "}
-                      <span className="font-semibold text-[#0B1120] dark:text-white">
+                      <span className="font-semibold text-white">
                         [INTERNAL_IP_1] (DNS UDP/53 timeout)
                       </span>
                     </div>
                     <div>
                       API / Webhook / Email:{" "}
-                      <span className="font-semibold text-emerald-600 dark:text-emerald-300">
+                      <span className="font-semibold text-[#34D399]">
                         [REDACTED_SECRET] · [REDACTED_WEBHOOK] · [REDACTED_EMAIL]
                       </span>
                     </div>
@@ -324,31 +320,31 @@ export function SplitShowcases() {
                 </div>
               )}
 
-              <div className="mt-4 overflow-hidden rounded-2xl bg-[#0B1120] p-4 text-white ring-1 ring-white/10">
+              <div className="skeuo-well mt-4 overflow-hidden rounded-2xl p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
-                    <Terminal className="h-3.5 w-3.5 text-sky-400" />
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#8E92A4]">
+                    <Terminal className="h-3.5 w-3.5 text-[#A855F7]" />
                     AI Remediation Guidance
                   </span>
                   <button
                     type="button"
                     onClick={handleCopyFix}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-blue-500"
+                    className="btn-violet inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-white"
                   >
                     {copiedFix ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-emerald-300" />
+                        <Check className="h-3.5 w-3.5 text-[#34D399]" />
                         <span>Copied!</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="h-3.5 w-3.5 text-sky-200" />
+                        <Copy className="h-3.5 w-3.5" />
                         <span>Copy Fix Command</span>
                       </>
                     )}
                   </button>
                 </div>
-                <pre className="mt-2.5 max-w-full overflow-x-auto whitespace-pre-wrap break-all font-mono text-xs text-sky-300 sm:break-words">
+                <pre className="mt-2.5 max-w-full overflow-x-auto whitespace-pre-wrap break-all font-mono text-xs text-[#DDD6FE] sm:break-words">
                   {FIX_COMMAND}
                 </pre>
               </div>
@@ -356,43 +352,42 @@ export function SplitShowcases() {
           </motion.div>
         </div>
 
-        {/* ROW 2: Full 360° Scan Ring & Responsive Summary Rail */}
+        {/* ROW 2: Full 360° Scan Ring & Topology Summary */}
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            whileHover={{ y: -6, transition: { duration: 0.2 } }}
+            whileHover={{ y: -4, transition: { duration: 0.18 } }}
             className="order-2 min-w-0 lg:order-1 lg:col-span-7"
           >
-            <div className="liquid-glass liquid-glass-hover rounded-3xl p-5 sm:p-6">
+            <div className="skeuo-card skeuo-interactive rounded-[22px] p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#0B1120] dark:text-white">
-                  <ShieldCheck className="h-4 w-4 text-blue-600 dark:text-sky-400" />
-                  FULL 360° SCAN WORKSPACE
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-white">
+                  <ShieldCheck className="h-4 w-4 text-[#A855F7]" />
+                  FULL 360° SCAN &amp; LAYER PARITY
                 </span>
                 <button
                   type="button"
                   onClick={handleToggleScan}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#2563EB] px-3.5 py-1 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
+                  className="btn-violet inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold text-white"
                 >
                   {scanActive ? (
                     <>
-                      <XCircle className="h-3.5 w-3.5 text-rose-200" />
+                      <XCircle className="h-3.5 w-3.5 text-[#FB7185]" />
                       <span>Cancel</span>
                     </>
                   ) : (
                     <>
-                      <RotateCcw className="h-3.5 w-3.5 text-sky-200" />
+                      <RotateCcw className="h-3.5 w-3.5" />
                       <span>Simulate Ring Scan</span>
                     </>
                   )}
                 </button>
               </div>
 
-              {/* Animated Progress Ring + Counters */}
-              <div className="mt-5 grid items-center gap-5 rounded-2xl border border-white/80 bg-white/75 p-5 ring-1 ring-slate-200/50 dark:border-white/10 dark:bg-white/5 dark:ring-white/5 sm:grid-cols-12">
+              <div className="skeuo-well mt-5 grid items-center gap-5 rounded-2xl p-5 sm:grid-cols-12">
                 <div className="relative mx-auto flex h-32 w-32 items-center justify-center sm:col-span-5">
                   <svg
                     className="h-32 w-32 -rotate-90"
@@ -403,35 +398,43 @@ export function SplitShowcases() {
                       cx="60"
                       cy="60"
                       r="52"
-                      stroke="currentColor"
+                      stroke="#242731"
                       strokeWidth="9"
                       fill="none"
-                      className="text-blue-100 dark:text-slate-800"
                     />
                     <circle
                       cx="60"
                       cy="60"
                       r="52"
-                      stroke="url(#scanRingGrad)"
+                      stroke="url(#scanVioletRingGrad)"
                       strokeWidth="9"
                       strokeLinecap="round"
                       fill="none"
                       strokeDasharray={ringCircumference}
                       strokeDashoffset={ringOffset}
+                      style={{
+                        filter: "drop-shadow(0 0 7px rgba(168,85,247,0.72))",
+                      }}
                       className="transition-all duration-500 ease-out"
                     />
                     <defs>
-                      <linearGradient id="scanRingGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#2563EB" />
-                        <stop offset="100%" stopColor="#38BDF8" />
+                      <linearGradient
+                        id="scanVioletRingGrad"
+                        x1="0%"
+                        y1="0%"
+                        x2="100%"
+                        y2="0%"
+                      >
+                        <stop offset="0%" stopColor="#9333EA" />
+                        <stop offset="100%" stopColor="#C084FC" />
                       </linearGradient>
                     </defs>
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="font-mono text-lg font-bold tabular-nums text-[#0B1120] dark:text-white">
+                    <span className="font-mono text-lg font-bold tabular-nums text-white">
                       {currentStage.checks} / {totalChecks}
                     </span>
-                    <span className="font-mono text-[10px] font-medium text-[#475569] dark:text-slate-400">
+                    <span className="font-mono text-[10px] font-medium text-[#8E92A4]">
                       {elapsedSec.toFixed(1)}s elapsed
                     </span>
                   </div>
@@ -439,36 +442,36 @@ export function SplitShowcases() {
 
                 <div className="space-y-3 sm:col-span-7">
                   <div>
-                    <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-blue-600 dark:text-sky-400">
+                    <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#C084FC]">
                       Active Layer
                     </div>
-                    <div className="mt-0.5 text-sm font-bold text-[#0B1120] dark:text-white">
+                    <div className="mt-0.5 text-sm font-bold text-white">
                       {currentStage.label}
                     </div>
                   </div>
 
                   <div className="grid grid-cols-3 gap-2">
-                    <div className="rounded-xl bg-emerald-500/10 px-3 py-2 text-center ring-1 ring-emerald-500/20">
-                      <div className="font-mono text-base font-bold tabular-nums text-emerald-700 dark:text-emerald-300">
+                    <div className="pill-pass rounded-xl px-3 py-2 text-center">
+                      <div className="font-mono text-base font-bold tabular-nums text-[#34D399]">
                         {currentStage.pass}
                       </div>
-                      <div className="font-mono text-[10px] font-semibold text-emerald-700/80 dark:text-emerald-300/80">
+                      <div className="font-mono text-[10px] font-semibold text-[#34D399]/80">
                         PASS
                       </div>
                     </div>
-                    <div className="rounded-xl bg-amber-500/10 px-3 py-2 text-center ring-1 ring-amber-500/20">
-                      <div className="font-mono text-base font-bold tabular-nums text-amber-700 dark:text-amber-300">
+                    <div className="pill-warn rounded-xl px-3 py-2 text-center">
+                      <div className="font-mono text-base font-bold tabular-nums text-[#FBBF24]">
                         {currentStage.warn}
                       </div>
-                      <div className="font-mono text-[10px] font-semibold text-amber-700/80 dark:text-amber-300/80">
+                      <div className="font-mono text-[10px] font-semibold text-[#FBBF24]/80">
                         WARN
                       </div>
                     </div>
-                    <div className="rounded-xl bg-rose-500/10 px-3 py-2 text-center ring-1 ring-rose-500/20">
-                      <div className="font-mono text-base font-bold tabular-nums text-rose-700 dark:text-rose-300">
+                    <div className="pill-fail rounded-xl px-3 py-2 text-center">
+                      <div className="font-mono text-base font-bold tabular-nums text-[#FB7185]">
                         {currentStage.fail}
                       </div>
-                      <div className="font-mono text-[10px] font-semibold text-rose-700/80 dark:text-rose-300/80">
+                      <div className="font-mono text-[10px] font-semibold text-[#FB7185]/80">
                         FAIL
                       </div>
                     </div>
@@ -476,38 +479,34 @@ export function SplitShowcases() {
                 </div>
               </div>
 
-              {/* Responsive Dashboard Summary Rail */}
-              <div className="mt-4 rounded-2xl border border-white/80 bg-white/75 p-3.5 ring-1 ring-slate-200/50 dark:border-white/10 dark:bg-white/5 dark:ring-white/5">
-                <div className="mb-2.5 flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-wider text-[#475569] dark:text-slate-400">
-                  <span>Responsive Dashboard Summary Rail</span>
-                  <span>Collapses cleanly on narrow screens</span>
+              {/* Local Topology & Quick Export Strip */}
+              <div className="skeuo-well mt-4 rounded-2xl p-3.5">
+                <div className="mb-2.5 flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-wider text-[#8E92A4]">
+                  <span>Local Topology &amp; Telemetry Rail</span>
+                  <span>v5.2.1 Parity</span>
                 </div>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  <div className="rounded-xl bg-slate-100/80 px-2.5 py-2 font-mono text-[11px] dark:bg-white/10">
-                    <div className="text-[#475569] dark:text-slate-400">Latency</div>
-                    <div className="font-bold text-[#0B1120] dark:text-white">14 ms</div>
+                  <div className="rounded-xl bg-[#1E2026] px-2.5 py-2 font-mono text-[11px] ring-1 ring-white/5">
+                    <div className="text-[#8E92A4]">Gateway RTT</div>
+                    <div className="font-bold text-white">3.8 ms</div>
                   </div>
-                  <div className="rounded-xl bg-slate-100/80 px-2.5 py-2 font-mono text-[11px] dark:bg-white/10">
-                    <div className="text-[#475569] dark:text-slate-400">DNS Health</div>
-                    <div className="font-bold text-rose-600 dark:text-rose-300">1 Split</div>
+                  <div className="rounded-xl bg-[#1E2026] px-2.5 py-2 font-mono text-[11px] ring-1 ring-white/5">
+                    <div className="text-[#8E92A4]">Path MTU</div>
+                    <div className="font-bold text-[#C084FC]">MTU 1500</div>
                   </div>
-                  <div className="rounded-xl bg-slate-100/80 px-2.5 py-2 font-mono text-[11px] dark:bg-white/10">
-                    <div className="text-[#475569] dark:text-slate-400">Open Ports</div>
-                    <div className="font-bold text-[#0B1120] dark:text-white">3 Audited</div>
+                  <div className="rounded-xl bg-[#1E2026] px-2.5 py-2 font-mono text-[11px] ring-1 ring-white/5">
+                    <div className="text-[#8E92A4]">ARP Table</div>
+                    <div className="font-bold text-white">6 Neighbors</div>
                   </div>
-                  <div className="rounded-xl bg-slate-100/80 px-2.5 py-2 font-mono text-[11px] dark:bg-white/10">
-                    <div className="text-[#475569] dark:text-slate-400">TLS Check</div>
-                    <div className="font-bold text-emerald-600 dark:text-emerald-300">TLS 1.3 OK</div>
+                  <div className="rounded-xl bg-[#1E2026] px-2.5 py-2 font-mono text-[11px] ring-1 ring-white/5">
+                    <div className="text-[#8E92A4]">TLS Check</div>
+                    <div className="font-bold text-[#34D399]">TLS 1.3 OK</div>
                   </div>
                 </div>
                 <div className="mt-2.5 flex flex-wrap gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-blue-600 px-3 py-1 font-mono text-[11px] font-semibold text-white">
-                    <Sparkles className="h-3 w-3 text-sky-200" />
-                    Ask AI Assistant
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-slate-200/80 bg-white/90 px-3 py-1 font-mono text-[11px] font-semibold text-[#0B1120] dark:border-white/15 dark:bg-white/10 dark:text-white">
-                    <FileText className="h-3 w-3 text-blue-600 dark:text-sky-400" />
-                    Export Report
+                  <span className="pill-violet inline-flex items-center gap-1 rounded-full px-3 py-1 font-mono text-[11px] font-semibold">
+                    <Sparkles className="h-3 w-3" />
+                    PDF / HTML / TXT / JSON Export
                   </span>
                 </div>
               </div>
@@ -521,41 +520,34 @@ export function SplitShowcases() {
             transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
             className="order-1 min-w-0 lg:order-2 lg:col-span-5"
           >
-            <span className="liquid-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium tracking-wide text-blue-600 dark:text-sky-300">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              v4.1.0 Progress Ring &amp; Summary Rail
+            <span className="skeuo-well inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium tracking-wide text-[#C084FC]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#A855F7]" />
+              v5.2.1 Progress Ring &amp; Topology
             </span>
-            <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-[#0B1120] dark:text-white sm:text-4xl">
-              Live 360° Ring &amp; Responsive Rail
+            <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl">
+              Live 360° Ring &amp; Topology Summary
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#475569] dark:text-slate-300">
-              Monitor every OSI probe through an animated circular ring showing
-              the active layer, elapsed timer,{" "}
-              <code className="rounded bg-blue-500/10 px-1.5 py-0.5 font-mono text-xs font-semibold text-blue-600 dark:text-sky-300">
-                N / total
-              </code>{" "}
-              progress, live{" "}
-              <code className="rounded bg-blue-500/10 px-1.5 py-0.5 font-mono text-xs font-semibold text-blue-600 dark:text-sky-300">
-                PASS / WARN / FAIL
-              </code>{" "}
-              counters, and one-click <strong className="text-[#0B1120] dark:text-white">Cancel</strong>—then pivot from the summary rail straight into{" "}
-              <strong className="text-[#0B1120] dark:text-white">Ask AI Assistant</strong>.
+            <p className="mt-4 text-base leading-relaxed text-[#8E92A4]">
+              Group findings into collapsible OSI layer cards with per-layer
+              PASS/WARN/FAIL counters, elapsed scan timing, Local Topology
+              summaries (<code className="font-mono text-xs text-[#C084FC]">Gateway MAC</code> /{" "}
+              <code className="font-mono text-xs text-[#C084FC]">VLAN</code> /{" "}
+              <code className="font-mono text-xs text-[#C084FC]">MTU</code>),
+              and one-click PDF/HTML/TXT/JSON exports.
             </p>
-            <ul className="mt-6 space-y-2.5 text-sm font-medium text-[#0B1120] dark:text-slate-200">
+            <ul className="mt-6 space-y-2.5 text-sm font-medium text-[#F3F4F6]">
               <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-600 dark:text-sky-400" />
-                <span>Latency, DNS, open ports, TLS &amp; Export in one rail</span>
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A855F7]" />
+                <span>Honors raw vs. anonymized copy mode in Topology</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-600 dark:text-sky-400" />
-                <span>
-                  Adapts smoothly from ultrawide monitors to narrow split panes
-                </span>
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A855F7]" />
+                <span>Runs dedicated Run Topology Scan &amp; traceroute hops</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-600 dark:text-sky-400" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A855F7]" />
                 <span>
-                  Supports <code className="font-mono text-xs">NETGIT_NO_EFFECTS=1</code> for low-GPU sessions
+                  Supports <code className="font-mono text-xs text-[#C084FC]">NETGIT_NO_EFFECTS=1</code> reduced motion
                 </span>
               </li>
             </ul>
@@ -571,31 +563,32 @@ export function SplitShowcases() {
             transition={{ duration: 0.5, ease: "easeOut" }}
             className="min-w-0 lg:col-span-5"
           >
-            <span className="liquid-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium tracking-wide text-blue-600 dark:text-sky-300">
-              <Activity className="h-3.5 w-3.5" />
+            <span className="skeuo-well inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium tracking-wide text-[#C084FC]">
+              <Activity className="h-3.5 w-3.5 text-[#A855F7]" />
               Live Watch Mode
             </span>
-            <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-[#0B1120] dark:text-white sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl">
               Catch Drops Before Users Complain
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#475569] dark:text-slate-300">
-              Intermittent VoIP stutters and VPN disconnects never show up on a
-              single ping. NetGit&apos;s Live Watch Mode streams sub-second
-              latency, packet-loss percentage, and jitter spikes in real time so
-              you spot Wi-Fi roaming drops and bufferbloat immediately.
+            <p className="mt-4 text-base leading-relaxed text-[#8E92A4]">
+              Watch up to 6 targets continuously with sub-second RTT &amp;
+              jitter bars, explicit{" "}
+              <code className="font-mono text-xs text-[#C084FC]">STOPPED</code>{" "}
+              status markers on halt, drop/recovery state timelines, and
+              one-click <strong className="text-white">Copy Log</strong> export.
             </p>
-            <ul className="mt-6 space-y-2.5 text-sm font-medium text-[#0B1120] dark:text-slate-200">
+            <ul className="mt-6 space-y-2.5 text-sm font-medium text-[#F3F4F6]">
               <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-600 dark:text-sky-400" />
-                <span>Continuous gateway vs. public DNS target comparison</span>
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A855F7]" />
+                <span>Continuous gateway vs. DNS target comparison</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-600 dark:text-sky-400" />
-                <span>Automatic visual spike alerts above latency thresholds</span>
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A855F7]" />
+                <span>Drop &amp; recovery transition timeline + Copy Log</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-600 dark:text-sky-400" />
-                <span>Lightweight zero-overhead sampling loop</span>
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A855F7]" />
+                <span>Up to 6 concurrent watch targets capped safely</span>
               </li>
             </ul>
           </motion.div>
@@ -605,14 +598,14 @@ export function SplitShowcases() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
-            whileHover={{ y: -6, transition: { duration: 0.2 } }}
+            whileHover={{ y: -4, transition: { duration: 0.18 } }}
             className="min-w-0 lg:col-span-7"
           >
-            <div className="liquid-glass liquid-glass-hover rounded-3xl p-5 sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/80 bg-white/70 px-4 py-3 ring-1 ring-slate-200/50 backdrop-blur-md dark:border-white/10 dark:bg-white/5 dark:ring-white/5">
+            <div className="skeuo-card skeuo-interactive rounded-[22px] p-5 sm:p-6">
+              <div className="skeuo-well flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Activity className="h-4 w-4 text-blue-600 dark:text-sky-400" />
-                  <span className="font-mono text-xs font-bold text-[#0B1120] dark:text-white">
+                  <Activity className="h-4 w-4 text-[#A855F7]" />
+                  <span className="font-mono text-xs font-bold text-white">
                     LIVE WATCH MODE
                   </span>
                   {(["192.168.1.1", "1.1.1.1"] as const).map((host) => (
@@ -622,8 +615,8 @@ export function SplitShowcases() {
                       onClick={() => setWatchTarget(host)}
                       className={`cursor-pointer rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold transition-colors ${
                         watchTarget === host
-                          ? "bg-blue-600 text-white"
-                          : "bg-slate-100 text-[#475569] hover:text-[#0B1120] dark:bg-white/10 dark:text-slate-300 dark:hover:text-white"
+                          ? "btn-violet text-white"
+                          : "bg-[#1E2026] text-[#8E92A4] hover:text-white"
                       }`}
                     >
                       {host}
@@ -634,16 +627,16 @@ export function SplitShowcases() {
                 <button
                   type="button"
                   onClick={() => setWatchRunning((prev) => !prev)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/80 bg-white/85 px-3 py-1 text-xs font-semibold text-[#0B1120] ring-1 ring-slate-200/60 transition-colors hover:border-blue-300 hover:text-blue-600 dark:border-white/15 dark:bg-white/10 dark:text-white dark:ring-white/10 dark:hover:text-sky-300"
+                  className="btn-skeuo inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-white"
                 >
                   {watchRunning ? (
                     <>
-                      <Pause className="h-3.5 w-3.5 text-blue-600 dark:text-sky-400" />
+                      <Pause className="h-3.5 w-3.5 text-[#A855F7]" />
                       <span>Pause</span>
                     </>
                   ) : (
                     <>
-                      <Play className="h-3.5 w-3.5 text-emerald-500" />
+                      <Play className="h-3.5 w-3.5 text-[#34D399]" />
                       <span>Resume</span>
                     </>
                   )}
@@ -651,40 +644,44 @@ export function SplitShowcases() {
               </div>
 
               <div className="mt-4 grid grid-cols-3 gap-3">
-                <div className="rounded-2xl border border-white/80 bg-white/70 p-3.5 ring-1 ring-slate-200/50 dark:border-white/10 dark:bg-white/5 dark:ring-white/5">
-                  <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#475569] dark:text-slate-400">
+                <div className="skeuo-well rounded-2xl p-3.5">
+                  <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#8E92A4]">
                     Avg Latency
                   </div>
-                  <div className="mt-1 font-mono text-xl font-bold tabular-nums text-[#0B1120] dark:text-white">
+                  <div className="mt-1 font-mono text-xl font-bold tabular-nums text-white">
                     {avgMs} ms
                   </div>
                 </div>
-                <div className="rounded-2xl border border-white/80 bg-white/70 p-3.5 ring-1 ring-slate-200/50 dark:border-white/10 dark:bg-white/5 dark:ring-white/5">
-                  <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#475569] dark:text-slate-400">
+                <div className="skeuo-well rounded-2xl p-3.5">
+                  <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#8E92A4]">
                     Jitter
                   </div>
-                  <div className="mt-1 font-mono text-xl font-bold tabular-nums text-blue-600 dark:text-sky-400">
+                  <div className="mt-1 font-mono text-xl font-bold tabular-nums text-[#C084FC]">
                     {jitterMs} ms
                   </div>
                 </div>
-                <div className="rounded-2xl border border-white/80 bg-white/70 p-3.5 ring-1 ring-slate-200/50 dark:border-white/10 dark:bg-white/5 dark:ring-white/5">
-                  <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#475569] dark:text-slate-400">
-                    Packet Loss
+                <div className="skeuo-well rounded-2xl p-3.5">
+                  <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#8E92A4]">
+                    Status
                   </div>
-                  <div className="mt-1 font-mono text-xl font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
-                    0.0%
+                  <div
+                    className={`mt-1 font-mono text-xl font-bold tabular-nums ${
+                      watchRunning ? "text-[#34D399]" : "text-[#FBBF24]"
+                    }`}
+                  >
+                    {watchRunning ? "0.0% LOSS" : "STOPPED"}
                   </div>
                 </div>
               </div>
 
-              <div className="mt-4 rounded-2xl border border-white/80 bg-white/75 p-4 ring-1 ring-slate-200/50 dark:border-white/10 dark:bg-white/5 dark:ring-white/5">
-                <div className="mb-3 flex items-center justify-between text-xs text-[#475569] dark:text-slate-400">
-                  <span className="inline-flex items-center gap-2 font-medium text-[#0B1120] dark:text-white">
+              <div className="skeuo-well mt-4 rounded-2xl p-4">
+                <div className="mb-3 flex items-center justify-between text-xs text-[#8E92A4]">
+                  <span className="inline-flex items-center gap-2 font-medium text-white">
                     <span
                       className={`h-2 w-2 rounded-full ${
                         watchRunning
-                          ? "animate-ping bg-emerald-500"
-                          : "bg-slate-400"
+                          ? "animate-ping bg-[#A855F7]"
+                          : "bg-[#626678]"
                       }`}
                     />
                     ICMP / TCP Stream ({watchTarget})
@@ -710,11 +707,11 @@ export function SplitShowcases() {
                           style={{ height: `${heightPct}%` }}
                           className={`w-full rounded-t-md transition-all duration-300 ${
                             spike
-                              ? "bg-gradient-to-t from-amber-500 to-amber-300"
-                              : "bg-gradient-to-t from-blue-600 to-sky-400"
+                              ? "bg-gradient-to-t from-[#F59E0B] to-[#FDE68A] shadow-[0_0_10px_rgba(251,191,36,0.45)]"
+                              : "bg-gradient-to-t from-[#7C3AED] via-[#8B5CF6] to-[#C084FC] shadow-[0_0_12px_rgba(139,92,246,0.45)]"
                           }`}
                         />
-                        <span className="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 rounded bg-[#0B1120] px-1.5 py-0.5 font-mono text-[10px] text-white opacity-0 transition-opacity group-hover:opacity-100">
+                        <span className="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 rounded bg-[#0D0E12] px-1.5 py-0.5 font-mono text-[10px] text-white ring-1 ring-white/10 opacity-0 transition-opacity group-hover:opacity-100">
                           {val}ms
                         </span>
                       </div>
@@ -726,20 +723,20 @@ export function SplitShowcases() {
           </motion.div>
         </div>
 
-        {/* ROW 4: Snapshot Diff & Default Export Anonymization */}
+        {/* ROW 4: Compare PCs & Default Export Anonymization */}
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            whileHover={{ y: -6, transition: { duration: 0.2 } }}
+            whileHover={{ y: -4, transition: { duration: 0.18 } }}
             className="order-2 min-w-0 lg:order-1 lg:col-span-7"
           >
-            <div className="liquid-glass liquid-glass-hover rounded-3xl p-5 sm:p-6">
+            <div className="skeuo-card skeuo-interactive rounded-[22px] p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#0B1120] dark:text-white">
-                  <GitCompareArrows className="h-4 w-4 text-blue-600 dark:text-sky-400" />
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-white">
+                  <GitCompareArrows className="h-4 w-4 text-[#A855F7]" />
                   WORKING VS. BROKEN PC DIFF
                 </span>
                 <button
@@ -747,8 +744,8 @@ export function SplitShowcases() {
                   onClick={() => setAnonymizeReport((prev) => !prev)}
                   className={`cursor-pointer rounded-full px-3 py-1 font-mono text-[11px] font-semibold transition-colors ${
                     anonymizeReport
-                      ? "bg-blue-600 text-white"
-                      : "border border-slate-200 bg-white text-[#475569] dark:border-white/15 dark:bg-white/10 dark:text-slate-200"
+                      ? "btn-violet text-white"
+                      : "btn-skeuo text-[#F3F4F6]"
                   }`}
                 >
                   {anonymizeReport
@@ -758,62 +755,62 @@ export function SplitShowcases() {
               </div>
 
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                <div className="rounded-2xl border border-emerald-200/80 bg-white/75 p-4 backdrop-blur-md dark:border-emerald-500/30 dark:bg-white/5">
+                <div className="skeuo-well rounded-2xl border border-[#34D399]/30 p-4">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-mono font-bold text-[#0B1120] dark:text-white">
+                    <span className="font-mono font-bold text-white">
                       {anonymizeReport ? "HOST-OK-01" : "FIN-DESK-012"}
                     </span>
-                    <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                    <span className="pill-pass rounded-full px-2 py-0.5 font-mono text-[10px] font-bold">
                       WORKING
                     </span>
                   </div>
-                  <div className="mt-3 space-y-2 font-mono text-xs text-[#475569] dark:text-slate-300">
+                  <div className="mt-3 space-y-2 font-mono text-xs text-[#8E92A4]">
                     <div>
                       IP:{" "}
-                      <span className="font-semibold text-[#0B1120] dark:text-white">
+                      <span className="font-semibold text-white">
                         {anonymizeReport ? "10.x.x.42" : "10.20.4.42"}
                       </span>
                     </div>
                     <div>
                       User Path:{" "}
-                      <span className="font-semibold text-[#0B1120] dark:text-white">
+                      <span className="font-semibold text-white">
                         {anonymizeReport ? "C:\\Users\\[USER]" : "C:\\Users\\mchen"}
                       </span>
                     </div>
                     <div>
                       Firewall:{" "}
-                      <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                      <span className="font-semibold text-[#34D399]">
                         Domain Profile
                       </span>
                     </div>
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-rose-200/90 bg-white/75 p-4 backdrop-blur-md dark:border-rose-500/30 dark:bg-white/5">
+                <div className="skeuo-well rounded-2xl border border-[#FB7185]/30 p-4">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-mono font-bold text-[#0B1120] dark:text-white">
+                    <span className="font-mono font-bold text-white">
                       {anonymizeReport ? "HOST-FAIL-02" : "FIN-DESK-094"}
                     </span>
-                    <span className="rounded-full bg-rose-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-rose-700 dark:text-rose-300">
+                    <span className="pill-fail rounded-full px-2 py-0.5 font-mono text-[10px] font-bold">
                       BROKEN
                     </span>
                   </div>
-                  <div className="mt-3 space-y-2 font-mono text-xs text-[#475569] dark:text-slate-300">
+                  <div className="mt-3 space-y-2 font-mono text-xs text-[#8E92A4]">
                     <div>
                       IP:{" "}
-                      <span className="font-semibold text-[#0B1120] dark:text-white">
+                      <span className="font-semibold text-white">
                         {anonymizeReport ? "192.168.x.88" : "192.168.99.88"}
                       </span>
                     </div>
                     <div>
                       VLAN:{" "}
-                      <span className="rounded bg-rose-500/15 px-1.5 py-0.5 font-semibold text-rose-700 dark:text-rose-300">
+                      <span className="pill-fail rounded px-1.5 py-0.5 font-semibold">
                         VLAN 99 (Guest)
                       </span>
                     </div>
                     <div>
                       Firewall:{" "}
-                      <span className="rounded bg-amber-500/15 px-1.5 py-0.5 font-semibold text-amber-700 dark:text-amber-300">
+                      <span className="pill-warn rounded px-1.5 py-0.5 font-semibold">
                         Public Profile
                       </span>
                     </div>
@@ -821,19 +818,19 @@ export function SplitShowcases() {
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/80 bg-white/75 px-4 py-3 ring-1 ring-slate-200/50 dark:border-white/10 dark:bg-white/5 dark:ring-white/5">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B1120] dark:text-white">
-                  <FileText className="h-4 w-4 text-blue-600 dark:text-sky-400" />
+              <div className="skeuo-well mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white">
+                  <FileText className="h-4 w-4 text-[#A855F7]" />
                   Every Export Scrubbed by Default:
                 </span>
                 <div className="flex flex-wrap gap-2">
-                  <span className="rounded-full bg-blue-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-blue-600 dark:text-sky-300">
+                  <span className="pill-violet rounded-full px-3 py-1 font-mono text-[11px] font-semibold">
                     Executive PDF
                   </span>
-                  <span className="rounded-full bg-sky-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-sky-700 dark:text-sky-300">
+                  <span className="pill-violet rounded-full px-3 py-1 font-mono text-[11px] font-semibold">
                     Interactive HTML
                   </span>
-                  <span className="rounded-full bg-slate-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-[#475569] dark:text-slate-300">
+                  <span className="rounded-full bg-[#1E2026] px-3 py-1 font-mono text-[11px] font-semibold text-[#8E92A4] ring-1 ring-white/10">
                     TXT / JSON
                   </span>
                 </div>
@@ -848,37 +845,38 @@ export function SplitShowcases() {
             transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
             className="order-1 min-w-0 lg:order-2 lg:col-span-5"
           >
-            <span className="liquid-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium tracking-wide text-blue-600 dark:text-sky-300">
-              <GitCompareArrows className="h-3.5 w-3.5" />
+            <span className="skeuo-well inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium tracking-wide text-[#C084FC]">
+              <GitCompareArrows className="h-3.5 w-3.5 text-[#A855F7]" />
               Snapshot Diff &amp; Anonymized Exports
             </span>
-            <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-[#0B1120] dark:text-white sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl">
               Compare PCs &amp; Share Redacted Reports
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#475569] dark:text-slate-300">
-              Diff working vs. failing endpoints side-by-side to isolate bad
-              VLANs or strict firewall profiles. Every export now anonymizes
-              IPs, hostnames, emails, tokens, webhooks, and OS path usernames by
-              default—pass{" "}
-              <code className="rounded bg-blue-500/10 px-1.5 py-0.5 font-mono text-xs font-semibold text-blue-600 dark:text-sky-300">
+            <p className="mt-4 text-base leading-relaxed text-[#8E92A4]">
+              Compare raw un-anonymized local snapshots safely while warning on
+              redacted files. Every ticket export masks IPs, hostnames, emails,
+              tokens, webhooks, and path usernames by default—pass{" "}
+              <code className="rounded bg-[#121318] px-1.5 py-0.5 font-mono text-xs font-semibold text-[#C084FC]">
                 --no-anonymize
               </code>{" "}
               only if you explicitly opt out.
             </p>
-            <ul className="mt-6 space-y-2.5 text-sm font-medium text-[#0B1120] dark:text-slate-200">
+            <ul className="mt-6 space-y-2.5 text-sm font-medium text-[#F3F4F6]">
               <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-600 dark:text-sky-400" />
-                <span>Side-by-side Working vs. Broken PC configuration diff</span>
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A855F7]" />
+                <span>Side-by-side Working vs. Broken PC diff</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-600 dark:text-sky-400" />
-                <span>Branded PDF, interactive HTML, TXT &amp; JSON export</span>
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A855F7]" />
+                <span>One-click PDF, interactive HTML, TXT &amp; JSON export</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-600 dark:text-sky-400" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A855F7]" />
                 <span>
                   Automatic secret/PII masking on all exports (
-                  <code className="font-mono text-xs">--no-anonymize</code>{" "}
+                  <code className="font-mono text-xs text-[#C084FC]">
+                    --no-anonymize
+                  </code>{" "}
                   opt-out)
                 </span>
               </li>

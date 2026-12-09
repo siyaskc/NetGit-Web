@@ -18,7 +18,7 @@ const STRICT_EMAIL_REGEX =
   /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 
 const INPUT_CLASS =
-  "mt-1.5 w-full rounded-2xl border border-white/80 bg-white/75 px-4 py-2.5 text-sm text-[#0B1120] ring-1 ring-slate-200/70 backdrop-blur-md placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-white/15 dark:bg-white/5 dark:text-white dark:ring-white/10 dark:placeholder:text-slate-500 dark:focus:border-sky-400 dark:focus:bg-white/10";
+  "skeuo-input mt-1.5 rounded-2xl px-4 py-2.5 text-sm text-white";
 
 export function SupportForm({ onSuccess }: SupportFormProps) {
   const uid = useId();
@@ -174,7 +174,7 @@ export function SupportForm({ onSuccess }: SupportFormProps) {
         <div>
           <label
             htmlFor={`${uid}-name`}
-            className="block text-xs font-medium text-[#475569] dark:text-slate-300"
+            className="block text-xs font-medium text-[#8E92A4]"
           >
             Your Name
           </label>
@@ -194,7 +194,7 @@ export function SupportForm({ onSuccess }: SupportFormProps) {
         <div>
           <label
             htmlFor={`${uid}-email`}
-            className="block text-xs font-medium text-[#475569] dark:text-slate-300"
+            className="block text-xs font-medium text-[#8E92A4]"
           >
             Your Email
           </label>
@@ -214,7 +214,7 @@ export function SupportForm({ onSuccess }: SupportFormProps) {
       <div>
         <label
           htmlFor={`${uid}-subject`}
-          className="block text-xs font-medium text-[#475569] dark:text-slate-300"
+          className="block text-xs font-medium text-[#8E92A4]"
         >
           Subject
         </label>
@@ -235,11 +235,11 @@ export function SupportForm({ onSuccess }: SupportFormProps) {
         <div className="flex items-center justify-between">
           <label
             htmlFor={`${uid}-message`}
-            className="block text-xs font-medium text-[#475569] dark:text-slate-300"
+            className="block text-xs font-medium text-[#8E92A4]"
           >
             Message / Review
           </label>
-          <span className="font-mono text-[11px] text-slate-400 dark:text-slate-500">
+          <span className="font-mono text-[11px] text-[#626678]">
             {message.length}/{MAX_MESSAGE_LEN}
           </span>
         </div>
@@ -259,7 +259,7 @@ export function SupportForm({ onSuccess }: SupportFormProps) {
       {status === "error" && (
         <div
           role="alert"
-          className="rounded-2xl border border-amber-300/80 bg-amber-50/90 px-4 py-2.5 text-xs font-medium text-amber-950 dark:border-amber-400/30 dark:bg-amber-500/15 dark:text-amber-200"
+          className="pill-warn rounded-2xl px-4 py-2.5 text-xs font-medium"
         >
           {feedback}
         </div>
@@ -268,9 +268,9 @@ export function SupportForm({ onSuccess }: SupportFormProps) {
       {status === "success" && (
         <div
           role="status"
-          className="flex items-center gap-2 rounded-2xl border border-emerald-300/80 bg-emerald-50/90 px-4 py-2.5 text-xs font-medium text-emerald-900 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-200"
+          className="pill-pass flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-medium"
         >
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#34D399]" />
           <span>{feedback}</span>
         </div>
       )}
@@ -278,7 +278,7 @@ export function SupportForm({ onSuccess }: SupportFormProps) {
       <button
         type="submit"
         disabled={status === "submitting" || cooldownLeft > 0}
-        className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(37,99,235,0.28)] transition-all hover:bg-blue-700 hover:shadow-[0_14px_30px_rgba(37,99,235,0.36)] disabled:cursor-not-allowed disabled:opacity-60"
+        className="btn-violet inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === "submitting" ? (
           <>

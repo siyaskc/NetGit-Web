@@ -14,7 +14,7 @@ import { ContactModal } from "@/components/ContactModal";
 
 export default function Home() {
   return (
-    <div className="relative flex min-h-screen flex-col bg-transparent text-[#0B1120] dark:text-[#F8FAFC]">
+    <div className="relative flex min-h-screen flex-col bg-transparent text-[#F3F4F6]">
       <GeminiAtmosphere />
       <div className="relative z-10 flex min-h-screen flex-col">
         <Navbar />
