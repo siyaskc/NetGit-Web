@@ -26,48 +26,48 @@ export const GITHUB_LATEST_API_URL =
 export const DEVELOPER_PORTFOLIO_URL = "https://siyas.vercel.app/";
 export const PRODUCTION_SITE_URL = "https://net-git.pages.dev";
 
-export const V410_COMMIT_SHORT = "a301283";
-export const V410_SHA256_SUMS = [
+export const LATEST_COMMIT_SHORT = "b765610";
+export const LATEST_SHA256_SUMS = [
   {
-    file: "NetGit-Setup-v4.1.0.exe",
+    file: "NetGit-Setup-v5.2.1.exe",
     sha256:
-      "5be991ffdec68a9a730a7a9f9452b825a94706693156a39b712f73df678e25f5",
+      "f0cd7fa80065af26b5aaac2596948627f38efdf903dcac35a51795a3efe85c5b",
   },
   {
     file: "netgit.exe",
     sha256:
-      "3d62765272474dfffe6cb198afe4a134c830a8bf66bbd3afd4dbfea4e223b04f",
+      "905ac1054c5d4023664f46e13a2158cacf9281f5c4269e1260d91617097a8e79",
   },
   {
     file: "netgit-linux-x86_64",
     sha256:
-      "ecc1f7dd285029bc5fa1286a162c81f5c65d64685616a8c8e430210734bfef2f",
+      "761bab5a7a404e925e88e5f19916e9936d8b6d7f627213e896ffcdaa8eb39a0e",
   },
 ] as const;
 
 export const FALLBACK_RELEASE: ReleaseInfo = {
-  version: "v4.1.0",
-  releaseName: "NetGit 4.1.0",
-  installerName: "NetGit-Setup-v4.1.0.exe",
+  version: "v5.2.1",
+  releaseName: "NetGit 5.2.1",
+  installerName: "NetGit-Setup-v5.2.1.exe",
   installerUrl:
-    "https://github.com/siyaskc/NetGit/releases/download/v4.1.0/NetGit-Setup-v4.1.0.exe",
-  installerSize: "23.7 MB",
-  installerBytes: 24875656,
+    "https://github.com/siyaskc/NetGit/releases/download/v5.2.1/NetGit-Setup-v5.2.1.exe",
+  installerSize: "16.5 MB",
+  installerBytes: 17254351,
   portableName: "netgit.exe",
   portableUrl:
-    "https://github.com/siyaskc/NetGit/releases/download/v4.1.0/netgit.exe",
-  portableSize: "22.0 MB",
-  portableBytes: 23078358,
+    "https://github.com/siyaskc/NetGit/releases/download/v5.2.1/netgit.exe",
+  portableSize: "20.0 MB",
+  portableBytes: 20973602,
   linuxName: "netgit-linux-x86_64",
   linuxUrl:
-    "https://github.com/siyaskc/NetGit/releases/download/v4.1.0/netgit-linux-x86_64",
-  linuxSize: "33.5 MB",
-  linuxBytes: 35173544,
+    "https://github.com/siyaskc/NetGit/releases/download/v5.2.1/netgit-linux-x86_64",
+  linuxSize: "70.8 MB",
+  linuxBytes: 74263640,
   checksumUrl:
-    "https://github.com/siyaskc/NetGit/releases/download/v4.1.0/SHA256SUMS.txt",
-  publishedAt: "2026-12-08T15:40:50Z",
-  formattedDate: "Dec 8, 2026",
-  releaseNotesUrl: "https://github.com/siyaskc/NetGit/releases/tag/v4.1.0",
+    "https://github.com/siyaskc/NetGit/releases/download/v5.2.1/SHA256SUMS.txt",
+  publishedAt: "2026-12-09T11:38:43Z",
+  formattedDate: "Dec 9, 2026",
+  releaseNotesUrl: "https://github.com/siyaskc/NetGit/releases/tag/v5.2.1",
   source: "fallback",
 };
 
@@ -120,7 +120,10 @@ export function sanitizeVersionTag(rawTag: unknown): string {
   return FALLBACK_RELEASE.version;
 }
 
-export function sanitizeAssetName(rawName: unknown, fallbackName: string): string {
+export function sanitizeAssetName(
+  rawName: unknown,
+  fallbackName: string
+): string {
   if (typeof rawName !== "string") {
     return fallbackName;
   }

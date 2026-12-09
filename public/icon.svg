@@ -1,31 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
     <linearGradient id="bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="100%" stop-color="#EEF5FF" />
+      <stop offset="0%" stop-color="#242730" />
+      <stop offset="100%" stop-color="#141519" />
+    </linearGradient>
+    <linearGradient id="beam" x1="16" y1="18" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C084FC" />
+      <stop offset="100%" stop-color="#9333EA" />
     </linearGradient>
     <linearGradient id="nodeGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#38BDF8" />
-      <stop offset="50%" stop-color="#2563EB" />
-      <stop offset="100%" stop-color="#1D4ED8" />
+      <stop offset="0%" stop-color="#C084FC" />
+      <stop offset="50%" stop-color="#9333EA" />
+      <stop offset="100%" stop-color="#7C3AED" />
     </linearGradient>
   </defs>
 
-  <!-- Crisp white rounded tile with clean Royal Blue border -->
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="#2563EB" stroke-width="3" />
+  <!-- Matte Charcoal rounded tile with vivid Electric Violet rim -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="#9333EA" stroke-width="3" />
 
-  <!-- Balanced equilateral connecting beams -->
-  <line x1="32" y1="18" x2="17.5" y2="43.5" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round" />
-  <line x1="32" y1="18" x2="46.5" y2="43.5" stroke="#2563EB" stroke-width="4.5" stroke-linecap="round" />
-  <line x1="17.5" y1="43.5" x2="46.5" y2="43.5" stroke="#2563EB" stroke-width="4.5" stroke-linecap="round" />
+  <!-- Balanced equilateral three-dot network beams -->
+  <line x1="32" y1="18" x2="17.5" y2="43.5" stroke="#C084FC" stroke-width="4.5" stroke-linecap="round" />
+  <line x1="32" y1="18" x2="46.5" y2="43.5" stroke="#8B5CF6" stroke-width="4.5" stroke-linecap="round" />
+  <line x1="17.5" y1="43.5" x2="46.5" y2="43.5" stroke="#8B5CF6" stroke-width="4.5" stroke-linecap="round" />
 
-  <!-- Three identical, centered, crisp blue dots with clean white separation halos -->
-  <circle cx="32" cy="18" r="7.4" fill="url(#nodeGrad)" stroke="#FFFFFF" stroke-width="2" />
-  <circle cx="17.5" cy="43.5" r="7.4" fill="url(#nodeGrad)" stroke="#FFFFFF" stroke-width="2" />
-  <circle cx="46.5" cy="43.5" r="7.4" fill="url(#nodeGrad)" stroke="#FFFFFF" stroke-width="2" />
+  <!-- Three uniform centered violet/white nodes -->
+  <circle cx="32" cy="18" r="7.4" fill="url(#nodeGrad)" stroke="#141519" stroke-width="2" />
+  <circle cx="17.5" cy="43.5" r="7.4" fill="url(#nodeGrad)" stroke="#141519" stroke-width="2" />
+  <circle cx="46.5" cy="43.5" r="7.4" fill="url(#nodeGrad)" stroke="#141519" stroke-width="2" />
 
-  <!-- Subtle crisp inner white specular dot accents -->
-  <circle cx="32" cy="18" r="2.1" fill="#FFFFFF" />
-  <circle cx="17.5" cy="43.5" r="2.1" fill="#FFFFFF" />
-  <circle cx="46.5" cy="43.5" r="2.1" fill="#FFFFFF" />
+  <!-- Crisp inner white luminous cores -->
+  <circle cx="32" cy="18" r="2.3" fill="#FFFFFF" />
+  <circle cx="17.5" cy="43.5" r="2.3" fill="#FFFFFF" />
+  <circle cx="46.5" cy="43.5" r="2.3" fill="#FFFFFF" />
 </svg>

@@ -43,21 +43,21 @@ export function PeachPillButton({
 
   const variantStyles =
     variant === "primary"
-      ? "bg-[#2563EB] text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.28),0_12px_30px_rgba(37,99,235,0.3)] hover:bg-[#1D4ED8] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.36),0_16px_36px_rgba(37,99,235,0.4)]"
+      ? "btn-violet text-white"
       : variant === "white"
-      ? "bg-white text-[#0B1120] shadow-[0_12px_30px_rgba(11,17,32,0.18)] hover:bg-sky-50"
+      ? "bg-white text-[#141519] shadow-[0_12px_30px_rgba(0,0,0,0.45)] hover:bg-[#F3E8FF]"
       : variant === "banner-glass"
-      ? "border border-white/30 bg-white/15 text-white backdrop-blur-xl shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25),0_12px_30px_rgba(11,17,32,0.22)] hover:border-white/50 hover:bg-white/25"
-      : "liquid-glass liquid-glass-hover text-[#0B1120] dark:text-white";
+      ? "border border-[#C084FC]/35 bg-[#121318]/80 text-[#F3F4F6] shadow-[inset_3px_3px_8px_rgba(0,0,0,0.75)] hover:border-[#C084FC]/65 hover:bg-[#1E2026]"
+      : "btn-skeuo text-[#F3F4F6]";
 
   const circleStyles =
     variant === "primary"
-      ? "bg-white text-[#2563EB]"
+      ? "bg-white text-[#7C3AED]"
       : variant === "white"
-      ? "bg-[#2563EB] text-white"
+      ? "bg-[#8B5CF6] text-white"
       : variant === "banner-glass"
-      ? "bg-white text-[#0B1120]"
-      : "bg-[#0B1120] text-white group-hover:bg-[#2563EB] dark:bg-white dark:text-[#0B1120] dark:group-hover:bg-[#38BDF8]";
+      ? "bg-[#9333EA] text-white"
+      : "bg-[#121318] text-[#C084FC] ring-1 ring-white/10 group-hover:bg-[#8B5CF6] group-hover:text-white";
 
   const ArrowIcon = icon === "download" ? ArrowDown : ArrowUpRight;
 
@@ -66,10 +66,10 @@ export function PeachPillButton({
       <span className="font-semibold tracking-tight">{children}</span>
       <span
         aria-hidden="true"
-        className={`inline-flex shrink-0 items-center justify-center rounded-full transition-all duration-300 ${circleSize} ${circleStyles}`}
+        className={`inline-flex shrink-0 items-center justify-center rounded-full transition-all duration-200 ${circleSize} ${circleStyles}`}
       >
         <ArrowIcon
-          className={`h-4 w-4 transition-transform duration-300 ${
+          className={`h-4 w-4 transition-transform duration-200 ${
             icon === "download"
               ? "group-hover:translate-y-0.5"
               : "group-hover:rotate-45"
@@ -79,7 +79,7 @@ export function PeachPillButton({
     </>
   );
 
-  const sharedClassName = `group inline-flex cursor-pointer items-center justify-between whitespace-nowrap rounded-full transition-all duration-200 select-none ${sizeStyles} ${variantStyles} ${className}`;
+  const sharedClassName = `group inline-flex cursor-pointer items-center justify-between whitespace-nowrap rounded-full select-none ${sizeStyles} ${variantStyles} ${className}`;
 
   if (href) {
     return (
@@ -88,8 +88,8 @@ export function PeachPillButton({
         target={target}
         rel={rel}
         aria-label={ariaLabel}
-        whileHover={prefersReducedMotion ? undefined : { y: -1.5 }}
-        whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+        whileHover={prefersReducedMotion ? undefined : { y: -1 }}
+        whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
         className={sharedClassName}
       >
         {content}
@@ -102,8 +102,8 @@ export function PeachPillButton({
       type="button"
       onClick={onClick}
       aria-label={ariaLabel}
-      whileHover={prefersReducedMotion ? undefined : { y: -1.5 }}
-      whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+      whileHover={prefersReducedMotion ? undefined : { y: -1 }}
+      whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
       className={sharedClassName}
     >
       {content}

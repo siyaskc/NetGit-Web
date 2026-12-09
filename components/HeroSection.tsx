@@ -18,18 +18,18 @@ import { DEVELOPER_PORTFOLIO_URL } from "@/lib/release";
 const HERO_DIAGNOSTIC_HIGHLIGHTS = [
   {
     icon: Sparkles,
-    label: "AI Troubleshooting Assistant",
+    label: "AI Violet Bot & Root Cause",
     detail: "Offline tab + masked BYOK cloud",
   },
   {
     icon: Radar,
     label: "Full 360° Progress Ring",
-    detail: "Live layer, timer & PASS/WARN/FAIL",
+    detail: "4 split domains · PASS/WARN/FAIL",
   },
   {
     icon: Gauge,
-    label: "Sub-Second Launch (~0.5s)",
-    detail: "Repaint fix & AppMutex upgrades",
+    label: "Matte Charcoal pywebview",
+    detail: "Zero CDNs · Smooth hover-to-recess",
   },
   {
     icon: TerminalSquare,
@@ -52,11 +52,11 @@ export function HeroSection() {
           initial={{ opacity: 0.9, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: "easeOut" }}
-          className="liquid-glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-blue-600 dark:text-sky-300 sm:text-sm"
+          className="skeuo-well inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-[#C084FC] sm:text-sm"
         >
-          <Sparkles className="h-3.5 w-3.5 shrink-0 text-blue-500 dark:text-sky-400" />
+          <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#A855F7]" />
           <span>
-            NetGit {release.version} · Built-In AI Troubleshooting Assistant ·
+            NetGit {release.version} · Matte Charcoal &amp; Electric Violet ·
             Windows &amp; Linux
           </span>
         </motion.div>
@@ -66,10 +66,10 @@ export function HeroSection() {
           initial={{ opacity: 0.9, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.05, ease: "easeOut" }}
-          className="mt-7 text-4xl font-bold tracking-[-0.03em] text-[#0B1120] dark:text-white sm:text-6xl lg:text-[4.4rem] lg:leading-[1.06]"
+          className="mt-7 text-4xl font-bold tracking-[-0.03em] text-white sm:text-6xl lg:text-[4.4rem] lg:leading-[1.06]"
         >
           Turn Network Chaos Into{" "}
-          <span className="bg-gradient-to-r from-[#2563EB] via-[#3B82F6] to-[#38BDF8] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#C084FC] via-[#A855F7] to-[#8B5CF6] bg-clip-text text-transparent">
             Instant Clarity.
           </span>
         </motion.h1>
@@ -79,11 +79,11 @@ export function HeroSection() {
           initial={{ opacity: 0.9, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.1, ease: "easeOut" }}
-          className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#475569] dark:text-slate-300 sm:text-xl sm:leading-relaxed"
+          className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#8E92A4] sm:text-xl sm:leading-relaxed"
         >
-          Diagnose Layer 1–7 failures, port blocks, and TLS anomalies in one
-          click — featuring automated AI root-cause guidance, a frosted glass
-          workstation UI, and 100% read-only diagnostics.
+          Diagnose Layer 1–7 failures, port exposure, and TLS anomalies in one
+          click — built on a tactile matte charcoal pywebview shell with
+          automated AI root-cause guidance and 100% read-only diagnostics.
         </motion.p>
 
         {/* Dual Pill CTAs */}
@@ -107,81 +107,81 @@ export function HeroSection() {
             size="lg"
             variant="glass"
             icon="arrow-up-right"
-            href="#features"
+            href="#demo"
           >
-            See AI Assistant in Action
+            Launch Interactive Demo
           </PeachPillButton>
         </motion.div>
 
-        {/* Liquid Glass Download & Integrity Capsule */}
+        {/* Skeuomorphic Recessed Download & Integrity Capsule */}
         <motion.div
           initial={{ opacity: 0.9, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.2, ease: "easeOut" }}
-          className="liquid-glass mx-auto mt-8 inline-flex max-w-full flex-wrap items-center justify-center gap-x-3.5 gap-y-2 rounded-3xl px-5 py-2.5 text-xs text-[#475569] dark:text-slate-300 sm:rounded-full"
+          className="skeuo-well mx-auto mt-8 inline-flex max-w-full flex-wrap items-center justify-center gap-x-3.5 gap-y-2 rounded-3xl px-5 py-2.5 text-xs text-[#8E92A4] sm:rounded-full"
         >
-          <span className="inline-flex items-center gap-1.5 font-semibold text-[#0B1120] dark:text-white">
-            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+          <span className="inline-flex items-center gap-1.5 font-semibold text-white">
+            <CheckCircle2 className="h-3.5 w-3.5 text-[#34D399]" />
             {release.version} · {release.installerSize}
           </span>
-          <span className="text-slate-300 dark:text-slate-600">·</span>
+          <span className="text-[#626678]">·</span>
           <button
             type="button"
             onClick={() => triggerDownload("portable")}
-            className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-blue-600 hover:underline dark:text-sky-300"
+            className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-[#C084FC] hover:underline"
           >
             <FileCode2 className="h-3.5 w-3.5" />
             <span>Portable ({release.portableSize})</span>
           </button>
-          <span className="text-slate-300 dark:text-slate-600">·</span>
+          <span className="text-[#626678]">·</span>
           <button
             type="button"
             onClick={() => triggerDownload("linux")}
-            className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-blue-600 hover:underline dark:text-sky-300"
+            className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-[#C084FC] hover:underline"
           >
             <TerminalSquare className="h-3.5 w-3.5" />
             <span>Linux x86_64 ({release.linuxSize})</span>
           </button>
-          <span className="text-slate-300 dark:text-slate-600">·</span>
+          <span className="text-[#626678]">·</span>
           <a
             href={release.checksumUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-medium text-[#475569] hover:text-blue-600 dark:text-slate-300 dark:hover:text-sky-300"
+            className="inline-flex items-center gap-1 font-medium text-[#F3F4F6] hover:text-[#C084FC]"
           >
-            <ShieldCheck className="h-3.5 w-3.5 text-blue-600 dark:text-sky-400" />
+            <ShieldCheck className="h-3.5 w-3.5 text-[#A855F7]" />
             <span>SHA-256 Verified</span>
           </a>
-          <span className="text-slate-300 dark:text-slate-600">·</span>
+          <span className="text-[#626678]">·</span>
           <a
             href="#install"
-            className="font-medium text-[#475569] hover:text-blue-600 dark:text-slate-300 dark:hover:text-sky-300"
+            className="font-medium text-[#F3F4F6] hover:text-[#C084FC]"
           >
             SmartScreen &amp; Kali Guide
           </a>
         </motion.div>
 
-        {/* Clean Frosted Diagnostic Capability Strip */}
+        {/* Tactile Skeuomorphic Capability Tiles */}
         <motion.div
           initial={{ opacity: 0.9, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.25, ease: "easeOut" }}
-          className="mt-10 grid grid-cols-2 gap-3 text-left sm:grid-cols-4"
+          className="mt-10 grid grid-cols-2 gap-3.5 text-left sm:grid-cols-4"
         >
           {HERO_DIAGNOSTIC_HIGHLIGHTS.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.label}
-                className="liquid-glass liquid-glass-hover rounded-2xl p-4"
+                className="skeuo-card skeuo-interactive rounded-2xl p-4"
               >
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:bg-sky-400/15 dark:text-sky-300">
+                <span className="skeuo-well inline-flex h-9 w-9 items-center justify-center rounded-xl text-[#C084FC]">
                   <Icon className="h-4 w-4" />
                 </span>
-                <div className="mt-2.5 text-xs font-bold text-[#0B1120] dark:text-white sm:text-sm">
+                <div className="mt-2.5 text-xs font-bold text-white sm:text-sm">
                   {item.label}
                 </div>
-                <div className="mt-0.5 text-[11px] text-[#475569] dark:text-slate-400">
+                <div className="mt-0.5 text-[11px] text-[#8E92A4]">
                   {item.detail}
                 </div>
               </div>
@@ -194,14 +194,14 @@ export function HeroSection() {
           initial={{ opacity: 0.9 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.45, delay: 0.3 }}
-          className="mt-7 text-xs text-[#475569] dark:text-slate-400"
+          className="mt-7 text-xs text-[#8E92A4]"
         >
           Engineered by{" "}
           <a
             href={DEVELOPER_PORTFOLIO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-[#0B1120] underline decoration-blue-400/60 underline-offset-4 transition-colors hover:text-blue-600 dark:text-white dark:hover:text-sky-300"
+            className="font-semibold text-white underline decoration-[#A855F7]/70 underline-offset-4 transition-colors hover:text-[#C084FC]"
           >
             Siyas (siyaskc)
           </a>{" "}

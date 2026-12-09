@@ -90,7 +90,7 @@ export function DownloadModal() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeModal}
-            className="fixed inset-0 bg-[#050814]/55 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
           />
 
           <motion.div
@@ -98,21 +98,21 @@ export function DownloadModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 10 }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
-            className="liquid-glass relative z-10 max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl"
+            className="skeuo-strong relative z-10 max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-slate-200/60 px-6 py-5 dark:border-white/10">
+            <div className="flex items-start justify-between gap-4 border-b border-white/10 px-6 py-5">
               <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#2563EB] text-white shadow-md shadow-blue-600/25">
-                  <Download className="h-5 w-5 text-sky-100" />
+                <span className="btn-violet flex h-11 w-11 items-center justify-center rounded-2xl text-white">
+                  <Download className="h-5 w-5" />
                 </span>
                 <div>
                   <h2
                     id="download-modal-title"
-                    className="text-base font-bold text-[#0B1120] dark:text-white sm:text-lg"
+                    className="text-base font-bold text-white sm:text-lg"
                   >
                     Download Started — Install &amp; SHA-256 Guide
                   </h2>
-                  <p className="font-mono text-xs text-[#475569] dark:text-slate-300">
+                  <p className="font-mono text-xs text-[#C084FC]">
                     {fileName} · {release.version} ({fileSize})
                   </p>
                 </div>
@@ -122,7 +122,7 @@ export function DownloadModal() {
                 type="button"
                 onClick={closeModal}
                 aria-label="Close install guide"
-                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/80 bg-white/80 text-[#475569] transition-colors hover:bg-white hover:text-[#0B1120] dark:border-white/15 dark:bg-white/10 dark:text-slate-300 dark:hover:bg-white/20 dark:hover:text-white"
+                className="btn-skeuo inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#8E92A4] hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -130,30 +130,35 @@ export function DownloadModal() {
 
             <div className="space-y-4 px-6 py-5">
               {isLinux ? (
-                <div className="rounded-2xl border border-blue-200/80 bg-blue-50/85 p-3.5 text-xs leading-relaxed text-slate-900 dark:border-blue-400/25 dark:bg-blue-500/15 dark:text-sky-100">
-                  <span className="inline-flex items-center gap-1.5 font-bold">
-                    <Terminal className="h-4 w-4 text-blue-600 dark:text-sky-300" />
+                <div className="skeuo-well rounded-2xl border border-[#A855F7]/30 p-3.5 text-xs leading-relaxed text-[#F3F4F6]">
+                  <span className="inline-flex items-center gap-1.5 font-bold text-[#C084FC]">
+                    <Terminal className="h-4 w-4" />
                     Kali / Ubuntu / Debian x86_64 Setup
                   </span>
-                  <p className="mt-1 text-slate-700 dark:text-sky-200/90">
-                    Verify the SHA-256 digest first, mark the binary executable
-                    with <code className="font-mono font-semibold">chmod +x</code>,
-                    and run (use <code className="font-mono">sudo</code> only if
-                    running privileged socket checks). Settings are stored in{" "}
-                    <code className="font-mono">~/.config/NetGit</code>{" "}
+                  <p className="mt-1 text-[#8E92A4]">
+                    Verify the SHA-256 digest first, mark executable with{" "}
+                    <code className="font-mono font-semibold text-white">
+                      chmod +x
+                    </code>
+                    , and run. Config stores safely in{" "}
+                    <code className="font-mono text-[#C084FC]">
+                      ~/.config/NetGit
+                    </code>{" "}
                     (0700/0600).
                   </p>
                 </div>
               ) : (
-                <div className="rounded-2xl border border-amber-300/70 bg-amber-50/85 p-3.5 text-xs leading-relaxed text-amber-950 dark:border-amber-400/25 dark:bg-amber-500/15 dark:text-amber-100">
-                  <span className="inline-flex items-center gap-1.5 font-bold">
-                    <ShieldAlert className="h-4 w-4 text-amber-600 dark:text-amber-300" />
+                <div className="pill-warn skeuo-well rounded-2xl p-3.5 text-xs leading-relaxed">
+                  <span className="inline-flex items-center gap-1.5 font-bold text-[#FBBF24]">
+                    <ShieldAlert className="h-4 w-4" />
                     Why does Windows SmartScreen appear?
                   </span>
-                  <p className="mt-1 text-amber-900 dark:text-amber-200/90">
+                  <p className="mt-1 text-[#FDE68A]/90">
                     Independent unsigned Windows builds trigger SmartScreen.
                     Verify SHA-256 first (against{" "}
-                    <code className="font-mono font-semibold">SHA256SUMS.txt</code>{" "}
+                    <code className="font-mono font-semibold text-white">
+                      SHA256SUMS.txt
+                    </code>{" "}
                     or <strong>Verify a download…</strong> in NetGit), then run:
                   </p>
                 </div>
@@ -161,25 +166,25 @@ export function DownloadModal() {
 
               {isLinux ? (
                 <div className="space-y-2.5">
-                  <div className="flex items-start gap-3 rounded-2xl border border-white/80 bg-white/65 p-3.5 ring-1 ring-slate-200/50 dark:border-white/10 dark:bg-white/5 dark:ring-white/5">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2563EB] font-mono text-xs font-bold text-white">
+                  <div className="skeuo-well flex items-start gap-3 rounded-2xl p-3.5">
+                    <span className="btn-violet flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold text-white">
                       1
                     </span>
-                    <p className="text-sm text-[#475569] dark:text-slate-300">
+                    <p className="text-sm text-[#8E92A4]">
                       Verify checksum with{" "}
-                      <code className="rounded bg-white px-1.5 py-0.5 font-mono text-xs font-semibold text-[#0B1120] ring-1 ring-slate-200 dark:bg-white/10 dark:text-white dark:ring-white/15">
+                      <code className="rounded bg-[#1E2026] px-1.5 py-0.5 font-mono text-xs font-semibold text-white">
                         sha256sum --ignore-missing -c SHA256SUMS.txt
                       </code>
                       .
                     </p>
                   </div>
-                  <div className="flex items-start gap-3 rounded-2xl border border-blue-200/80 bg-blue-50/75 p-3.5 dark:border-blue-400/25 dark:bg-blue-500/15">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2563EB] font-mono text-xs font-bold text-white">
+                  <div className="skeuo-well flex items-start gap-3 rounded-2xl border border-[#A855F7]/30 p-3.5">
+                    <span className="btn-violet flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold text-white">
                       2
                     </span>
-                    <p className="text-sm text-[#0B1120] dark:text-white">
+                    <p className="text-sm text-white">
                       Run{" "}
-                      <code className="rounded bg-white px-2 py-0.5 font-mono text-xs font-semibold text-[#2563EB] ring-1 ring-blue-200 dark:bg-slate-900 dark:text-sky-300 dark:ring-blue-400/30">
+                      <code className="rounded bg-[#1E2026] px-2 py-0.5 font-mono text-xs font-semibold text-[#C084FC]">
                         chmod +x {fileName} &amp;&amp; ./{fileName}
                       </code>
                       .
@@ -188,13 +193,13 @@ export function DownloadModal() {
                 </div>
               ) : (
                 <div className="space-y-2.5">
-                  <div className="flex items-start gap-3 rounded-2xl border border-white/80 bg-white/65 p-3.5 ring-1 ring-slate-200/50 dark:border-white/10 dark:bg-white/5 dark:ring-white/5">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2563EB] font-mono text-xs font-bold text-white">
+                  <div className="skeuo-well flex items-start gap-3 rounded-2xl p-3.5">
+                    <span className="btn-violet flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold text-white">
                       1
                     </span>
-                    <p className="text-sm text-[#475569] dark:text-slate-300">
+                    <p className="text-sm text-[#8E92A4]">
                       Open{" "}
-                      <code className="rounded bg-white px-1.5 py-0.5 font-mono text-xs font-semibold text-[#0B1120] ring-1 ring-slate-200 dark:bg-white/10 dark:text-white dark:ring-white/15">
+                      <code className="rounded bg-[#1E2026] px-1.5 py-0.5 font-mono text-xs font-semibold text-white">
                         {fileName}
                       </code>{" "}
                       {activeDownload === "installer"
@@ -204,61 +209,58 @@ export function DownloadModal() {
                     </p>
                   </div>
 
-                  <div className="flex items-start gap-3 rounded-2xl border border-blue-200/80 bg-blue-50/75 p-3.5 dark:border-blue-400/25 dark:bg-blue-500/15">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2563EB] font-mono text-xs font-bold text-white">
+                  <div className="skeuo-well flex items-start gap-3 rounded-2xl border border-[#A855F7]/30 p-3.5">
+                    <span className="btn-violet flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold text-white">
                       2
                     </span>
-                    <p className="text-sm text-[#0B1120] dark:text-white">
+                    <p className="text-sm text-white">
                       Click{" "}
-                      <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 font-semibold text-[#2563EB] ring-1 ring-blue-200 dark:bg-slate-900 dark:text-sky-300 dark:ring-blue-400/30">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#1E2026] px-2.5 py-0.5 font-semibold text-[#C084FC] ring-1 ring-[#A855F7]/40">
                         <MousePointerClick className="h-3.5 w-3.5" />
                         More info
                       </span>{" "}
                       &rarr;{" "}
-                      <span className="inline-flex rounded-full bg-[#2563EB] px-2.5 py-0.5 font-semibold text-white">
+                      <span className="btn-violet inline-flex rounded-full px-2.5 py-0.5 font-semibold text-white">
                         Run anyway
                       </span>
                       .
                     </p>
                   </div>
 
-                  <div className="flex items-start gap-3 rounded-2xl border border-white/80 bg-white/65 p-3.5 ring-1 ring-slate-200/50 dark:border-white/10 dark:bg-white/5 dark:ring-white/5">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2563EB] font-mono text-xs font-bold text-white">
+                  <div className="skeuo-well flex items-start gap-3 rounded-2xl p-3.5">
+                    <span className="btn-violet flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold text-white">
                       3
                     </span>
-                    <div className="flex items-center gap-2 text-sm text-[#475569] dark:text-slate-300">
+                    <div className="flex items-center gap-2 text-sm text-[#8E92A4]">
                       <span>
                         Click{" "}
-                        <strong className="text-[#0B1120] dark:text-white">
+                        <strong className="text-white">
                           Run Full 360° Scan
                         </strong>{" "}
-                        and jump to the{" "}
-                        <strong className="text-[#0B1120] dark:text-white">
-                          AI Assistant
-                        </strong>{" "}
-                        tab for guided fixes.
+                        and inspect root causes with the{" "}
+                        <strong className="text-white">AI Violet Bot</strong>.
                       </span>
-                      <CheckCircle2 className="hidden h-4 w-4 shrink-0 text-emerald-500 sm:block" />
+                      <CheckCircle2 className="hidden h-4 w-4 shrink-0 text-[#34D399] sm:block" />
                     </div>
                   </div>
                 </div>
               )}
 
               {/* SHA-256 Verification Commands */}
-              <div className="rounded-2xl bg-[#0B1120] p-4 text-white ring-1 ring-white/10">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-                  <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-sky-200">
-                    <Terminal className="h-3.5 w-3.5 text-sky-400" />
+              <div className="skeuo-well rounded-2xl p-4 text-white">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#8E92A4]">
+                  <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-[#C084FC]">
+                    <Terminal className="h-3.5 w-3.5" />
                     SHA-256 Verification Commands
                   </span>
                   <button
                     type="button"
                     onClick={handleCopyCommand}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 font-medium text-sky-200 hover:bg-white/20"
+                    className="btn-skeuo inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium text-[#C084FC]"
                   >
                     {copiedHashCmd ? (
                       <>
-                        <Check className="h-3 w-3 text-emerald-300" />
+                        <Check className="h-3 w-3 text-[#34D399]" />
                         <span>Copied</span>
                       </>
                     ) : (
@@ -269,19 +271,19 @@ export function DownloadModal() {
                     )}
                   </button>
                 </div>
-                <pre className="mt-2 overflow-x-auto font-mono text-xs text-sky-300">
+                <pre className="mt-2 overflow-x-auto font-mono text-xs text-[#DDD6FE]">
                   {verifyBlock}
                 </pre>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/60 px-6 py-4 text-xs dark:border-white/10">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-6 py-4 text-xs">
               <div className="flex flex-wrap items-center gap-4">
                 <a
                   href={fileUrl}
                   download={fileName}
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-[#2563EB] hover:underline dark:text-sky-300"
+                  className="inline-flex items-center gap-1 font-semibold text-[#C084FC] hover:underline"
                 >
                   <span>Didn&apos;t start? Retry download</span>
                   <ExternalLink className="h-3.5 w-3.5" />
@@ -290,9 +292,9 @@ export function DownloadModal() {
                   href={release.checksumUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-[#475569] hover:text-[#2563EB] dark:text-slate-300 dark:hover:text-sky-300"
+                  className="inline-flex items-center gap-1 font-medium text-[#8E92A4] hover:text-[#C084FC]"
                 >
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#2563EB] dark:text-sky-400" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#A855F7]" />
                   <span>SHA256SUMS.txt</span>
                 </a>
               </div>
@@ -300,7 +302,7 @@ export function DownloadModal() {
               <button
                 type="button"
                 onClick={closeModal}
-                className="cursor-pointer rounded-full bg-[#0B1120] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2563EB] dark:bg-white dark:text-[#0B1120] dark:hover:bg-sky-100"
+                className="btn-violet cursor-pointer rounded-full px-5 py-2 text-xs font-semibold text-white"
               >
                 Got it
               </button>
