@@ -27,6 +27,15 @@ export const metadata: Metadata = {
     "NetGit v4.1.0 — 360° Windows & Linux Network Diagnostic Workstation",
   description:
     "Turn Network Chaos Into Instant Clarity. Diagnose Layer 1–7 failures, port blocks, and TLS anomalies in one click with NetGit's offline AI Network Troubleshooting Assistant, frosted glass UI, and SHA-256 verified Windows & Linux builds.",
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/icon.png", type: "image/png", sizes: "192x192" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
+  },
   authors: [{ name: "Siyas (siyaskc)", url: "https://siyas.vercel.app/" }],
   creator: "Siyas (siyaskc)",
   keywords: [
