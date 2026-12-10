@@ -3,38 +3,40 @@
 import React from "react";
 import { motion } from "framer-motion";
 import {
+  Activity,
+  Bot,
   CheckCircle2,
   FileCode2,
-  Gauge,
-  Radar,
+  Network,
+  ShieldAlert,
   ShieldCheck,
   Sparkles,
   TerminalSquare,
 } from "lucide-react";
 import { useLatestRelease } from "@/components/ReleaseProvider";
 import { PeachPillButton } from "@/components/ui/PeachPillButton";
-import { DEVELOPER_PORTFOLIO_URL } from "@/lib/release";
+import { DEVELOPER_PORTFOLIO_URL, GITHUB_RELEASES_URL } from "@/lib/release";
 
 const HERO_DIAGNOSTIC_HIGHLIGHTS = [
   {
-    icon: Sparkles,
-    label: "AI Violet Bot & Root Cause",
-    detail: "Offline tab + masked BYOK cloud",
+    icon: ShieldAlert,
+    label: "Background Endpoint Suite",
+    detail: "Win .ps1 & Linux 66-check window",
   },
   {
-    icon: Radar,
-    label: "Full 360° Progress Ring",
-    detail: "4 split domains · PASS/WARN/FAIL",
+    icon: Bot,
+    label: "Interactive AI Rail Bot",
+    detail: "Tracks cursor, waves & masks PII",
   },
   {
-    icon: Gauge,
-    label: "Matte Charcoal pywebview",
-    detail: "Zero CDNs · Smooth hover-to-recess",
+    icon: Network,
+    label: "Pictorial SVG Topology",
+    detail: "Classifies router, firewall & switch",
   },
   {
-    icon: TerminalSquare,
-    label: "Windows & Kali/Linux",
-    detail: "100% read-only · SHA-256 verified",
+    icon: Activity,
+    label: "Watch Mbps & Violet PDF",
+    detail: "Throughput stats + clickable PDFs",
   },
 ];
 
@@ -56,8 +58,8 @@ export function HeroSection() {
         >
           <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#A855F7]" />
           <span>
-            NetGit {release.version} · Matte Charcoal &amp; Electric Violet ·
-            Windows &amp; Linux
+            NetGit {release.version} · Endpoint Security Suite &amp; AI Assistant
+            · Windows &amp; Linux
           </span>
         </motion.div>
 
@@ -81,9 +83,9 @@ export function HeroSection() {
           transition={{ duration: 0.45, delay: 0.1, ease: "easeOut" }}
           className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#8E92A4] sm:text-xl sm:leading-relaxed"
         >
-          Diagnose Layer 1–7 failures, port exposure, and TLS anomalies in one
-          click — built on a tactile matte charcoal pywebview shell with
-          automated AI root-cause guidance and 100% read-only diagnostics.
+          Diagnose Layer 1–7 failures, inspect endpoint posture in the
+          background, map structural SVG topologies, and monitor Watch throughput
+          metrics—all from a 100% read-only matte charcoal workstation.
         </motion.p>
 
         {/* Dual Pill CTAs */}
@@ -120,10 +122,17 @@ export function HeroSection() {
           transition={{ duration: 0.45, delay: 0.2, ease: "easeOut" }}
           className="skeuo-well mx-auto mt-8 inline-flex max-w-full flex-wrap items-center justify-center gap-x-3.5 gap-y-2 rounded-3xl px-5 py-2.5 text-xs text-[#8E92A4] sm:rounded-full"
         >
-          <span className="inline-flex items-center gap-1.5 font-semibold text-white">
+          <a
+            href={GITHUB_RELEASES_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-[#C084FC]"
+          >
             <CheckCircle2 className="h-3.5 w-3.5 text-[#34D399]" />
-            {release.version} · {release.installerSize}
-          </span>
+            <span>
+              {release.version} · {release.installerSize}
+            </span>
+          </a>
           <span className="text-[#626678]">·</span>
           <button
             type="button"

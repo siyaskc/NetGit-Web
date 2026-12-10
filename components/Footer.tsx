@@ -5,7 +5,11 @@ import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { NetGitLogoSvg } from "@/components/ui/NetGitLogoSvg";
 import { useLatestRelease } from "@/components/ReleaseProvider";
 import { useContactModal } from "@/components/ContactProvider";
-import { DEVELOPER_PORTFOLIO_URL, GITHUB_REPO_URL } from "@/lib/release";
+import {
+  DEVELOPER_PORTFOLIO_URL,
+  GITHUB_RELEASES_URL,
+  GITHUB_REPO_URL,
+} from "@/lib/release";
 
 export function Footer() {
   const { release } = useLatestRelease();
@@ -76,6 +80,15 @@ export function Footer() {
             className="inline-flex items-center gap-1 transition-colors hover:text-[#C084FC]"
           >
             <span>Desktop Source</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+          <a
+            href={GITHUB_RELEASES_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 transition-colors hover:text-[#C084FC]"
+          >
+            <span>Releases</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
           <a

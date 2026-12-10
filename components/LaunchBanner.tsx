@@ -3,7 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { useLatestRelease } from "@/components/ReleaseProvider";
-import { GITHUB_REPO_URL } from "@/lib/release";
+import { GITHUB_RELEASES_URL } from "@/lib/release";
 import { PeachPillButton } from "@/components/ui/PeachPillButton";
 
 export function LaunchBanner() {
@@ -34,9 +34,9 @@ export function LaunchBanner() {
               Diagnose faster with NetGit.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#E9D5FF]/90 sm:text-lg">
-              Bundle-free pywebview shell, matte charcoal skeuomorphism, AI
-              root-cause analysis, and SHA-256 verified Windows &amp; Linux
-              builds.
+              Background Endpoint Security suite, pictorial SVG topology, Watch
+              throughput telemetry, and interactive violet PDF reports across
+              Windows &amp; Linux.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
@@ -54,11 +54,11 @@ export function LaunchBanner() {
                 size="lg"
                 variant="banner-glass"
                 icon="arrow-up-right"
-                href={GITHUB_REPO_URL}
+                href={GITHUB_RELEASES_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                View on GitHub
+                View GitHub Releases
               </PeachPillButton>
             </div>
           </div>

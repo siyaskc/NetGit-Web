@@ -23,15 +23,15 @@ export function DemoEmbedSection() {
             Interactive Workstation Preview
           </span>
           <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-white sm:text-5xl">
-            Try the Matte Charcoal UI live.
+            Try the v5.2.2 Workstation live.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#8E92A4] sm:text-lg">
             Switch between{" "}
             <strong className="text-white">IT Support</strong>,{" "}
             <strong className="text-white">Network Engineer</strong>, and{" "}
-            <strong className="text-white">Security Audit</strong> profiles in
-            the embedded skeuomorphic simulation below—or open the full-screen
-            view directly.
+            <strong className="text-white">Security Audit</strong> profiles,
+            test the bottom-rail AI Violet Bot greeting, and resize text with{" "}
+            <code className="font-mono text-sm text-[#C084FC]">A− / A+</code>.
           </p>
         </motion.div>
 
@@ -55,7 +55,7 @@ export function DemoEmbedSection() {
               </div>
               <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#F3F4F6]">
                 <ShieldCheck className="h-3.5 w-3.5 text-[#A855F7]" />
-                NetGit v5.2.1 Interactive Demo · Sample Simulation Only
+                NetGit v5.2.2 Interactive Demo · Sample Simulation Only
               </span>
             </div>
 
@@ -73,10 +73,10 @@ export function DemoEmbedSection() {
           <div className="skeuo-well overflow-hidden rounded-[1.45rem] bg-[#141519]">
             <iframe
               src="/demo"
-              title="NetGit v5.2.1 Interactive Workstation Demo (Sample Simulation)"
+              title="NetGit v5.2.2 Interactive Workstation Demo (Sample Simulation)"
               loading="lazy"
               referrerPolicy="no-referrer"
-              className="h-[860px] w-full border-0 bg-[#141519] sm:h-[760px] lg:h-[690px]"
+              className="h-[880px] w-full border-0 bg-[#141519] sm:h-[780px] lg:h-[700px]"
             />
           </div>
 

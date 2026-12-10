@@ -28,6 +28,7 @@ type ScanState = "running" | "complete" | "cancelled";
 interface SampleFinding {
   id: string;
   layer: string;
+  deviceRole?: string;
   title: string;
   summary: string;
   detail: string;
@@ -68,7 +69,7 @@ const DEMO_PROFILES: Record<ProfileId, DemoProfile> = {
     stages: [
       {
         pct: 0,
-        layer: "Initializing Read-Only Probes…",
+        layer: "Seeding Local Host/IP (<10ms)…",
         checks: 0,
         pass: 0,
         warn: 0,
@@ -116,6 +117,7 @@ const DEMO_PROFILES: Record<ProfileId, DemoProfile> = {
       {
         id: "it-1",
         layer: "L1/L2",
+        deviceRole: "workstation",
         title: "Physical, Adapter & Wi-Fi Link",
         summary: "5 GHz Wi-Fi (-46 dBm) · Zero APIPA fallback",
         detail:
@@ -127,8 +129,9 @@ const DEMO_PROFILES: Record<ProfileId, DemoProfile> = {
       {
         id: "it-2",
         layer: "L3",
+        deviceRole: "router",
         title: "IP, DHCP & Gateway Reachability",
-        summary: "Gateway 192.168.29.1 responding cleanly",
+        summary: "Router 192.168.29.1 responding cleanly",
         detail:
           "DHCP lease active for 22h; ARP neighbor table matches gateway MAC cleanly.",
         ms: "3.8 ms",
@@ -149,6 +152,7 @@ const DEMO_PROFILES: Record<ProfileId, DemoProfile> = {
       {
         id: "it-4",
         layer: "L4–7",
+        deviceRole: "server",
         title: "DNS vs Raw TCP Split Test",
         summary: "Raw TCP 1.1.1.1:443 OK; resolver 10.20.0.53 timed out",
         detail:
@@ -181,11 +185,11 @@ const DEMO_PROFILES: Record<ProfileId, DemoProfile> = {
     id: "network-engineer",
     label: "Network Engineer",
     totalChecks: 25,
-    hostBadge: "NET-VLAN29 · MTU 1500 Sample",
+    hostBadge: "NET-VLAN29 · Pictorial Topology Sample",
     stages: [
       {
         pct: 0,
-        layer: "Probing Interfaces & VLAN Tagging…",
+        layer: "Classifying Interfaces & Device Roles…",
         checks: 0,
         pass: 0,
         warn: 0,
@@ -194,7 +198,7 @@ const DEMO_PROFILES: Record<ProfileId, DemoProfile> = {
       },
       {
         pct: 24,
-        layer: "Topology · MAC Conflict & ARP Trace",
+        layer: "Topology · Router, Switch & AP Classification",
         checks: 6,
         pass: 6,
         warn: 0,
@@ -212,7 +216,7 @@ const DEMO_PROFILES: Record<ProfileId, DemoProfile> = {
       },
       {
         pct: 84,
-        layer: "Watch Baseline · RTT & Jitter Burst",
+        layer: "Watch Board · 94.8 Mbps Throughput & Jitter",
         checks: 21,
         pass: 18,
         warn: 2,
@@ -233,10 +237,11 @@ const DEMO_PROFILES: Record<ProfileId, DemoProfile> = {
       {
         id: "net-1",
         layer: "L2",
-        title: "VLAN & ARP Duplicate IP Check",
-        summary: "6 ARP neighbors verified on VLAN 29 · 0 conflicts",
+        deviceRole: "switch",
+        title: "VLAN & Pictorial Neighbor Map",
+        summary: "6 classified nodes (router, switch, ap, laptop) · 0 conflicts",
         detail:
-          "Default gateway F4:••:••:••:88:01 stable across repeated gratuitous ARP polls.",
+          "Run Topology Scan rendered structural SVG map with Gateway MAC cleanly.",
         ms: "1.1 ms",
         status: "PASS",
         revealAtPct: 24,
@@ -244,8 +249,9 @@ const DEMO_PROFILES: Record<ProfileId, DemoProfile> = {
       {
         id: "net-2",
         layer: "L3",
+        deviceRole: "firewall",
         title: "Path-MTU 1472B DF-Bit Probe",
-        summary: "DF frames > 1360B dropped silently across VPN tunnel",
+        summary: "DF frames > 1360B dropped silently across VPN firewall",
         detail:
           "ICMP Fragmentation Needed filtered upstream, causing stalled TLS handshakes.",
         ms: "26 ms",
@@ -266,10 +272,11 @@ const DEMO_PROFILES: Record<ProfileId, DemoProfile> = {
       {
         id: "net-4",
         layer: "L2",
-        title: "Wi-Fi 5 GHz Signal & Band Check",
-        summary: "Channel 36 · -46 dBm · 0 roaming drops",
+        deviceRole: "ap",
+        title: "Wi-Fi 5 GHz Signal & Watch Link Speed",
+        summary: "Channel 36 · -46 dBm · 94.8 Mbps Down / 41.2 Mbps Up",
         detail:
-          "Strong signal headroom above noise floor (-94 dBm); zero channel contention.",
+          "Active link 866 Mbps; peak speed verified on Watch Board throughput monitor.",
         ms: "2.3 ms",
         status: "PASS",
         revealAtPct: 84,
@@ -277,8 +284,8 @@ const DEMO_PROFILES: Record<ProfileId, DemoProfile> = {
       {
         id: "net-5",
         layer: "L4",
-        title: "Socket Retransmit & Jitter Baseline",
-        summary: "28.6 ms transient jitter on large MSS frames",
+        title: "Socket Retransmit & Live Jitter",
+        summary: "2.1 ms avg jitter (peak spike 28.6 ms on large MSS)",
         detail:
           "Clamp interface MTU to 1360 to eliminate repetitive TCP retransmissions.",
         ms: "9.4 ms",
@@ -287,7 +294,7 @@ const DEMO_PROFILES: Record<ProfileId, DemoProfile> = {
       },
     ],
     aiSummaryTitle:
-      "VPN Tunnel Path-MTU Blackhole Fragmenting Large TLS Frames",
+      "VPN Firewall Path-MTU Blackhole Fragmenting Large TLS Frames",
     aiSummaryDetail:
       "Small ICMP pings succeed, while 1472-byte DF frames fail silently before Hop 4. Lower tunnel MTU/MSS to 1360.",
     mutedCount: 5,
@@ -297,12 +304,12 @@ const DEMO_PROFILES: Record<ProfileId, DemoProfile> = {
   "security-audit": {
     id: "security-audit",
     label: "Security Audit",
-    totalChecks: 32,
-    hostBadge: "SOC-AUDIT-SAMPLE · Hardening Profile",
+    totalChecks: 65,
+    hostBadge: "EndpointCheck.ps1 · 65-Check Posture Suite",
     stages: [
       {
         pct: 0,
-        layer: "Validating smb_host & rdp_host Targets…",
+        layer: "Launching Background Endpoint Suite…",
         checks: 0,
         pass: 0,
         warn: 0,
@@ -311,37 +318,37 @@ const DEMO_PROFILES: Record<ProfileId, DemoProfile> = {
       },
       {
         pct: 25,
-        layer: "Security · Port & LAN Sweep",
-        checks: 8,
-        pass: 7,
-        warn: 1,
-        fail: 0,
+        layer: "Security · Port Sweep & smb_host Validation",
+        checks: 16,
+        pass: 15,
+        warn: 0,
+        fail: 1,
         elapsed: 0.8,
       },
       {
         pct: 59,
-        layer: "TLS 1.3 & Certificate Chain Validation",
-        checks: 19,
-        pass: 17,
-        warn: 1,
+        layer: "EndpointCheck · Defender, BitLocker & UAC",
+        checks: 38,
+        pass: 35,
+        warn: 2,
         fail: 1,
         elapsed: 1.7,
       },
       {
         pct: 88,
-        layer: "HTTP/DNS Security & Anonymizer Gate",
-        checks: 28,
-        pass: 25,
+        layer: "TLS 1.3, HSTS & Export Anonymizer Gate",
+        checks: 57,
+        pass: 54,
         warn: 2,
         fail: 1,
         elapsed: 2.5,
       },
       {
         pct: 100,
-        layer: "Full 360° Scan Complete",
-        checks: 32,
-        pass: 29,
-        warn: 2,
+        layer: "Dedicated Endpoint Suite Complete",
+        checks: 65,
+        pass: 61,
+        warn: 3,
         fail: 1,
         elapsed: 3.1,
       },
@@ -350,7 +357,8 @@ const DEMO_PROFILES: Record<ProfileId, DemoProfile> = {
       {
         id: "sec-1",
         layer: "L4",
-        title: "Built-in Port & LAN Exposure Sweep",
+        deviceRole: "workstation",
+        title: "EndpointCheck · SMB 445 Firewall Exposure",
         summary: "SMB TCP/445 reachable outside Domain firewall profile",
         detail:
           "Switch active connection category to Private or restrict SMB listener binding.",
@@ -361,43 +369,45 @@ const DEMO_PROFILES: Record<ProfileId, DemoProfile> = {
       {
         id: "sec-2",
         layer: "L6",
+        deviceRole: "server",
         title: "TLS 1.3 & Corporate DPI Inspection",
         summary: "Valid SHA-256 chain · No unauthorized MITM cert",
         detail:
-          "Verified strict TLS 1.3 handshake to public GitHub API & Cloudflare endpoints.",
+          "Verified strict TLS 1.3 handshake to GitHub API & Cloudflare endpoints.",
         ms: "19 ms",
         status: "PASS",
         revealAtPct: 59,
       },
       {
         id: "sec-3",
+        layer: "OS",
+        deviceRole: "laptop",
+        title: "Background BitLocker & Defender Real-Time",
+        summary: "65 checks audited asynchronously in dedicated window",
+        detail:
+          "OS volume encryption, UAC consent prompt, and LSA protection active.",
+        ms: "14 ms",
+        status: "PASS",
+        revealAtPct: 59,
+      },
+      {
+        id: "sec-4",
         layer: "L7",
         title: "HTTP Security Header & Redirect Audit",
         summary: "Internal intranet portal omits HSTS header",
         detail:
-          "Add Strict-Transport-Security with max-age >= 31536000 on internal reverse proxy.",
+          "Add Strict-Transport-Security with max-age >= 31536000 on reverse proxy.",
         ms: "14 ms",
         status: "WARN",
         revealAtPct: 88,
       },
       {
-        id: "sec-4",
-        layer: "L7",
-        title: "DNS Security & Hosts Tamper Audit",
-        summary: "Zero suspicious hosts redirects found",
-        detail:
-          "All local OS resolver overrides match baseline defaults cleanly.",
-        ms: "1.0 ms",
-        status: "PASS",
-        revealAtPct: 88,
-      },
-      {
         id: "sec-5",
-        layer: "L4–7",
-        title: "Export Anonymization & Redaction Gate",
-        summary: "Host, user, tokens, webhooks & IPs scrubbed by default",
+        layer: "PDF",
+        title: "Interactive Dark-Violet PDF & Anonymizer",
+        summary: "Quick-jump links & default redaction (--no-anonymize opt-out)",
         detail:
-          "Confirmed exports replace hostnames and tokens unless --no-anonymize is set.",
+          "Host, user paths, API tokens, webhooks & IPs scrubbed on every report.",
         ms: "0.3 ms",
         status: "PASS",
         revealAtPct: 100,
@@ -406,7 +416,7 @@ const DEMO_PROFILES: Record<ProfileId, DemoProfile> = {
     aiSummaryTitle:
       "Port 445 Exposed on Non-Domain Profile + Missing HSTS Header",
     aiSummaryDetail:
-      "TLS 1.3 & DPI checks passed, but SMB 445 is listening on a permissive subnet profile.",
+      "Background EndpointCheck passed 61 checks cleanly; restrict SMB TCP/445 on public interfaces and enable HSTS.",
     mutedCount: 3,
     fixCommand:
       'Set-NetConnectionProfile -InterfaceAlias "Wi-Fi" -NetworkCategory Private',
@@ -452,6 +462,8 @@ export function NetGitV5Demo() {
   const [filterMode, setFilterMode] = useState<"all" | "issues">("all");
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [copiedFix, setCopiedFix] = useState(false);
+  const [railScale, setRailScale] = useState<"sm" | "md" | "lg">("md");
+  const [botGreeting, setBotGreeting] = useState(false);
 
   // Interactive cursor-tracking + blinking Violet Bot state
   const [pupilOffset, setPupilOffset] = useState({ x: 0, y: 0 });
@@ -544,8 +556,9 @@ export function NetGitV5Demo() {
     window.setTimeout(() => setCopiedFix(false), 1800);
   };
 
-  const triggerManualBlink = () => {
+  const handleBotClick = () => {
     setIsBlinking(true);
+    setBotGreeting(true);
     window.setTimeout(() => setIsBlinking(false), 150);
   };
 
@@ -564,6 +577,13 @@ export function NetGitV5Demo() {
     return true;
   });
 
+  const findingTextSize =
+    railScale === "sm"
+      ? "text-[11px]"
+      : railScale === "lg"
+      ? "text-sm"
+      : "text-xs";
+
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#141519] p-2.5 text-[#F3F4F6] sm:p-5">
       {/* Matte Charcoal & Electric Violet Skeuomorphic Workstation Frame */}
@@ -578,7 +598,7 @@ export function NetGitV5Demo() {
               NetGit
             </span>
             <span className="pill-violet rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold">
-              v5.2.1 Preview
+              v5.2.2 Preview
             </span>
             <span className="pill-warn inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium">
               <Info className="h-3 w-3 shrink-0" />
@@ -587,6 +607,34 @@ export function NetGitV5Demo() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {/* Resizable Navigation Rail Font Controls (A- / A+) */}
+            <div
+              className="skeuo-well inline-flex items-center rounded-full p-0.5"
+              role="group"
+              aria-label="Preview text scale"
+            >
+              <button
+                type="button"
+                onClick={() =>
+                  setRailScale((prev) => (prev === "lg" ? "md" : "sm"))
+                }
+                aria-label="Decrease UI text scale"
+                className="cursor-pointer rounded-full px-2 py-1 font-mono text-[11px] font-semibold text-[#8E92A4] hover:text-white"
+              >
+                A−
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setRailScale((prev) => (prev === "sm" ? "md" : "lg"))
+                }
+                aria-label="Increase UI text scale"
+                className="cursor-pointer rounded-full px-2 py-1 font-mono text-[11px] font-semibold text-[#C084FC] hover:text-white"
+              >
+                A+
+              </button>
+            </div>
+
             {scanState === "running" ? (
               <button
                 type="button"
@@ -775,15 +823,15 @@ export function NetGitV5Demo() {
               </div>
             </div>
 
-            {/* AI Root-Cause Summary Preview + Cursor-Tracking Blinking Violet Bot */}
+            {/* AI Root-Cause Summary Preview + Cursor-Tracking Blinking & Greeting Violet Bot */}
             <div className="skeuo-card min-w-0 overflow-hidden rounded-2xl border-[#9333EA]/30 p-3.5 sm:p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <button
                     ref={botRef}
                     type="button"
-                    onClick={triggerManualBlink}
-                    title="Click to blink NetGit Violet Bot"
+                    onClick={handleBotClick}
+                    title="Click to greet NetGit AI Assistant Bot"
                     aria-label="NetGit AI Violet Bot"
                     className={`skeuo-well inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl ${
                       prefersReducedMotion ? "" : "bot-float"
@@ -872,9 +920,16 @@ export function NetGitV5Demo() {
                       />
                     </svg>
                   </button>
-                  <span className="font-mono text-[11px] font-bold text-[#C084FC]">
-                    AI ROOT-CAUSE SUMMARY PREVIEW
-                  </span>
+                  <div className="min-w-0">
+                    <span className="block font-mono text-[11px] font-bold text-[#C084FC]">
+                      AI ROOT-CAUSE SUMMARY PREVIEW
+                    </span>
+                    <span className="block font-mono text-[10px] text-[#8E92A4]">
+                      {botGreeting
+                        ? "Hi, I am your AI assistant! Prompts masked before cloud dispatch."
+                        : "Bottom-rail bot · Click to greet or inspect AI fix"}
+                    </span>
+                  </div>
                 </div>
                 <span className="pill-violet rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold">
                   {scanState === "complete"
@@ -996,7 +1051,14 @@ export function NetGitV5Demo() {
                               <span className="pill-violet shrink-0 rounded-md px-2 py-0.5 font-mono text-[10px] font-bold">
                                 {item.layer}
                               </span>
-                              <span className="break-words text-xs font-bold text-white">
+                              {item.deviceRole && (
+                                <span className="shrink-0 rounded-md bg-[#1E2026] px-1.5 py-0.5 font-mono text-[9.5px] uppercase text-[#C084FC] ring-1 ring-white/10">
+                                  {item.deviceRole}
+                                </span>
+                              )}
+                              <span
+                                className={`break-words font-bold text-white ${findingTextSize}`}
+                              >
                                 {item.title}
                               </span>
                             </div>
@@ -1036,7 +1098,7 @@ export function NetGitV5Demo() {
                 Sample Simulation Only — Not scanning your live OS or network.
               </span>
               <span className="font-mono text-[10px] text-[#C084FC]">
-                NetGit v5.2.1 Charcoal &amp; Violet Preview
+                NetGit v5.2.2 Charcoal &amp; Violet Preview
               </span>
             </div>
           </div>

@@ -12,10 +12,10 @@ import {
   Eye,
   FileText,
   GitCompareArrows,
+  Network,
   Pause,
   Play,
   RotateCcw,
-  ShieldCheck,
   Sparkles,
   Terminal,
   XCircle,
@@ -28,10 +28,20 @@ const INITIAL_BARS = [
 ];
 const NEXT_BARS = [14, 17, 13, 21, 41, 15, 13, 12, 18, 30, 14, 13];
 
+const TOPOLOGY_DEVICES = [
+  { role: "firewall", label: "Edge FW", ip: "192.168.29.1" },
+  { role: "router", label: "Core GW", ip: "10.144.12.1" },
+  { role: "switch", label: "L2 Switch", ip: "192.168.29.2" },
+  { role: "ap", label: "Wi-Fi AP", ip: "192.168.29.4" },
+  { role: "server", label: "Local NAS", ip: "192.168.29.210" },
+  { role: "workstation", label: "SIYAZ PC", ip: "192.168.29.137" },
+  { role: "laptop", label: "SOC Laptop", ip: "192.168.29.104" },
+] as const;
+
 const SCAN_LAYERS = [
   { label: "IT Support · Adapter Link & ARP", checks: 7, pass: 7, warn: 0, fail: 0 },
   { label: "Networking · Gateway, Route & Path-MTU", checks: 14, pass: 13, warn: 1, fail: 0 },
-  { label: "Topology & Security · DNS, Ports & TLS 1.3", checks: 21, pass: 19, warn: 1, fail: 1 },
+  { label: "Topology · Classify Devices & SVG Map", checks: 21, pass: 19, warn: 1, fail: 1 },
   { label: "Full 360° Scan Complete", checks: 23, pass: 20, warn: 2, fail: 1 },
 ];
 
@@ -109,6 +119,8 @@ export function SplitShowcases() {
   const peakMs = Math.max(...bars);
   const minMs = Math.min(...bars);
   const jitterMs = Math.max(1, Math.round((peakMs - minMs) * 0.28));
+  const downloadMbps = watchTarget === "192.168.1.1" ? "94.8" : "86.4";
+  const uploadMbps = watchTarget === "192.168.1.1" ? "41.2" : "38.6";
 
   return (
     <section
@@ -116,7 +128,7 @@ export function SplitShowcases() {
       className="relative scroll-mt-24 px-4 py-20 sm:px-6 sm:py-28"
     >
       <div className="mx-auto max-w-6xl space-y-24 sm:space-y-32">
-        {/* ROW 1: AI Network Troubleshooting Assistant */}
+        {/* ROW 1: Live Interactive Bottom-Rail AI Assistant Bot */}
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -127,20 +139,22 @@ export function SplitShowcases() {
           >
             <span className="skeuo-well inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium tracking-wide text-[#C084FC]">
               <Bot className="h-3.5 w-3.5 text-[#A855F7]" />
-              AI Network Troubleshooting Assistant
+              Live Bottom-Rail AI Assistant Bot
             </span>
             <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl">
-              Your AI Troubleshooting Sidekick, Offline First
+              Cursor-Tracking AI Mascot &amp; Root-Cause Engine
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#8E92A4]">
-              Jump from{" "}
-              <strong className="text-white">Full 360° Scan</strong> telemetry
-              straight into automated root-cause analysis and guided fixes inside{" "}
+              Anchored in the bottom navigation rail, NetGit&apos;s interactive
+              bot tracks cursor proximity, waves hello with{" "}
+              <strong className="text-white">
+                &ldquo;Hi, I am your AI assistant.&rdquo;
+              </strong>
+              , and opens the{" "}
               <code className="rounded bg-[#121318] px-1.5 py-0.5 font-mono text-xs font-semibold text-[#C084FC]">
                 AI Assistant
               </code>{" "}
-              alongside the cursor-tracking{" "}
-              <strong className="text-white">Violet Bot</strong>.
+              workspace with automatic PII/secret redaction.
             </p>
             <ul className="mt-6 space-y-2.5 text-sm font-medium text-[#F3F4F6]">
               <li className="flex items-center gap-2.5">
@@ -152,10 +166,7 @@ export function SplitShowcases() {
               <li className="flex items-center gap-2.5">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A855F7]" />
                 <span>
-                  Optional BYOK cloud AI with endpoint key guards &amp;{" "}
-                  <code className="font-mono text-xs text-[#C084FC]">
-                    restore_values
-                  </code>
+                  Cursor glance, hello wave &amp; reduced-motion friendly animation
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
@@ -179,7 +190,7 @@ export function SplitShowcases() {
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-white">
                   <Sparkles className="h-4 w-4 text-[#A855F7]" />
-                  <span>TAB: AI ASSISTANT</span>
+                  <span>NAV-RAIL BOT · AI ASSISTANT</span>
                 </div>
                 <div className="skeuo-well inline-flex rounded-full p-0.5">
                   <button
@@ -352,7 +363,7 @@ export function SplitShowcases() {
           </motion.div>
         </div>
 
-        {/* ROW 2: Full 360° Scan Ring & Topology Summary */}
+        {/* ROW 2: Structural Pictorial Topology & Full 360° Ring */}
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -365,8 +376,8 @@ export function SplitShowcases() {
             <div className="skeuo-card skeuo-interactive rounded-[22px] p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-white">
-                  <ShieldCheck className="h-4 w-4 text-[#A855F7]" />
-                  FULL 360° SCAN &amp; LAYER PARITY
+                  <Network className="h-4 w-4 text-[#A855F7]" />
+                  RUN TOPOLOGY SCAN · SVG STRUCTURAL MAP
                 </span>
                 <button
                   type="button"
@@ -479,35 +490,72 @@ export function SplitShowcases() {
                 </div>
               </div>
 
-              {/* Local Topology & Quick Export Strip */}
-              <div className="skeuo-well mt-4 rounded-2xl p-3.5">
-                <div className="mb-2.5 flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-wider text-[#8E92A4]">
-                  <span>Local Topology &amp; Telemetry Rail</span>
-                  <span>v5.2.1 Parity</span>
+              {/* Structural Pictorial SVG Topology Strip */}
+              <div className="skeuo-well mt-4 rounded-2xl p-4">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#8E92A4]">
+                  <span>Classified Network Device Graph</span>
+                  <span className="text-[#C084FC]">7 Device Roles</span>
                 </div>
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  <div className="rounded-xl bg-[#1E2026] px-2.5 py-2 font-mono text-[11px] ring-1 ring-white/5">
-                    <div className="text-[#8E92A4]">Gateway RTT</div>
-                    <div className="font-bold text-white">3.8 ms</div>
-                  </div>
-                  <div className="rounded-xl bg-[#1E2026] px-2.5 py-2 font-mono text-[11px] ring-1 ring-white/5">
-                    <div className="text-[#8E92A4]">Path MTU</div>
-                    <div className="font-bold text-[#C084FC]">MTU 1500</div>
-                  </div>
-                  <div className="rounded-xl bg-[#1E2026] px-2.5 py-2 font-mono text-[11px] ring-1 ring-white/5">
-                    <div className="text-[#8E92A4]">ARP Table</div>
-                    <div className="font-bold text-white">6 Neighbors</div>
-                  </div>
-                  <div className="rounded-xl bg-[#1E2026] px-2.5 py-2 font-mono text-[11px] ring-1 ring-white/5">
-                    <div className="text-[#8E92A4]">TLS Check</div>
-                    <div className="font-bold text-[#34D399]">TLS 1.3 OK</div>
-                  </div>
-                </div>
-                <div className="mt-2.5 flex flex-wrap gap-2">
-                  <span className="pill-violet inline-flex items-center gap-1 rounded-full px-3 py-1 font-mono text-[11px] font-semibold">
-                    <Sparkles className="h-3 w-3" />
-                    PDF / HTML / TXT / JSON Export
-                  </span>
+
+                {/* Lightweight Interactive Structural SVG Flow */}
+                <svg
+                  viewBox="0 0 560 88"
+                  className="mb-3 h-20 w-full"
+                  aria-label="Structural pictorial network topology diagram"
+                >
+                  <line
+                    x1="60"
+                    y1="44"
+                    x2="500"
+                    y2="44"
+                    stroke="#8B5CF6"
+                    strokeWidth="2.5"
+                    strokeDasharray="4 4"
+                  />
+                  {[
+                    { x: 60, role: "FIREWALL" },
+                    { x: 165, role: "ROUTER" },
+                    { x: 280, role: "SWITCH" },
+                    { x: 390, role: "AP / SERVER" },
+                    { x: 500, role: "PC / LAPTOP" },
+                  ].map((node) => (
+                    <g key={node.role}>
+                      <rect
+                        x={node.x - 42}
+                        y="18"
+                        width="84"
+                        height="52"
+                        rx="12"
+                        fill="#1E2026"
+                        stroke="#A855F7"
+                        strokeWidth="1.5"
+                      />
+                      <circle cx={node.x} cy="34" r="5" fill="#C084FC" />
+                      <text
+                        x={node.x}
+                        y="56"
+                        textAnchor="middle"
+                        fill="#F3F4F6"
+                        fontSize="8.5"
+                        fontFamily="monospace"
+                        fontWeight="bold"
+                      >
+                        {node.role}
+                      </text>
+                    </g>
+                  ))}
+                </svg>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {TOPOLOGY_DEVICES.map((dev) => (
+                    <span
+                      key={dev.role}
+                      className="rounded-lg bg-[#1E2026] px-2.5 py-1 font-mono text-[10px] text-[#F3F4F6] ring-1 ring-white/10"
+                    >
+                      <span className="text-[#C084FC]">{dev.role}</span> ·{" "}
+                      {dev.label}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
@@ -521,28 +569,33 @@ export function SplitShowcases() {
             className="order-1 min-w-0 lg:order-2 lg:col-span-5"
           >
             <span className="skeuo-well inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium tracking-wide text-[#C084FC]">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#A855F7]" />
-              v5.2.1 Progress Ring &amp; Topology
+              <Network className="h-3.5 w-3.5 text-[#A855F7]" />
+              Structural Pictorial Topology
             </span>
             <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl">
-              Live 360° Ring &amp; Topology Summary
+              Device Classification &amp; SVG Topology Map
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#8E92A4]">
-              Group findings into collapsible OSI layer cards with per-layer
-              PASS/WARN/FAIL counters, elapsed scan timing, Local Topology
-              summaries (<code className="font-mono text-xs text-[#C084FC]">Gateway MAC</code> /{" "}
-              <code className="font-mono text-xs text-[#C084FC]">VLAN</code> /{" "}
-              <code className="font-mono text-xs text-[#C084FC]">MTU</code>),
-              and one-click PDF/HTML/TXT/JSON exports.
+              In{" "}
+              <code className="font-mono text-xs text-[#C084FC]">
+                Run Topology Scan
+              </code>
+              , NetGit automatically classifies detected gateways and LAN
+              neighbors into{" "}
+              <code className="font-mono text-xs text-[#C084FC]">
+                router, firewall, switch, ap, server, workstation, laptop
+              </code>{" "}
+              and renders an interactive SVG structural diagram alongside Gateway
+              MAC, VLAN, and MTU details.
             </p>
             <ul className="mt-6 space-y-2.5 text-sm font-medium text-[#F3F4F6]">
               <li className="flex items-center gap-2.5">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A855F7]" />
-                <span>Honors raw vs. anonymized copy mode in Topology</span>
+                <span>Interactive SVG structural network diagram</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A855F7]" />
-                <span>Runs dedicated Run Topology Scan &amp; traceroute hops</span>
+                <span>Honors raw vs. anonymized copy mode in Topology</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A855F7]" />
@@ -554,7 +607,7 @@ export function SplitShowcases() {
           </motion.div>
         </div>
 
-        {/* ROW 3: Live Watch Mode */}
+        {/* ROW 3: Watch Board Network Telemetry */}
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -565,30 +618,34 @@ export function SplitShowcases() {
           >
             <span className="skeuo-well inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium tracking-wide text-[#C084FC]">
               <Activity className="h-3.5 w-3.5 text-[#A855F7]" />
-              Live Watch Mode
+              Watch Board Network Telemetry
             </span>
             <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl">
-              Catch Drops Before Users Complain
+              Live Throughput, Peak Speed &amp; Jitter Telemetry
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#8E92A4]">
-              Watch up to 6 targets continuously with sub-second RTT &amp;
-              jitter bars, explicit{" "}
+              Watch Mode streams{" "}
+              <strong className="text-white">Average Latency</strong>,{" "}
+              <strong className="text-white">Live Jitter</strong>,{" "}
+              <strong className="text-white">Download / Upload Mbps</strong>,{" "}
+              <strong className="text-white">Peak Speed</strong>, and{" "}
+              <strong className="text-white">Active Link Speed</strong>{" "}
+              across up to 6 targets simultaneously—complete with{" "}
               <code className="font-mono text-xs text-[#C084FC]">STOPPED</code>{" "}
-              status markers on halt, drop/recovery state timelines, and
-              one-click <strong className="text-white">Copy Log</strong> export.
+              badges and drop/recovery transition timelines.
             </p>
             <ul className="mt-6 space-y-2.5 text-sm font-medium text-[#F3F4F6]">
               <li className="flex items-center gap-2.5">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A855F7]" />
-                <span>Continuous gateway vs. DNS target comparison</span>
+                <span>Live Download / Upload Mbps &amp; Peak throughput</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A855F7]" />
-                <span>Drop &amp; recovery transition timeline + Copy Log</span>
+                <span>Active NIC link-speed baseline &amp; RTT jitter bars</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A855F7]" />
-                <span>Up to 6 concurrent watch targets capped safely</span>
+                <span>Drop/recovery state transitions + one-click Copy Log</span>
               </li>
             </ul>
           </motion.div>
@@ -606,7 +663,7 @@ export function SplitShowcases() {
                 <div className="flex flex-wrap items-center gap-2">
                   <Activity className="h-4 w-4 text-[#A855F7]" />
                   <span className="font-mono text-xs font-bold text-white">
-                    LIVE WATCH MODE
+                    WATCH BOARD
                   </span>
                   {(["192.168.1.1", "1.1.1.1"] as const).map((host) => (
                     <button
@@ -643,33 +700,41 @@ export function SplitShowcases() {
                 </button>
               </div>
 
-              <div className="mt-4 grid grid-cols-3 gap-3">
-                <div className="skeuo-well rounded-2xl p-3.5">
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div className="skeuo-well rounded-2xl p-3">
                   <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#8E92A4]">
                     Avg Latency
                   </div>
-                  <div className="mt-1 font-mono text-xl font-bold tabular-nums text-white">
+                  <div className="mt-1 font-mono text-lg font-bold tabular-nums text-white">
                     {avgMs} ms
                   </div>
                 </div>
-                <div className="skeuo-well rounded-2xl p-3.5">
+                <div className="skeuo-well rounded-2xl p-3">
                   <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#8E92A4]">
-                    Jitter
+                    Live Jitter
                   </div>
-                  <div className="mt-1 font-mono text-xl font-bold tabular-nums text-[#C084FC]">
+                  <div className="mt-1 font-mono text-lg font-bold tabular-nums text-[#C084FC]">
                     {jitterMs} ms
                   </div>
                 </div>
-                <div className="skeuo-well rounded-2xl p-3.5">
+                <div className="skeuo-well rounded-2xl p-3">
                   <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#8E92A4]">
-                    Status
+                    Down / Up
+                  </div>
+                  <div className="mt-1 font-mono text-base font-bold tabular-nums text-[#34D399]">
+                    {downloadMbps}/{uploadMbps}
+                  </div>
+                </div>
+                <div className="skeuo-well rounded-2xl p-3">
+                  <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#8E92A4]">
+                    Peak · Link
                   </div>
                   <div
-                    className={`mt-1 font-mono text-xl font-bold tabular-nums ${
-                      watchRunning ? "text-[#34D399]" : "text-[#FBBF24]"
+                    className={`mt-1 font-mono text-base font-bold tabular-nums ${
+                      watchRunning ? "text-white" : "text-[#FBBF24]"
                     }`}
                   >
-                    {watchRunning ? "0.0% LOSS" : "STOPPED"}
+                    {watchRunning ? "102 Mbps · 1G" : "STOPPED"}
                   </div>
                 </div>
               </div>
@@ -684,10 +749,10 @@ export function SplitShowcases() {
                           : "bg-[#626678]"
                       }`}
                     />
-                    ICMP / TCP Stream ({watchTarget})
+                    ICMP / Throughput Stream ({watchTarget})
                   </span>
                   <span className="font-mono text-[11px]">
-                    Peak: {peakMs} ms
+                    Peak RTT: {peakMs} ms
                   </span>
                 </div>
 
@@ -723,7 +788,7 @@ export function SplitShowcases() {
           </motion.div>
         </div>
 
-        {/* ROW 4: Compare PCs & Default Export Anonymization */}
+        {/* ROW 4: UI-Styled Interactive PDF Reports & Compare PCs */}
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -737,7 +802,7 @@ export function SplitShowcases() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-white">
                   <GitCompareArrows className="h-4 w-4 text-[#A855F7]" />
-                  WORKING VS. BROKEN PC DIFF
+                  INTERACTIVE PDF &amp; COMPARE PCS DIFF
                 </span>
                 <button
                   type="button"
@@ -821,11 +886,11 @@ export function SplitShowcases() {
               <div className="skeuo-well mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white">
                   <FileText className="h-4 w-4 text-[#A855F7]" />
-                  Every Export Scrubbed by Default:
+                  Dark &amp; Violet Quick-Jump Export:
                 </span>
                 <div className="flex flex-wrap gap-2">
                   <span className="pill-violet rounded-full px-3 py-1 font-mono text-[11px] font-semibold">
-                    Executive PDF
+                    Quick-Jump PDF
                   </span>
                   <span className="pill-violet rounded-full px-3 py-1 font-mono text-[11px] font-semibold">
                     Interactive HTML
@@ -846,29 +911,30 @@ export function SplitShowcases() {
             className="order-1 min-w-0 lg:order-2 lg:col-span-5"
           >
             <span className="skeuo-well inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium tracking-wide text-[#C084FC]">
-              <GitCompareArrows className="h-3.5 w-3.5 text-[#A855F7]" />
-              Snapshot Diff &amp; Anonymized Exports
+              <FileText className="h-3.5 w-3.5 text-[#A855F7]" />
+              UI-Styled Interactive PDFs &amp; Diff
             </span>
             <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl">
-              Compare PCs &amp; Share Redacted Reports
+              Dark-Violet Executive PDF Reports &amp; Diff
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#8E92A4]">
-              Compare raw un-anonymized local snapshots safely while warning on
-              redacted files. Every ticket export masks IPs, hostnames, emails,
-              tokens, webhooks, and path usernames by default—pass{" "}
+              Export redesigned matte-charcoal &amp; electric-violet PDF
+              executive reports with clickable quick-jump sections directly from
+              scans—while default anonymization scrubs PII, tokens, emails, and
+              paths unless you pass{" "}
               <code className="rounded bg-[#121318] px-1.5 py-0.5 font-mono text-xs font-semibold text-[#C084FC]">
                 --no-anonymize
-              </code>{" "}
-              only if you explicitly opt out.
+              </code>
+              .
             </p>
             <ul className="mt-6 space-y-2.5 text-sm font-medium text-[#F3F4F6]">
               <li className="flex items-center gap-2.5">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A855F7]" />
-                <span>Side-by-side Working vs. Broken PC diff</span>
+                <span>Clickable internal section links in PDF &amp; HTML</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A855F7]" />
-                <span>One-click PDF, interactive HTML, TXT &amp; JSON export</span>
+                <span>Compare PCs diff warns cleanly on anonymized files</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A855F7]" />

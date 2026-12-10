@@ -14,18 +14,18 @@ const ROLE_CHECKBOXES: Record<MiniRole, string[]> = {
   ],
   Networking: [
     "Path-MTU & Hop Trace",
-    "Live Latency & Jitter",
+    "Watch Throughput (Mbps)",
     "Linux ip / systemctl Check",
   ],
   Topology: [
-    "VLAN & MAC Conflict Check",
-    "Local Topology & Neighbor Map",
-    "Default Gateway ARP Trace",
+    "Device Role Classification",
+    "Interactive SVG Topology Map",
+    "VLAN & ARP Neighbor Trace",
   ],
   Security: [
-    "Built-in Port & LAN Sweep",
+    "EndpointCheck.ps1 / Linux Suite",
     "SSL/TLS Certificate & DPI",
-    "Firewall & Secret Sanitizer",
+    "Port Sweep & Secret Redactor",
   ],
 };
 
@@ -108,14 +108,14 @@ export function EnginePillars() {
     "IP, DHCP & Gateway": true,
     "DNS, Proxy & Hosts": true,
     "Path-MTU & Hop Trace": true,
-    "Live Latency & Jitter": true,
+    "Watch Throughput (Mbps)": true,
     "Linux ip / systemctl Check": true,
-    "VLAN & MAC Conflict Check": true,
-    "Local Topology & Neighbor Map": true,
-    "Default Gateway ARP Trace": true,
-    "Built-in Port & LAN Sweep": true,
+    "Device Role Classification": true,
+    "Interactive SVG Topology Map": true,
+    "VLAN & ARP Neighbor Trace": true,
+    "EndpointCheck.ps1 / Linux Suite": true,
     "SSL/TLS Certificate & DPI": true,
-    "Firewall & Secret Sanitizer": true,
+    "Port Sweep & Secret Redactor": true,
   });
 
   const toggleItem = (label: string) => {
@@ -136,19 +136,18 @@ export function EnginePillars() {
           className="mx-auto max-w-3xl text-center"
         >
           <span className="skeuo-well inline-flex items-center rounded-full px-3.5 py-1 text-xs font-medium tracking-wide text-[#C084FC]">
-            v5.2.1 Skeuomorphic Shell &amp; Engine Architecture
+            v5.2.2 Desktop Architecture &amp; Endpoint Engine
           </span>
           <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-white sm:text-5xl">
-            Tactile charcoal depth. Zero overhead.
+            Unified chrome. Instant telemetry seeding.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#8E92A4] sm:text-lg">
-            Full <code className="text-[#C084FC] font-mono">5.1.0</code> engine
-            parity inside an offline{" "}
+            Sub-10ms initial hostname/IP seeding, unified native DWM window
+            chrome, resizable navigation rail (
             <code className="rounded bg-[#8B5CF6]/15 px-1.5 py-0.5 font-mono text-sm font-medium text-[#C084FC]">
-              pywebview
-            </code>{" "}
-            workstation—zero external CDNs, collapsible navigation across 10
-            views, and native Windows &amp; Linux diagnostics.
+              A− / A+
+            </code>
+            ), and asynchronous Background Endpoint Security checks.
           </p>
         </motion.div>
 
@@ -165,20 +164,23 @@ export function EnginePillars() {
             <div>
               <ReadOnlyShieldGlyph />
               <h3 className="mt-6 text-xl font-bold tracking-tight text-white">
-                Matte Skeuomorphic Workstation
+                Background Endpoint Security Suite
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-[#8E92A4]">
-                Built with{" "}
-                <code className="rounded bg-[#121318] px-1.5 py-0.5 font-mono text-xs text-[#C084FC]">
-                  pywebview
-                </code>{" "}
-                (Edge WebView2 &amp; WebKit2GTK) and bundled local HTML5/CSS3/JS—zero
-                offscreen repaint flicker, crisp hover-to-recess buttons, and
-                non-overlapping sidebar controls.
+                Runs the built-in 65-check Windows (
+                <code className="rounded bg-[#121318] px-1 py-0.5 font-mono text-xs text-[#C084FC]">
+                  EndpointCheck.ps1
+                </code>
+                ) and 66-check Linux (
+                <code className="rounded bg-[#121318] px-1 py-0.5 font-mono text-xs text-[#C084FC]">
+                  EndpointCheck_Linux.py
+                </code>
+                ) posture audit asynchronously in the background, presenting full
+                findings &amp; PoC details in a dedicated window.
               </p>
             </div>
             <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs font-medium text-[#C084FC]">
-              <span>Zero External CDNs · Clean AppMutex Upgrades</span>
+              <span>Dedicated Posture &amp; PoC Window</span>
               <span className="h-2 w-2 rounded-full bg-[#34D399]" />
             </div>
           </motion.div>
@@ -195,23 +197,18 @@ export function EnginePillars() {
             <div>
               <AuditRadarGlyph />
               <h3 className="mt-6 text-xl font-bold tracking-tight text-white">
-                4 Split Diagnostic Domains &amp; 10 Views
+                Unified Chrome &amp; Resizable Rail
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-[#8E92A4]">
-                Separates{" "}
-                <code className="rounded bg-[#121318] px-1 py-0.5 font-mono text-xs text-[#C084FC]">
-                  Networking
-                </code>{" "}
-                (MTU &amp; traceroute hops) from{" "}
-                <code className="rounded bg-[#121318] px-1 py-0.5 font-mono text-xs text-[#C084FC]">
-                  Topology
-                </code>{" "}
-                (ARP neighbors &amp; VLANs), alongside Watch Mode (6-target cap),
-                Compare PCs, Nmap NSE, TShark, and API Connectors.
+                Eliminates slow startup stalls with instant local hostname, OS,
+                and IP seeding. Syncs Windows 11 DWM caption bars cleanly, and
+                replaces fixed width toggles with smooth draggable rail resizing
+                and <strong className="text-white">A− / A+</strong> typography
+                scaling controls.
               </p>
             </div>
             <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs font-medium text-[#C084FC]">
-              <span>Win 10/11 &amp; Kali / Ubuntu x86_64</span>
+              <span>Instant Local Seeding · Drag Resizer</span>
               <span className="h-2 w-2 rounded-full bg-[#A855F7]" />
             </div>
           </motion.div>
@@ -228,19 +225,15 @@ export function EnginePillars() {
             <div>
               <RoleMatrixGlyph />
               <h3 className="mt-6 text-xl font-bold tracking-tight text-white">
-                Profile &amp; Module Matrix
+                Pictorial Topology &amp; Profiles
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-[#8E92A4]">
-                Switch seamlessly between{" "}
-                <span className="font-semibold text-white">IT Support</span>,{" "}
-                <span className="font-semibold text-white">Networking</span>,{" "}
-                <span className="font-semibold text-white">Topology</span>, and{" "}
-                <span className="font-semibold text-white">Security</span>{" "}
-                presets with validated{" "}
+                Automatically classifies devices across{" "}
                 <code className="font-mono text-xs text-[#C084FC]">
-                  smb_host / rdp_host
+                  router, firewall, switch, ap, server, workstation, laptop
                 </code>{" "}
-                checks.
+                and renders interactive SVG topology maps alongside customizable
+                diagnostic modules.
               </p>
 
               <div className="mt-4 flex flex-wrap gap-1.5">
