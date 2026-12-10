@@ -2,16 +2,16 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { EyeOff, KeyRound, ShieldCheck, CheckCheck } from "lucide-react";
+import { EyeOff, KeyRound, ShieldAlert, CheckCheck } from "lucide-react";
 
 const SECURITY_CARDS = [
   {
-    icon: ShieldCheck,
-    badge: "Zero Cloud · Zero CDNs",
-    title: "100% Offline & Read-Only",
+    icon: ShieldAlert,
+    badge: "EndpointCheck.ps1 & Linux",
+    title: "Background Endpoint Security Suite",
     description:
-      "Bundled local HTML5/CSS3/JS inside pywebview across Windows & Linux. Every Layer 1–7 probe, Nmap NSE, TShark filter, and AI correlation runs strictly locally unless you opt in.",
-    meta: "0 bytes leave your machine by default",
+      "Runs 65 Windows posture checks (EndpointCheck.ps1) and 66 Linux checks (EndpointCheck_Linux.py) asynchronously in the background—presenting detailed risk PoCs in a dedicated window.",
+    meta: "Zero UI blocking during deep audits",
   },
   {
     icon: KeyRound,
@@ -26,7 +26,7 @@ const SECURITY_CARDS = [
     badge: "Default ON",
     title: "Automatic Export Anonymization",
     description:
-      "Every HTML, PDF, TXT, and JSON export masks internal IPs, hostnames, emails, tokens, webhooks, and path usernames automatically (use --no-anonymize only to opt out).",
+      "Every PDF, HTML, TXT, and JSON export masks internal IPs, hostnames, emails, tokens, webhooks, and path usernames automatically (use --no-anonymize only to opt out).",
     meta: "Opt-out flag: --no-anonymize",
   },
   {
@@ -54,18 +54,18 @@ export function SecurityBento() {
           className="mx-auto max-w-3xl text-center"
         >
           <span className="skeuo-well inline-flex items-center rounded-full px-3.5 py-1 text-xs font-medium tracking-wide text-[#C084FC]">
-            Security &amp; Trust Architecture
+            Endpoint &amp; Network Trust Architecture
           </span>
           <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-white sm:text-5xl">
             Hardened by default, everywhere.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#8E92A4] sm:text-lg">
-            Validated{" "}
+            Combines the 65+ check Background Endpoint Security suite with
+            validated{" "}
             <code className="font-mono text-sm text-[#C084FC]">
               smb_host / rdp_host
             </code>{" "}
-            targets, two-step threat-intel confirmation, private capture folders,
-            and default export anonymization.
+            probes, private capture folders, and default export anonymization.
           </p>
         </motion.div>
 

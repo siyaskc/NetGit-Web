@@ -23,9 +23,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://net-git.pages.dev"),
   title:
-    "NetGit v5.2.1 — 360° Windows & Linux Network Diagnostic Workstation",
+    "NetGit v5.2.2 — 360° Windows & Linux Network & Endpoint Security Workstation",
   description:
-    "Turn Network Chaos Into Instant Clarity. Matte Charcoal & Electric Violet skeuomorphic pywebview workstation with Layer 1–7 diagnostics, interactive AI Assistant, zero external CDNs, and SHA-256 verified Windows & Linux builds.",
+    "Turn Network Chaos Into Instant Clarity. Matte Charcoal & Electric Violet skeuomorphic workstation featuring background Endpoint Security suites, interactive bottom-rail AI assistant bot, structural pictorial SVG topology, Watch throughput telemetry, and dark-and-violet interactive PDF reports.",
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -39,18 +39,18 @@ export const metadata: Metadata = {
   creator: "Siyas (siyaskc)",
   keywords: [
     "NetGit",
-    "NetGit v5.2.1",
+    "NetGit v5.2.2",
     "Windows Network Diagnostics",
     "Linux Network Diagnostics",
+    "Endpoint Security Suite",
+    "Structural Network Topology",
     "AI Network Troubleshooting Assistant",
-    "Port Scanner",
-    "TLS Security Audit",
     "SHA-256 Verified Diagnostics",
   ],
   openGraph: {
-    title: "NetGit v5.2.1 — Turn Network Chaos Into Instant Clarity",
+    title: "NetGit v5.2.2 — Turn Network Chaos Into Instant Clarity",
     description:
-      "Windows 10/11 & Linux x86_64. Matte Charcoal & Electric Violet pywebview UI, AI Troubleshooting Assistant, Full 360° Scan ring, and 100% read-only diagnostics.",
+      "Windows 10/11 & Linux x86_64. Background EndpointCheck suite, interactive AI Violet Bot, structural pictorial topology, Watch Mbps telemetry, and clickable dark-and-violet PDF reports.",
     url: "https://net-git.pages.dev",
     type: "website",
   },

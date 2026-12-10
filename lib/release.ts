@@ -21,53 +21,54 @@ export interface ReleaseInfo {
 }
 
 export const GITHUB_REPO_URL = "https://github.com/siyaskc/NetGit";
+export const GITHUB_RELEASES_URL = "https://github.com/siyaskc/NetGit/releases";
 export const GITHUB_LATEST_API_URL =
   "https://api.github.com/repos/siyaskc/NetGit/releases/latest";
 export const DEVELOPER_PORTFOLIO_URL = "https://siyas.vercel.app/";
 export const PRODUCTION_SITE_URL = "https://net-git.pages.dev";
 
-export const LATEST_COMMIT_SHORT = "b765610";
+export const LATEST_COMMIT_SHORT = "39a4fa5";
 export const LATEST_SHA256_SUMS = [
   {
-    file: "NetGit-Setup-v5.2.1.exe",
+    file: "NetGit-Setup-v5.2.2.exe",
     sha256:
-      "f0cd7fa80065af26b5aaac2596948627f38efdf903dcac35a51795a3efe85c5b",
+      "df11ddd06f8af2f4e49b22f95463436d1092e807e16b6183fe4ee11f3bedc815",
   },
   {
     file: "netgit.exe",
     sha256:
-      "905ac1054c5d4023664f46e13a2158cacf9281f5c4269e1260d91617097a8e79",
+      "6757f93cb06bba210d6ee325b894e880ace6fdb06e6c23b0d08e4d546cac275a",
   },
   {
     file: "netgit-linux-x86_64",
     sha256:
-      "761bab5a7a404e925e88e5f19916e9936d8b6d7f627213e896ffcdaa8eb39a0e",
+      "08235b24d11789c56ad37b4c22c46244b7ac8cffe165c5d5d385c1c6a6753ae",
   },
 ] as const;
 
 export const FALLBACK_RELEASE: ReleaseInfo = {
-  version: "v5.2.1",
-  releaseName: "NetGit 5.2.1",
-  installerName: "NetGit-Setup-v5.2.1.exe",
+  version: "v5.2.2",
+  releaseName: "NetGit 5.2.2",
+  installerName: "NetGit-Setup-v5.2.2.exe",
   installerUrl:
-    "https://github.com/siyaskc/NetGit/releases/download/v5.2.1/NetGit-Setup-v5.2.1.exe",
-  installerSize: "16.5 MB",
-  installerBytes: 17254351,
+    "https://github.com/siyaskc/NetGit/releases/download/v5.2.2/NetGit-Setup-v5.2.2.exe",
+  installerSize: "16.6 MB",
+  installerBytes: 17376402,
   portableName: "netgit.exe",
   portableUrl:
-    "https://github.com/siyaskc/NetGit/releases/download/v5.2.1/netgit.exe",
-  portableSize: "20.0 MB",
-  portableBytes: 20973602,
+    "https://github.com/siyaskc/NetGit/releases/download/v5.2.2/netgit.exe",
+  portableSize: "20.2 MB",
+  portableBytes: 21143910,
   linuxName: "netgit-linux-x86_64",
   linuxUrl:
-    "https://github.com/siyaskc/NetGit/releases/download/v5.2.1/netgit-linux-x86_64",
-  linuxSize: "70.8 MB",
-  linuxBytes: 74263640,
+    "https://github.com/siyaskc/NetGit/releases/download/v5.2.2/netgit-linux-x86_64",
+  linuxSize: "71.0 MB",
+  linuxBytes: 74437136,
   checksumUrl:
-    "https://github.com/siyaskc/NetGit/releases/download/v5.2.1/SHA256SUMS.txt",
-  publishedAt: "2026-12-09T11:38:43Z",
-  formattedDate: "Dec 9, 2026",
-  releaseNotesUrl: "https://github.com/siyaskc/NetGit/releases/tag/v5.2.1",
+    "https://github.com/siyaskc/NetGit/releases/download/v5.2.2/SHA256SUMS.txt",
+  publishedAt: "2026-12-10T07:11:23Z",
+  formattedDate: "Dec 10, 2026",
+  releaseNotesUrl: "https://github.com/siyaskc/NetGit/releases/tag/v5.2.2",
   source: "fallback",
 };
 

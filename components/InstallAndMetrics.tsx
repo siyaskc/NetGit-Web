@@ -15,11 +15,15 @@ import {
   TerminalSquare,
 } from "lucide-react";
 import { useLatestRelease } from "@/components/ReleaseProvider";
-import { LATEST_COMMIT_SHORT, LATEST_SHA256_SUMS } from "@/lib/release";
+import {
+  GITHUB_RELEASES_URL,
+  LATEST_COMMIT_SHORT,
+  LATEST_SHA256_SUMS,
+} from "@/lib/release";
 
 const METRICS = [
-  { value: "v5.2.1", label: "Matte Charcoal pywebview Shell" },
-  { value: "25+", label: "Automated Layer 1–7 Checks" },
+  { value: "v5.2.2", label: "Matte Charcoal & Violet Workstation" },
+  { value: "65+", label: "Endpoint Security & Net Checks" },
   { value: "100%", label: "Offline & Read-Only By Default" },
 ];
 
@@ -75,7 +79,16 @@ export function InstallAndMetrics() {
             <code className="rounded bg-[#121318] px-1.5 py-0.5 font-mono text-xs font-semibold text-[#C084FC]">
               python cli.py verify
             </code>{" "}
-            before running.
+            from{" "}
+            <a
+              href={GITHUB_RELEASES_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#C084FC] underline underline-offset-2 hover:text-white"
+            >
+              GitHub Releases
+            </a>
+            .
           </p>
         </motion.div>
 
@@ -166,7 +179,7 @@ export function InstallAndMetrics() {
                 {release.linuxName}
               </div>
               <p className="mt-2 text-xs text-[#8E92A4]">
-                Native x86_64 binary with ip, /sys, /proc &amp; systemctl rules.
+                Native x86_64 binary with 66-check EndpointCheck_Linux.py.
               </p>
             </div>
             <div className="mt-4 font-mono text-xs font-semibold text-[#C084FC] group-hover:underline">
@@ -297,13 +310,12 @@ export function InstallAndMetrics() {
                 03
               </span>
               <h3 className="mt-4 text-lg font-bold text-white">
-                Scan, Ask AI &amp; Export Safely
+                Scan, Endpoint Suite &amp; Export
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#8E92A4]">
-                Trigger <strong className="text-white">Run Full 360° Scan</strong>,
-                inspect root causes with the{" "}
-                <strong className="text-white">AI Violet Bot</strong>, and export
-                redacted reports by default (opt out via{" "}
+                Seed local identity in &lt;10ms, open dedicated Endpoint
+                Security findings, or export interactive PDF reports redacted
+                by default (opt out via{" "}
                 <code className="font-mono text-xs text-[#C084FC]">
                   --no-anonymize
                 </code>
@@ -436,11 +448,11 @@ export function InstallAndMetrics() {
             </div>
           </div>
 
-          {release.version === "v5.2.1" && (
+          {release.version === "v5.2.2" && (
             <div className="skeuo-well mt-4 rounded-2xl p-4">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#8E92A4]">
                 <span>
-                  Official v5.2.1 SHA-256 Digests (Commit{" "}
+                  Official v5.2.2 SHA-256 Digests (Commit{" "}
                   {LATEST_COMMIT_SHORT})
                 </span>
                 <span>Also available via GUI → Verify a download…</span>
