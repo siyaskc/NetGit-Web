@@ -4,7 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { useLatestRelease } from "@/components/ReleaseProvider";
 import { GITHUB_RELEASES_URL } from "@/lib/release";
-import { PeachPillButton } from "@/components/ui/PeachPillButton";
+import { PillButton } from "@/components/ui/PillButton";
 
 export function LaunchBanner() {
   const { release, triggerDownload } = useLatestRelease();
@@ -34,13 +34,13 @@ export function LaunchBanner() {
               Diagnose faster with NetGit.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#E9D5FF]/90 sm:text-lg">
-              Background Endpoint Security suite, pictorial SVG topology, Watch
-              throughput telemetry, and interactive violet PDF reports across
+              Background Endpoint Security suite, structural network topology,
+              Watch throughput telemetry, and interactive PDF reports across
               Windows &amp; Linux.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-              <PeachPillButton
+              <PillButton
                 size="lg"
                 variant="white"
                 icon="download"
@@ -48,9 +48,9 @@ export function LaunchBanner() {
                 ariaLabel={`Download ${release.installerName}`}
               >
                 Download NetGit (.exe)
-              </PeachPillButton>
+              </PillButton>
 
-              <PeachPillButton
+              <PillButton
                 size="lg"
                 variant="banner-glass"
                 icon="arrow-up-right"
@@ -59,7 +59,7 @@ export function LaunchBanner() {
                 rel="noopener noreferrer"
               >
                 View GitHub Releases
-              </PeachPillButton>
+              </PillButton>
             </div>
           </div>
         </motion.div>

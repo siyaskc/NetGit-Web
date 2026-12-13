@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   title:
     "NetGit v5.2.2 — 360° Windows & Linux Network & Endpoint Security Workstation",
   description:
-    "Turn Network Chaos Into Instant Clarity. Matte Charcoal & Electric Violet skeuomorphic workstation featuring background Endpoint Security suites, interactive bottom-rail AI assistant bot, structural pictorial SVG topology, Watch throughput telemetry, and dark-and-violet interactive PDF reports.",
+    "Offline, read-only Layer 1–7 network diagnostics and endpoint security auditing for Windows 10/11 and Linux x86_64. Diagnose root causes in seconds with background EndpointCheck suites, network topology mapping, throughput telemetry, and anonymized PDF reports.",
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -43,14 +43,14 @@ export const metadata: Metadata = {
     "Windows Network Diagnostics",
     "Linux Network Diagnostics",
     "Endpoint Security Suite",
-    "Structural Network Topology",
-    "AI Network Troubleshooting Assistant",
+    "Network Topology Mapping",
+    "Offline AI Root-Cause Diagnostics",
     "SHA-256 Verified Diagnostics",
   ],
   openGraph: {
     title: "NetGit v5.2.2 — Turn Network Chaos Into Instant Clarity",
     description:
-      "Windows 10/11 & Linux x86_64. Background EndpointCheck suite, interactive AI Violet Bot, structural pictorial topology, Watch Mbps telemetry, and clickable dark-and-violet PDF reports.",
+      "Windows 10/11 & Linux x86_64. Read-only Layer 1–7 network diagnostics, background EndpointCheck security auditing, network topology mapping, live throughput telemetry, and anonymized PDF reports.",
     url: "https://net-git.pages.dev",
     type: "website",
   },

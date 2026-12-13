@@ -30,7 +30,7 @@ export function DemoEmbedSection() {
             <strong className="text-white">IT Support</strong>,{" "}
             <strong className="text-white">Network Engineer</strong>, and{" "}
             <strong className="text-white">Security Audit</strong> profiles,
-            test the bottom-rail AI Violet Bot greeting, and resize text with{" "}
+            test the bottom-rail AI Assistant greeting, and resize text with{" "}
             <code className="font-mono text-sm text-[#C084FC]">A− / A+</code>.
           </p>
         </motion.div>

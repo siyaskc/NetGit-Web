@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useLatestRelease } from "@/components/ReleaseProvider";
 import { NetGitLogoSvg } from "@/components/ui/NetGitLogoSvg";
-import { PeachPillButton } from "@/components/ui/PeachPillButton";
+import { PillButton } from "@/components/ui/PillButton";
 
 const NAV_LINKS = [
   { label: "Engine", href: "#engine" },
@@ -68,7 +68,7 @@ export function Navbar() {
           {/* Right: Pill CTA + Mobile Hamburger */}
           <div className="flex shrink-0 items-center gap-2">
             <div className="hidden md:block">
-              <PeachPillButton
+              <PillButton
                 size="sm"
                 variant="primary"
                 icon="download"
@@ -76,7 +76,7 @@ export function Navbar() {
                 ariaLabel={`Download ${release.installerName}`}
               >
                 Download .exe
-              </PeachPillButton>
+              </PillButton>
             </div>
 
             <button
@@ -119,7 +119,7 @@ export function Navbar() {
               </div>
 
               <div className="mt-3 border-t border-white/10 pt-3 md:hidden">
-                <PeachPillButton
+                <PillButton
                   size="md"
                   variant="primary"
                   icon="download"
@@ -130,7 +130,7 @@ export function Navbar() {
                   }}
                 >
                   Download {release.installerName}
-                </PeachPillButton>
+                </PillButton>
               </div>
             </motion.div>
           )}

@@ -14,7 +14,7 @@ import {
   TerminalSquare,
 } from "lucide-react";
 import { useLatestRelease } from "@/components/ReleaseProvider";
-import { PeachPillButton } from "@/components/ui/PeachPillButton";
+import { PillButton } from "@/components/ui/PillButton";
 import { DEVELOPER_PORTFOLIO_URL, GITHUB_RELEASES_URL } from "@/lib/release";
 
 const HERO_DIAGNOSTIC_HIGHLIGHTS = [
@@ -35,7 +35,7 @@ const HERO_DIAGNOSTIC_HIGHLIGHTS = [
   },
   {
     icon: Activity,
-    label: "Watch Mbps & Violet PDF",
+    label: "Watch Telemetry & PDFs",
     detail: "Throughput stats + clickable PDFs",
   },
 ];
@@ -84,8 +84,8 @@ export function HeroSection() {
           className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#8E92A4] sm:text-xl sm:leading-relaxed"
         >
           Diagnose Layer 1–7 failures, inspect endpoint posture in the
-          background, map structural SVG topologies, and monitor Watch throughput
-          metrics—all from a 100% read-only matte charcoal workstation.
+          background, map structural network topologies, and monitor Watch
+          throughput metrics—all from a 100% read-only desktop workstation.
         </motion.p>
 
         {/* Dual Pill CTAs */}
@@ -95,7 +95,7 @@ export function HeroSection() {
           transition={{ duration: 0.45, delay: 0.15, ease: "easeOut" }}
           className="mt-9 flex flex-wrap items-center justify-center gap-3.5"
         >
-          <PeachPillButton
+          <PillButton
             size="lg"
             variant="primary"
             icon="download"
@@ -103,16 +103,16 @@ export function HeroSection() {
             ariaLabel={`Download ${release.installerName}`}
           >
             Download NetGit (.exe)
-          </PeachPillButton>
+          </PillButton>
 
-          <PeachPillButton
+          <PillButton
             size="lg"
             variant="glass"
             icon="arrow-up-right"
             href="#demo"
           >
             Launch Interactive Demo
-          </PeachPillButton>
+          </PillButton>
         </motion.div>
 
         {/* Skeuomorphic Recessed Download & Integrity Capsule */}

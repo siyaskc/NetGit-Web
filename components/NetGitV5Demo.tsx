@@ -65,7 +65,7 @@ const DEMO_PROFILES: Record<ProfileId, DemoProfile> = {
     id: "it-support",
     label: "IT Support",
     totalChecks: 23,
-    hostBadge: "SIYAZ · Wi-Fi (192.168.29.137)",
+    hostBadge: "WS-SAMPLE-01 · Wi-Fi (198.51.100.42)",
     stages: [
       {
         pct: 0,
@@ -131,7 +131,7 @@ const DEMO_PROFILES: Record<ProfileId, DemoProfile> = {
         layer: "L3",
         deviceRole: "router",
         title: "IP, DHCP & Gateway Reachability",
-        summary: "Router 192.168.29.1 responding cleanly",
+        summary: "Router 198.51.100.1 responding cleanly",
         detail:
           "DHCP lease active for 22h; ARP neighbor table matches gateway MAC cleanly.",
         ms: "3.8 ms",
@@ -154,7 +154,7 @@ const DEMO_PROFILES: Record<ProfileId, DemoProfile> = {
         layer: "L4–7",
         deviceRole: "server",
         title: "DNS vs Raw TCP Split Test",
-        summary: "Raw TCP 1.1.1.1:443 OK; resolver 10.20.0.53 timed out",
+        summary: "Raw TCP 1.1.1.1:443 OK; resolver 10.10.20.53 timed out",
         detail:
           "External IP routing works; corporate fallback DNS resolver failed UDP/53 query.",
         ms: "2004 ms",
@@ -167,7 +167,7 @@ const DEMO_PROFILES: Record<ProfileId, DemoProfile> = {
         title: "Windows Hosts & WinHTTP Proxy",
         summary: "Direct egress active · Clean hosts file",
         detail:
-          "Verified zero hijacked hosts entries or broken localhost proxy overrides.",
+          "Verified zero hijacked hosts entries or unexpected loopback proxy overrides.",
         ms: "0.9 ms",
         status: "PASS",
         revealAtPct: 100,
@@ -176,7 +176,7 @@ const DEMO_PROFILES: Record<ProfileId, DemoProfile> = {
     aiSummaryTitle:
       "Primary Internal DNS Timeout (Raw Internet Connectivity Intact)",
     aiSummaryDetail:
-      "Layers 1–3 routing and raw TCP/443 egress succeeded. App timeouts originate strictly from primary DNS 10.20.0.53.",
+      "Layers 1–3 routing and raw TCP/443 egress succeeded. App timeouts originate strictly from primary DNS 10.10.20.53.",
     mutedCount: 4,
     fixCommand:
       'netsh interface ip set dns name="Wi-Fi" static 1.1.1.1 && ipconfig /flushdns',
@@ -185,7 +185,7 @@ const DEMO_PROFILES: Record<ProfileId, DemoProfile> = {
     id: "network-engineer",
     label: "Network Engineer",
     totalChecks: 25,
-    hostBadge: "NET-VLAN29 · Pictorial Topology Sample",
+    hostBadge: "NET-VLAN10 · Pictorial Topology Sample",
     stages: [
       {
         pct: 0,
@@ -586,7 +586,7 @@ export function NetGitV5Demo() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#141519] p-2.5 text-[#F3F4F6] sm:p-5">
-      {/* Matte Charcoal & Electric Violet Skeuomorphic Workstation Frame */}
+      {/* Interactive NetGit v5.2.2 Workstation Frame */}
       <div className="skeuo-card mx-auto w-full max-w-5xl rounded-3xl p-3.5 sm:p-6">
         {/* Top Workstation Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
@@ -831,8 +831,8 @@ export function NetGitV5Demo() {
                     ref={botRef}
                     type="button"
                     onClick={handleBotClick}
-                    title="Click to greet NetGit AI Assistant Bot"
-                    aria-label="NetGit AI Violet Bot"
+                    title="Click to greet NetGit AI Assistant"
+                    aria-label="NetGit AI Assistant"
                     className={`skeuo-well inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl ${
                       prefersReducedMotion ? "" : "bot-float"
                     }`}
@@ -1098,7 +1098,7 @@ export function NetGitV5Demo() {
                 Sample Simulation Only — Not scanning your live OS or network.
               </span>
               <span className="font-mono text-[10px] text-[#C084FC]">
-                NetGit v5.2.2 Charcoal &amp; Violet Preview
+                NetGit v5.2.2 Interactive Preview
               </span>
             </div>
           </div>

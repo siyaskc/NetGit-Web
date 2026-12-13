@@ -1,5 +1,5 @@
 import { Navbar } from "@/components/Navbar";
-import { GeminiAtmosphere } from "@/components/GeminiAtmosphere";
+import { AmbientBackdrop } from "@/components/AmbientBackdrop";
 import { HeroSection } from "@/components/HeroSection";
 import { EnginePillars } from "@/components/EnginePillars";
 import { DemoEmbedSection } from "@/components/DemoEmbedSection";
@@ -15,7 +15,7 @@ import { ContactModal } from "@/components/ContactModal";
 export default function Home() {
   return (
     <div className="relative flex min-h-screen flex-col bg-transparent text-[#F3F4F6]">
-      <GeminiAtmosphere />
+      <AmbientBackdrop />
       <div className="relative z-10 flex min-h-screen flex-col">
         <Navbar />
         <main className="flex-1">

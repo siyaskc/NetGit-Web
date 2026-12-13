@@ -34,7 +34,7 @@ const SECURITY_CARDS = [
     badge: "SHA256SUMS.txt",
     title: "Verify Download & Safe Upgrades",
     description:
-      "Built-in Verify a download… (sidebar & python cli.py verify) checks installers and netgit-linux-x86_64 with OS-specific PowerShell / sha256sum commands alongside AppMutex upgrades.",
+      "Built-in Verify a download… (sidebar & python cli.py verify) checks installers and netgit-linux-x86_64 with OS-specific PowerShell / sha256sum commands alongside safe in-place upgrades.",
     meta: "Verified against SHA256SUMS.txt",
   },
 ];

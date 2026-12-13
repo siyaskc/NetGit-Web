@@ -102,7 +102,7 @@ export function SupportForm({ onSuccess }: SupportFormProps) {
     if (!accessKey) {
       setStatus("error");
       setFeedback(
-        "Support form is not configured yet (NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY is unset). Please configure it in Cloudflare Pages Environment Variables or open an issue on siyaskc/NetGit."
+        "Support form is currently unavailable. Please open an issue on github.com/siyaskc/NetGit."
       );
       return;
     }

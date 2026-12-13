@@ -203,7 +203,7 @@ export function DownloadModal() {
                         {fileName}
                       </code>{" "}
                       {activeDownload === "installer"
-                        ? "(safely upgrades existing NetGit installs via AppMutex)"
+                        ? "(safely upgrades existing NetGit installs in place)"
                         : "from your downloads folder"}
                       .
                     </p>
@@ -238,7 +238,7 @@ export function DownloadModal() {
                           Run Full 360° Scan
                         </strong>{" "}
                         and inspect root causes with the{" "}
-                        <strong className="text-white">AI Violet Bot</strong>.
+                        <strong className="text-white">AI Assistant</strong>.
                       </span>
                       <CheckCircle2 className="hidden h-4 w-4 shrink-0 text-[#34D399] sm:block" />
                     </div>

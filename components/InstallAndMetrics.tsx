@@ -22,7 +22,7 @@ import {
 } from "@/lib/release";
 
 const METRICS = [
-  { value: "v5.2.2", label: "Matte Charcoal & Violet Workstation" },
+  { value: "v5.2.2", label: "Windows & Linux Release" },
   { value: "65+", label: "Endpoint Security & Net Checks" },
   { value: "100%", label: "Offline & Read-Only By Default" },
 ];
@@ -121,7 +121,7 @@ export function InstallAndMetrics() {
                 {release.installerName}
               </div>
               <p className="mt-2 text-xs text-[#8E92A4]">
-                Upgrades in place cleanly using AppMutex + CloseApplications.
+                Upgrades existing Windows installations cleanly in place.
               </p>
             </div>
             <div className="mt-4 font-mono text-xs font-semibold text-[#C084FC] group-hover:underline">
@@ -247,7 +247,7 @@ export function InstallAndMetrics() {
               </p>
             </div>
             <div className="skeuo-well mt-5 rounded-2xl px-3.5 py-2.5 font-mono text-xs text-[#F3F4F6]">
-              In-place Windows upgrade via AppMutex
+              Safe in-place Windows upgrade
             </div>
           </motion.div>
 

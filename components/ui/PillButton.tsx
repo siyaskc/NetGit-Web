@@ -4,7 +4,7 @@ import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 
-interface PeachPillButtonProps {
+interface PillButtonProps {
   children: React.ReactNode;
   variant?: "primary" | "glass" | "white" | "banner-glass";
   icon?: "arrow-up-right" | "download";
@@ -17,7 +17,7 @@ interface PeachPillButtonProps {
   size?: "sm" | "md" | "lg";
 }
 
-export function PeachPillButton({
+export function PillButton({
   children,
   variant = "primary",
   icon = "arrow-up-right",
@@ -28,7 +28,7 @@ export function PeachPillButton({
   className = "",
   ariaLabel,
   size = "md",
-}: PeachPillButtonProps) {
+}: PillButtonProps) {
   const prefersReducedMotion = useReducedMotion();
 
   const sizeStyles =

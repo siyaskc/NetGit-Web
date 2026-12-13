@@ -29,13 +29,13 @@ const INITIAL_BARS = [
 const NEXT_BARS = [14, 17, 13, 21, 41, 15, 13, 12, 18, 30, 14, 13];
 
 const TOPOLOGY_DEVICES = [
-  { role: "firewall", label: "Edge FW", ip: "192.168.29.1" },
-  { role: "router", label: "Core GW", ip: "10.144.12.1" },
-  { role: "switch", label: "L2 Switch", ip: "192.168.29.2" },
-  { role: "ap", label: "Wi-Fi AP", ip: "192.168.29.4" },
-  { role: "server", label: "Local NAS", ip: "192.168.29.210" },
-  { role: "workstation", label: "SIYAZ PC", ip: "192.168.29.137" },
-  { role: "laptop", label: "SOC Laptop", ip: "192.168.29.104" },
+  { role: "firewall", label: "Edge FW", ip: "198.51.100.1" },
+  { role: "router", label: "Core GW", ip: "10.10.10.1" },
+  { role: "switch", label: "L2 Switch", ip: "198.51.100.2" },
+  { role: "ap", label: "Wi-Fi AP", ip: "198.51.100.4" },
+  { role: "server", label: "File Server", ip: "198.51.100.20" },
+  { role: "workstation", label: "Workstation 01", ip: "198.51.100.42" },
+  { role: "laptop", label: "Analyst Laptop", ip: "198.51.100.64" },
 ] as const;
 
 const SCAN_LAYERS = [
@@ -232,7 +232,7 @@ export function SplitShowcases() {
                 </div>
                 <p className="mt-2 text-sm font-semibold sm:text-base">
                   {aiMode === "offline"
-                    ? "Primary DNS Resolver 10.20.0.53 Unreachable — Raw TCP 1.1.1.1:443 Succeeded"
+                    ? "Primary DNS Resolver 10.10.20.53 Unreachable — Raw TCP 1.1.1.1:443 Succeeded"
                     : "Host [HOST-1] DNS [INTERNAL_IP_1] timed out; raw TCP 1.1.1.1:443 OK. Token & user path masked."}
                 </p>
               </div>
@@ -254,7 +254,7 @@ export function SplitShowcases() {
                     },
                     {
                       layer: "L4–7",
-                      title: "DNS Split Test (10.20.0.53 vs 1.1.1.1)",
+                      title: "DNS Split Test (10.10.20.53 vs 1.1.1.1)",
                       status: "FAIL" as const,
                       ms: "2004 ms",
                     },
@@ -599,9 +599,7 @@ export function SplitShowcases() {
               </li>
               <li className="flex items-center gap-2.5">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A855F7]" />
-                <span>
-                  Supports <code className="font-mono text-xs text-[#C084FC]">NETGIT_NO_EFFECTS=1</code> reduced motion
-                </span>
+                <span>Full reduced-motion accessibility support</span>
               </li>
             </ul>
           </motion.div>
@@ -823,7 +821,7 @@ export function SplitShowcases() {
                 <div className="skeuo-well rounded-2xl border border-[#34D399]/30 p-4">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-mono font-bold text-white">
-                      {anonymizeReport ? "HOST-OK-01" : "FIN-DESK-012"}
+                      {anonymizeReport ? "HOST-OK-01" : "CORP-WS-01"}
                     </span>
                     <span className="pill-pass rounded-full px-2 py-0.5 font-mono text-[10px] font-bold">
                       WORKING
@@ -833,13 +831,13 @@ export function SplitShowcases() {
                     <div>
                       IP:{" "}
                       <span className="font-semibold text-white">
-                        {anonymizeReport ? "10.x.x.42" : "10.20.4.42"}
+                        {anonymizeReport ? "10.x.x.42" : "10.10.10.42"}
                       </span>
                     </div>
                     <div>
                       User Path:{" "}
                       <span className="font-semibold text-white">
-                        {anonymizeReport ? "C:\\Users\\[USER]" : "C:\\Users\\mchen"}
+                        {anonymizeReport ? "C:\\Users\\[USER]" : "C:\\Users\\analyst"}
                       </span>
                     </div>
                     <div>
@@ -854,7 +852,7 @@ export function SplitShowcases() {
                 <div className="skeuo-well rounded-2xl border border-[#FB7185]/30 p-4">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-mono font-bold text-white">
-                      {anonymizeReport ? "HOST-FAIL-02" : "FIN-DESK-094"}
+                      {anonymizeReport ? "HOST-FAIL-02" : "CORP-WS-02"}
                     </span>
                     <span className="pill-fail rounded-full px-2 py-0.5 font-mono text-[10px] font-bold">
                       BROKEN
@@ -864,7 +862,7 @@ export function SplitShowcases() {
                     <div>
                       IP:{" "}
                       <span className="font-semibold text-white">
-                        {anonymizeReport ? "192.168.x.88" : "192.168.99.88"}
+                        {anonymizeReport ? "10.x.x.88" : "10.10.99.88"}
                       </span>
                     </div>
                     <div>
@@ -886,7 +884,7 @@ export function SplitShowcases() {
               <div className="skeuo-well mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white">
                   <FileText className="h-4 w-4 text-[#A855F7]" />
-                  Dark &amp; Violet Quick-Jump Export:
+                  Quick-Jump PDF Export:
                 </span>
                 <div className="flex flex-wrap gap-2">
                   <span className="pill-violet rounded-full px-3 py-1 font-mono text-[11px] font-semibold">
@@ -912,16 +910,15 @@ export function SplitShowcases() {
           >
             <span className="skeuo-well inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium tracking-wide text-[#C084FC]">
               <FileText className="h-3.5 w-3.5 text-[#A855F7]" />
-              UI-Styled Interactive PDFs &amp; Diff
+              Interactive Executive PDFs &amp; Diff
             </span>
             <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl">
-              Dark-Violet Executive PDF Reports &amp; Diff
+              Executive PDF Reports &amp; Host Diff
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#8E92A4]">
-              Export redesigned matte-charcoal &amp; electric-violet PDF
-              executive reports with clickable quick-jump sections directly from
-              scans—while default anonymization scrubs PII, tokens, emails, and
-              paths unless you pass{" "}
+              Export executive PDF reports with clickable quick-jump sections
+              directly from scans—while default anonymization scrubs PII,
+              tokens, emails, and paths unless you pass{" "}
               <code className="rounded bg-[#121318] px-1.5 py-0.5 font-mono text-xs font-semibold text-[#C084FC]">
                 --no-anonymize
               </code>
