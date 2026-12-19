@@ -2,40 +2,40 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { EyeOff, KeyRound, ShieldAlert, CheckCheck } from "lucide-react";
+import { CheckCheck, EyeOff, KeyRound, ShieldAlert } from "lucide-react";
 
 const SECURITY_CARDS = [
   {
     icon: ShieldAlert,
-    badge: "EndpointCheck.ps1 & Linux",
-    title: "Background Endpoint Security Suite",
+    badge: "asInvoker · Optional UAC",
+    title: "Standard-User Safe With On-Demand Elevation",
     description:
-      "Runs 65 Windows posture checks (EndpointCheck.ps1) and 66 Linux checks (EndpointCheck_Linux.py) asynchronously in the background—presenting detailed risk PoCs in a dedicated window.",
-    meta: "Zero UI blocking during deep audits",
-  },
-  {
-    icon: KeyRound,
-    badge: "DPAPI & 0600 · Masked AI",
-    title: "Encrypted Keys & Masked BYOK Prompts",
-    description:
-      "Stores BYOK AI, VirusTotal, AbuseIPDB, and Supabase keys locally with endpoint-change key guards and two-step peer confirmation before external lookups fire.",
-    meta: "Preview exact redacted prompts first",
+      "Launches cleanly as a standard Windows user without forced admin prompts. Deep Endpoint Security checks (EndpointCheck.ps1 / EndpointCheck_Linux.py) and privileged Nmap or Wireshark actions elevate only on demand—and log clear skipped-check reasons whenever elevation is declined.",
+    meta: "Zero forced administrator prompts",
   },
   {
     icon: EyeOff,
-    badge: "Default ON",
-    title: "Automatic Export Anonymization",
+    badge: "Privacy Guard: Default ON",
+    title: "Anonymized Exports & Outbound AI Requests",
     description:
-      "Every PDF, HTML, TXT, and JSON export masks internal IPs, hostnames, emails, tokens, webhooks, and path usernames automatically (use --no-anonymize only to opt out).",
+      "Privacy Guard automatically scrubs internal IPs, peer hostnames, usernames, API tokens, webhooks, and email addresses across every XML, HTML, PDF, TXT, JSON export and outbound AI query (opt out explicitly with --no-anonymize).",
     meta: "Opt-out flag: --no-anonymize",
   },
   {
-    icon: CheckCheck,
-    badge: "SHA256SUMS.txt",
-    title: "Verify Download & Safe Upgrades",
+    icon: KeyRound,
+    badge: "DPAPI & 0600 Storage",
+    title: "Encrypted BYOK & Threat Lookup Storage",
     description:
-      "Built-in Verify a download… (sidebar & python cli.py verify) checks installers and netgit-linux-x86_64 with OS-specific PowerShell / sha256sum commands alongside safe in-place upgrades.",
-    meta: "Verified against SHA256SUMS.txt",
+      "Encrypts local keys for VirusTotal, AbuseIPDB, Slack/Teams webhooks, and optional AI providers via Windows DPAPI or Linux 0600 permissions, with endpoint-change key guards and preview prompts before dispatch.",
+    meta: "Preview exact redacted prompts first",
+  },
+  {
+    icon: CheckCheck,
+    badge: "Windows + Linux Parity",
+    title: "Verified Checksums & Browser GUI Fallback",
+    description:
+      "Every installer, portable binary, and Linux x86_64 release is signed with SHA256SUMS.txt and verifiable via GUI or python cli.py verify, with identical localhost browser GUI fallback on Linux systems.",
+    meta: "SHA256SUMS.txt + WinGet siyaskc.NetGit",
   },
 ];
 
@@ -53,19 +53,17 @@ export function SecurityBento() {
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="mx-auto max-w-3xl text-center"
         >
-          <span className="skeuo-well inline-flex items-center rounded-full px-3.5 py-1 text-xs font-medium tracking-wide text-[#C084FC]">
-            Endpoint &amp; Network Trust Architecture
+          <span className="surface-well inline-flex items-center rounded-full px-3.5 py-1 text-xs font-medium tracking-wide text-[#C084FC]">
+            Least-Privilege &amp; Privacy Guard Architecture
           </span>
           <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-white sm:text-5xl">
-            Hardened by default, everywhere.
+            Read-only by default, hardened everywhere.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#8E92A4] sm:text-lg">
-            Combines the 65+ check Background Endpoint Security suite with
-            validated{" "}
-            <code className="font-mono text-sm text-[#C084FC]">
-              smb_host / rdp_host
-            </code>{" "}
-            probes, private capture folders, and default export anonymization.
+            Combines <code className="font-mono text-sm text-[#C084FC]">asInvoker</code>{" "}
+            standard-user execution and transparent Endpoint Security skipped-check
+            reporting with Privacy Guard redaction across XML, HTML, PDF, and AI
+            workflows.
           </p>
         </motion.div>
 
@@ -84,14 +82,14 @@ export function SecurityBento() {
                   ease: "easeOut",
                 }}
                 whileHover={{ y: -4, transition: { duration: 0.18 } }}
-                className="skeuo-card skeuo-interactive flex h-full flex-col justify-between rounded-[22px] p-7 sm:p-8"
+                className="surface-card surface-interactive flex h-full flex-col justify-between rounded-[22px] p-7 sm:p-8"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="skeuo-well inline-flex h-12 w-12 items-center justify-center rounded-2xl text-[#C084FC]">
+                    <span className="surface-well inline-flex h-12 w-12 items-center justify-center rounded-2xl text-[#C084FC]">
                       <Icon className="h-5 w-5" />
                     </span>
-                    <span className="skeuo-well rounded-full px-3 py-1 font-mono text-[11px] font-medium text-[#8E92A4]">
+                    <span className="surface-well rounded-full px-3 py-1 font-mono text-[11px] font-medium text-[#8E92A4]">
                       {card.badge}
                     </span>
                   </div>

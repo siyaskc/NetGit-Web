@@ -15,7 +15,7 @@ export function NetGitLogoSvg({
 }: NetGitLogoSvgProps) {
   const uid = useId().replace(/:/g, "");
   const beamId = `ng-beam-${uid}`;
-  const violetNodeId = `ng-violet-${uid}`;
+  const accentNodeId = `ng-accent-${uid}`;
   const softNodeId = `ng-soft-${uid}`;
 
   return (
@@ -42,7 +42,7 @@ export function NetGitLogoSvg({
           <stop offset="100%" stopColor="#C084FC" />
         </linearGradient>
 
-        <radialGradient id={violetNodeId} cx="35%" cy="30%" r="70%">
+        <radialGradient id={accentNodeId} cx="35%" cy="30%" r="70%">
           <stop offset="0%" stopColor="#D8B4FE" />
           <stop offset="50%" stopColor="#8B5CF6" />
           <stop offset="100%" stopColor="#6D28D9" />
@@ -108,7 +108,7 @@ export function NetGitLogoSvg({
         cx="23"
         cy="10.5"
         r="5.2"
-        fill={`url(#${violetNodeId})`}
+        fill={`url(#${accentNodeId})`}
         stroke="#FFFFFF"
         strokeWidth="1.5"
       />
@@ -128,7 +128,7 @@ export function NetGitLogoSvg({
         cx="34"
         cy="28.5"
         r="5"
-        fill={`url(#${violetNodeId})`}
+        fill={`url(#${accentNodeId})`}
         stroke="#E9D5FF"
         strokeWidth="1.5"
       />

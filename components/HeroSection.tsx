@@ -3,40 +3,44 @@
 import React from "react";
 import { motion } from "framer-motion";
 import {
-  Activity,
-  Bot,
   CheckCircle2,
   FileCode2,
+  Languages,
+  Layers,
   Network,
-  ShieldAlert,
+  PackageCheck,
   ShieldCheck,
   Sparkles,
   TerminalSquare,
 } from "lucide-react";
 import { useLatestRelease } from "@/components/ReleaseProvider";
 import { PillButton } from "@/components/ui/PillButton";
-import { DEVELOPER_PORTFOLIO_URL, GITHUB_RELEASES_URL } from "@/lib/release";
+import {
+  DEVELOPER_PORTFOLIO_URL,
+  GITHUB_RELEASES_URL,
+  WINGET_PACKAGE_ID,
+} from "@/lib/release";
 
 const HERO_DIAGNOSTIC_HIGHLIGHTS = [
   {
-    icon: ShieldAlert,
-    label: "Background Endpoint Suite",
-    detail: "Win .ps1 & Linux 66-check window",
+    icon: ShieldCheck,
+    label: "asInvoker Standard Launch",
+    detail: "No forced UAC · On-demand elevation",
   },
   {
-    icon: Bot,
-    label: "Interactive AI Rail Bot",
-    detail: "Tracks cursor, waves & masks PII",
+    icon: Layers,
+    label: "11 Modules · 23 Core Checks",
+    detail: "4 categories ready + IT ticket prep",
   },
   {
     icon: Network,
-    label: "Pictorial SVG Topology",
-    detail: "Classifies router, firewall & switch",
+    label: "netdiscover Topology Map",
+    detail: "Peer hostnames & This Device marker",
   },
   {
-    icon: Activity,
-    label: "Watch Telemetry & PDFs",
-    detail: "Throughput stats + clickable PDFs",
+    icon: Languages,
+    label: "Bilingual AI (EN / മലയാളം)",
+    detail: "Live context & redacted IT tickets",
   },
 ];
 
@@ -49,21 +53,21 @@ export function HeroSection() {
       className="relative flex min-h-[88vh] items-center justify-center overflow-hidden px-4 pt-32 pb-20 sm:px-6 sm:pt-36 sm:pb-24"
     >
       <div className="relative z-10 mx-auto w-full max-w-4xl text-center">
-        {/* Eyebrow Pill */}
+        {/* Release Capability Badge */}
         <motion.div
           initial={{ opacity: 0.9, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: "easeOut" }}
-          className="skeuo-well inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-[#C084FC] sm:text-sm"
+          className="surface-well inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-[#C084FC] sm:text-sm"
         >
           <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#A855F7]" />
           <span>
-            NetGit {release.version} · Endpoint Security Suite &amp; AI Assistant
-            · Windows &amp; Linux
+            NetGit {release.version} · Standard-User Launch (asInvoker) ·
+            Windows &amp; Linux
           </span>
         </motion.div>
 
-        {/* Focused Editorial Headline */}
+        {/* Headline */}
         <motion.h1
           initial={{ opacity: 0.9, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -83,12 +87,15 @@ export function HeroSection() {
           transition={{ duration: 0.45, delay: 0.1, ease: "easeOut" }}
           className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#8E92A4] sm:text-xl sm:leading-relaxed"
         >
-          Diagnose Layer 1–7 failures, inspect endpoint posture in the
-          background, map structural network topologies, and monitor Watch
-          throughput metrics—all from a 100% read-only desktop workstation.
+          Resolve host/adapter/DNS context on startup, inspect subnet peers with{" "}
+          <code className="font-mono text-sm text-[#C084FC]">netdiscover</code>,
+          query a bilingual{" "}
+          <strong className="text-white">EN / മലയാളം</strong> AI Assistant, and
+          export redacted XML, HTML, or PDF reports—with optional UAC elevation
+          for deep endpoint security, Nmap, and Wireshark/TShark tools.
         </motion.p>
 
-        {/* Dual Pill CTAs */}
+        {/* Primary Action Buttons */}
         <motion.div
           initial={{ opacity: 0.9, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -102,7 +109,7 @@ export function HeroSection() {
             onClick={() => triggerDownload("installer")}
             ariaLabel={`Download ${release.installerName}`}
           >
-            Download NetGit (.exe)
+            Download NetGit ({release.version})
           </PillButton>
 
           <PillButton
@@ -111,16 +118,16 @@ export function HeroSection() {
             icon="arrow-up-right"
             href="#demo"
           >
-            Launch Interactive Demo
+            Explore Interactive Simulation
           </PillButton>
         </motion.div>
 
-        {/* Skeuomorphic Recessed Download & Integrity Capsule */}
+        {/* Distribution & Verification Summary Strip */}
         <motion.div
           initial={{ opacity: 0.9, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.2, ease: "easeOut" }}
-          className="skeuo-well mx-auto mt-8 inline-flex max-w-full flex-wrap items-center justify-center gap-x-3.5 gap-y-2 rounded-3xl px-5 py-2.5 text-xs text-[#8E92A4] sm:rounded-full"
+          className="surface-well mx-auto mt-8 inline-flex max-w-full flex-wrap items-center justify-center gap-x-3.5 gap-y-2 rounded-3xl px-5 py-2.5 text-xs text-[#8E92A4] sm:rounded-full"
         >
           <a
             href={GITHUB_RELEASES_URL}
@@ -153,6 +160,14 @@ export function HeroSection() {
           </button>
           <span className="text-[#626678]">·</span>
           <a
+            href="#install"
+            className="inline-flex items-center gap-1 font-medium text-[#F3F4F6] hover:text-[#C084FC]"
+          >
+            <PackageCheck className="h-3.5 w-3.5 text-[#34D399]" />
+            <span>WinGet ({WINGET_PACKAGE_ID})</span>
+          </a>
+          <span className="text-[#626678]">·</span>
+          <a
             href={release.checksumUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -161,16 +176,9 @@ export function HeroSection() {
             <ShieldCheck className="h-3.5 w-3.5 text-[#A855F7]" />
             <span>SHA-256 Verified</span>
           </a>
-          <span className="text-[#626678]">·</span>
-          <a
-            href="#install"
-            className="font-medium text-[#F3F4F6] hover:text-[#C084FC]"
-          >
-            SmartScreen &amp; Kali Guide
-          </a>
         </motion.div>
 
-        {/* Tactile Skeuomorphic Capability Tiles */}
+        {/* Core Feature Highlights */}
         <motion.div
           initial={{ opacity: 0.9, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -182,9 +190,9 @@ export function HeroSection() {
             return (
               <div
                 key={item.label}
-                className="skeuo-card skeuo-interactive rounded-2xl p-4"
+                className="surface-card surface-interactive rounded-2xl p-4"
               >
-                <span className="skeuo-well inline-flex h-9 w-9 items-center justify-center rounded-xl text-[#C084FC]">
+                <span className="surface-well inline-flex h-9 w-9 items-center justify-center rounded-xl text-[#C084FC]">
                   <Icon className="h-4 w-4" />
                 </span>
                 <div className="mt-2.5 text-xs font-bold text-white sm:text-sm">
@@ -198,7 +206,7 @@ export function HeroSection() {
           })}
         </motion.div>
 
-        {/* Creator Attribution */}
+        {/* Maintainer Attribution */}
         <motion.p
           initial={{ opacity: 0.9 }}
           animate={{ opacity: 1 }}

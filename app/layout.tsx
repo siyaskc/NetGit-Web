@@ -23,9 +23,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://net-git.pages.dev"),
   title:
-    "NetGit v5.2.2 — 360° Windows & Linux Network & Endpoint Security Workstation",
+    "NetGit v5.2.7 — 360° Windows & Linux Network & Endpoint Security Workstation",
   description:
-    "Offline, read-only Layer 1–7 network diagnostics and endpoint security auditing for Windows 10/11 and Linux x86_64. Diagnose root causes in seconds with background EndpointCheck suites, network topology mapping, throughput telemetry, and anonymized PDF reports.",
+    "Read-only Windows (asInvoker) and Linux network diagnostics, netdiscover topology mapping, Endpoint Security auditing, bilingual AI Assistant (EN / മലയാളം), Nmap & Wireshark tools, and XML/HTML/PDF reports with Privacy Guard default anonymization.",
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -39,18 +39,19 @@ export const metadata: Metadata = {
   creator: "Siyas (siyaskc)",
   keywords: [
     "NetGit",
-    "NetGit v5.2.2",
+    "NetGit v5.2.7",
     "Windows Network Diagnostics",
     "Linux Network Diagnostics",
-    "Endpoint Security Suite",
-    "Network Topology Mapping",
-    "Offline AI Root-Cause Diagnostics",
+    "netdiscover Topology Map",
+    "Endpoint Security Audit",
+    "XML HTML PDF Network Reports",
     "SHA-256 Verified Diagnostics",
+    "WinGet siyaskc.NetGit",
   ],
   openGraph: {
-    title: "NetGit v5.2.2 — Turn Network Chaos Into Instant Clarity",
+    title: "NetGit v5.2.7 — Turn Network Chaos Into Instant Clarity",
     description:
-      "Windows 10/11 & Linux x86_64. Read-only Layer 1–7 network diagnostics, background EndpointCheck security auditing, network topology mapping, live throughput telemetry, and anonymized PDF reports.",
+      "Standard-user Windows & Linux launch with optional UAC elevation, fast host discovery, netdiscover peer topology, bilingual EN/Malayalam AI Assistant, Nmap/TShark integration, and XML/HTML/PDF exports.",
     url: "https://net-git.pages.dev",
     type: "website",
   },

@@ -18,20 +18,22 @@ export function DemoEmbedSection() {
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="mx-auto max-w-3xl text-center"
         >
-          <span className="skeuo-well inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium tracking-wide text-[#C084FC]">
+          <span className="surface-well inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium tracking-wide text-[#C084FC]">
             <MonitorPlay className="h-3.5 w-3.5 text-[#A855F7]" />
-            Interactive Workstation Preview
+            Interactive Sample Simulation
           </span>
           <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-white sm:text-5xl">
-            Try the v5.2.2 Workstation live.
+            Explore the v5.2.7 Workstation.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#8E92A4] sm:text-lg">
-            Switch between{" "}
-            <strong className="text-white">IT Support</strong>,{" "}
-            <strong className="text-white">Network Engineer</strong>, and{" "}
-            <strong className="text-white">Security Audit</strong> profiles,
-            test the bottom-rail AI Assistant greeting, and resize text with{" "}
-            <code className="font-mono text-sm text-[#C084FC]">A− / A+</code>.
+            Test fast host discovery with confirmed{" "}
+            <strong className="text-white">Refresh from the start</strong>,
+            inspect <strong className="text-white">11 modules / 23 checks</strong>{" "}
+            across all 4 categories, explore{" "}
+            <code className="font-mono text-sm text-[#C084FC]">netdiscover</code>{" "}
+            peer mapping with <strong className="text-white">This Device</strong>,
+            and switch the AI Assistant between{" "}
+            <strong className="text-white">EN / മലയാളം</strong>.
           </p>
         </motion.div>
 
@@ -40,9 +42,8 @@ export function DemoEmbedSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
-          className="skeuo-card mt-10 overflow-hidden rounded-[2rem] p-2.5 sm:p-4"
+          className="surface-card mt-10 overflow-hidden rounded-[2rem] p-2.5 sm:p-4"
         >
-          {/* Window Chrome Header + Full-Screen / Blocked-Frame Fallback Link */}
           <div className="flex flex-wrap items-center justify-between gap-3 px-2 pb-3 pt-1">
             <div className="flex items-center gap-2.5">
               <div
@@ -55,7 +56,7 @@ export function DemoEmbedSection() {
               </div>
               <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#F3F4F6]">
                 <ShieldCheck className="h-3.5 w-3.5 text-[#A855F7]" />
-                NetGit v5.2.2 Interactive Demo · Sample Simulation Only
+                NetGit v5.2.7 Simulation · Offline Sample Telemetry Only
               </span>
             </div>
 
@@ -63,27 +64,27 @@ export function DemoEmbedSection() {
               href="/demo"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-skeuo inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#C084FC]"
+              className="btn-surface inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#C084FC]"
             >
               <span>Open Full-Screen (/demo)</span>
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
 
-          <div className="skeuo-well overflow-hidden rounded-[1.45rem] bg-[#141519]">
+          <div className="surface-well overflow-hidden rounded-[1.45rem] bg-[#141519]">
             <iframe
               src="/demo"
-              title="NetGit v5.2.2 Interactive Workstation Demo (Sample Simulation)"
+              title="NetGit v5.2.7 Interactive Workstation Simulation"
               loading="lazy"
               referrerPolicy="no-referrer"
-              className="h-[880px] w-full border-0 bg-[#141519] sm:h-[780px] lg:h-[700px]"
+              className="h-[880px] w-full border-0 bg-[#141519] sm:h-[780px] lg:h-[720px]"
             />
           </div>
 
           <p className="mt-3 px-2 text-center text-xs text-[#8E92A4]">
-            Interactive sample simulation running offline sample data (no live OS
-            or network scanning in browser). If your browser blocks embedded
-            frames,{" "}
+            Interactive sample simulation running offline sample data (zero live
+            OS or network scanning inside your browser). If embedded frames are
+            blocked,{" "}
             <a
               href="/demo"
               target="_blank"

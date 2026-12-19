@@ -18,7 +18,7 @@ const STRICT_EMAIL_REGEX =
   /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 
 const INPUT_CLASS =
-  "skeuo-input mt-1.5 rounded-2xl px-4 py-2.5 text-sm text-white";
+  "surface-input mt-1.5 rounded-2xl px-4 py-2.5 text-sm text-white";
 
 export function SupportForm({ onSuccess }: SupportFormProps) {
   const uid = useId();
@@ -278,7 +278,7 @@ export function SupportForm({ onSuccess }: SupportFormProps) {
       <button
         type="submit"
         disabled={status === "submitting" || cooldownLeft > 0}
-        className="btn-violet inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+        className="btn-accent inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === "submitting" ? (
           <>

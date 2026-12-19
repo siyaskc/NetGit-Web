@@ -8,10 +8,11 @@ import { NetGitLogoSvg } from "@/components/ui/NetGitLogoSvg";
 import { PillButton } from "@/components/ui/PillButton";
 
 const NAV_LINKS = [
-  { label: "Engine", href: "#engine" },
-  { label: "Demo", href: "#demo" },
-  { label: "Features", href: "#features" },
+  { label: "Capabilities", href: "#engine" },
+  { label: "Simulation", href: "#demo" },
+  { label: "Deep Dive", href: "#features" },
   { label: "Security", href: "#security" },
+  { label: "Downloads", href: "#install" },
   { label: "Support", href: "#contact" },
 ];
 
@@ -33,39 +34,39 @@ export function Navbar() {
         <nav
           aria-label="Primary Navigation"
           className={`flex items-center justify-between gap-3 rounded-full px-3.5 py-2 transition-all duration-300 sm:px-4 ${
-            scrolled ? "skeuo-strong" : "skeuo-card"
+            scrolled ? "surface-strong" : "surface-card"
           }`}
         >
-          {/* Left: 3-Dot Violet Network Mark + NetGit + Version Chip */}
+          {/* Brand Logo + Wordmark + Version Badge */}
           <a
-            href="#"
+            href="#top"
             className="flex shrink-0 items-center gap-2.5 pl-1 focus:outline-none"
           >
-            <span className="skeuo-well inline-flex h-9 w-9 items-center justify-center rounded-xl p-1">
+            <span className="surface-well inline-flex h-9 w-9 items-center justify-center rounded-xl p-1">
               <NetGitLogoSvg size={28} animated />
             </span>
             <span className="font-[family-name:var(--font-outfit)] text-lg font-bold tracking-tight text-white">
               NetGit
             </span>
-            <span className="pill-violet rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold">
+            <span className="pill-accent rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold">
               {release.version}
             </span>
           </a>
 
-          {/* Center: Smooth Navigation Links */}
+          {/* Navigation Links */}
           <div className="hidden items-center gap-1 lg:flex">
             {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="rounded-full px-4 py-1.5 text-sm font-medium text-[#8E92A4] transition-all hover:bg-[#121318] hover:text-white hover:shadow-[inset_2px_2px_6px_rgba(0,0,0,0.75)]"
+                className="rounded-full px-3.5 py-1.5 text-sm font-medium text-[#8E92A4] transition-all hover:bg-[#121318] hover:text-white hover:shadow-[inset_2px_2px_6px_rgba(0,0,0,0.75)]"
               >
                 {item.label}
               </a>
             ))}
           </div>
 
-          {/* Right: Pill CTA + Mobile Hamburger */}
+          {/* Primary Download CTA + Mobile Toggle */}
           <div className="flex shrink-0 items-center gap-2">
             <div className="hidden md:block">
               <PillButton
@@ -84,7 +85,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
               aria-expanded={mobileOpen}
-              className="btn-skeuo inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-white lg:hidden"
+              className="btn-surface inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-white lg:hidden"
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" />
@@ -95,7 +96,7 @@ export function Navbar() {
           </div>
         </nav>
 
-        {/* Mobile / Tablet Skeuomorphic Drawer */}
+        {/* Mobile Navigation Menu */}
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
@@ -103,7 +104,7 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.2 }}
-              className="skeuo-strong mt-2 rounded-3xl p-4 lg:hidden"
+              className="surface-strong mt-2 rounded-3xl p-4 lg:hidden"
             >
               <div className="flex flex-col gap-1">
                 {NAV_LINKS.map((item) => (

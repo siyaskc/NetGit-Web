@@ -25,18 +25,18 @@ export function LaunchBanner() {
           />
 
           <div className="relative z-10 mx-auto max-w-2xl">
-            <span className="pill-violet inline-flex items-center rounded-full px-3.5 py-1 text-xs font-medium tracking-wide">
-              {release.version} · Windows 10/11 &amp; Linux (x86_64) · 100%
-              Read-Only
+            <span className="pill-accent inline-flex items-center rounded-full px-3.5 py-1 text-xs font-medium tracking-wide">
+              {release.version} · asInvoker Safe · Windows, Linux &amp; WinGet
             </span>
 
             <h2 className="mt-5 text-3xl font-bold tracking-[-0.025em] text-white sm:text-5xl">
               Diagnose faster with NetGit.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#E9D5FF]/90 sm:text-lg">
-              Background Endpoint Security suite, structural network topology,
-              Watch throughput telemetry, and interactive PDF reports across
-              Windows &amp; Linux.
+              11-module 360° network diagnostics,{" "}
+              <code className="font-mono text-sm">netdiscover</code> peer
+              topology, bilingual EN / മലയാളം AI guidance, Nmap &amp; Wireshark
+              tools, and Privacy Guard XML / HTML / PDF reports.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
@@ -47,7 +47,7 @@ export function LaunchBanner() {
                 onClick={() => triggerDownload("installer")}
                 ariaLabel={`Download ${release.installerName}`}
               >
-                Download NetGit (.exe)
+                Download NetGit ({release.version})
               </PillButton>
 
               <PillButton
@@ -58,7 +58,7 @@ export function LaunchBanner() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                View GitHub Releases
+                Release {release.version} Notes
               </PillButton>
             </div>
           </div>

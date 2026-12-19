@@ -50,7 +50,7 @@ export function ContactModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 10 }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
-            className="skeuo-strong relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl"
+            className="surface-strong relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl"
           >
             <div className="flex items-start justify-between gap-4 border-b border-white/10 px-6 py-5">
               <div>
@@ -70,7 +70,7 @@ export function ContactModal() {
                 type="button"
                 onClick={closeContact}
                 aria-label="Close support dialog"
-                className="btn-skeuo inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#8E92A4] hover:text-white"
+                className="btn-surface inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#8E92A4] hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>

@@ -17,7 +17,7 @@ export function ContactSection() {
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
           whileHover={{ y: -4, transition: { duration: 0.18 } }}
-          className="skeuo-card skeuo-interactive rounded-3xl p-7 sm:p-9"
+          className="surface-card surface-interactive rounded-3xl p-7 sm:p-9"
         >
           <div className="text-center">
             <h2 className="text-2xl font-bold tracking-[-0.025em] text-white sm:text-3xl">

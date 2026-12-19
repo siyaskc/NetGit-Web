@@ -43,12 +43,12 @@ export function PillButton({
 
   const variantStyles =
     variant === "primary"
-      ? "btn-violet text-white"
+      ? "btn-accent text-white"
       : variant === "white"
       ? "bg-white text-[#141519] shadow-[0_12px_30px_rgba(0,0,0,0.45)] hover:bg-[#F3E8FF]"
       : variant === "banner-glass"
       ? "border border-[#C084FC]/35 bg-[#121318]/80 text-[#F3F4F6] shadow-[inset_3px_3px_8px_rgba(0,0,0,0.75)] hover:border-[#C084FC]/65 hover:bg-[#1E2026]"
-      : "btn-skeuo text-[#F3F4F6]";
+      : "btn-surface text-[#F3F4F6]";
 
   const circleStyles =
     variant === "primary"
